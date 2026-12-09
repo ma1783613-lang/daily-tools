@@ -216,16 +216,26 @@
   // - <ins> 는 처음에 display:none 이고, iframe 이 크기를 알려 오면 그때 보입니다.
   //   그래서 광고가 실제로 그려진 뒤에만 슬롯을 노출하고, 실패하면 빈 자리를 남기지 않습니다.
   function initCoupang(el, cfg) {
+    var card = document.createElement('div');
+    card.className = 'ad-banner-card';
+    card.style.display = 'none';
+
+    var head = document.createElement('div');
+    head.className = 'ad-banner-head';
+    head.innerHTML = '<span class="shop-strip-badge">AD</span><span class="shop-strip-label">파트너스 추천</span>';
+
     var box = document.createElement('div');
     box.id = 'dt-coupang-mid';
     box.className = 'coupang-ad';
-    el.appendChild(box);
 
     var note = document.createElement('p');
     note.className = 'ad-note';
     note.textContent = '이 사이트는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 받을 수 있습니다.';
-    note.style.display = 'none'; // 배너가 그려질 때 함께 보입니다.
-    el.appendChild(note);
+
+    card.appendChild(head);
+    card.appendChild(box);
+    card.appendChild(note);
+    el.appendChild(card);
 
     var shown = false;
     var timer = null;
@@ -239,7 +249,7 @@
       shown = true;
       clearTimer();
       el.style.display = '';
-      note.style.display = '';
+      card.style.display = '';
       el.setAttribute('data-filled', '1');
     }
     function hideSlot() {
@@ -282,6 +292,45 @@
     });
   }
 
+  function getPageContext() {
+    var p = (location.pathname || '').toLowerCase();
+    if (/\/(salary|loan|margin)\.html$/.test(p)) return 'finance';
+    if (/\/(psu|used-pc)\.html$/.test(p)) return 'pc';
+    if (/\/(text-count|ladder|timer)\.html$/.test(p)) return 'daily';
+    return 'index';
+  }
+
+  function renderTossStrip(el, tossCfg) {
+    if (!tossCfg || !tossCfg.enabled || !Array.isArray(tossCfg.items)) return false;
+    var ctx = getPageContext();
+    var matched = tossCfg.items.filter(function (item) {
+      return Array.isArray(item.contexts) && item.contexts.indexOf(ctx) !== -1;
+    }).slice(0, 2);
+    if (!matched.length) matched = tossCfg.items.slice(0, 2);
+    if (!matched.length) return false;
+
+    var linksHtml = matched.map(function (item) {
+      return (
+        '<a class="shop-strip-chip" href="' + DT.escapeHtml(item.url) + '" target="_blank" rel="sponsored noopener">' +
+          '<span class="shop-strip-title">' + DT.escapeHtml(item.title) + '</span>' +
+          '<span class="shop-strip-desc">' + DT.escapeHtml(item.desc) + '</span>' +
+          '<span class="shop-strip-go" aria-hidden="true">→</span>' +
+        '</a>'
+      );
+    }).join('');
+
+    el.innerHTML =
+      '<div class="shop-strip">' +
+        '<div class="shop-strip-head">' +
+          '<span class="shop-strip-badge">AD</span>' +
+          '<span class="shop-strip-label">오늘의 생활·쇼핑 특가</span>' +
+        '</div>' +
+        '<div class="shop-strip-chips">' + linksHtml + '</div>' +
+        '<p class="shop-strip-note">' + DT.escapeHtml(tossCfg.note || '') + '</p>' +
+      '</div>';
+    return true;
+  }
+
   function initAds() {
     var cfg = window.DAILYTOOLS_ADS;
     var slots = DT.$$('[data-ad-slot]');
@@ -300,10 +349,15 @@
       var filled = false;
       var deferred = false;
 
-      // ④ 직접 삽입이 가장 우선
+      // ⑤ 직접 삽입이 가장 우선
       if (cfg.custom && cfg.custom[name]) {
         insertHtml(el, cfg.custom[name]);
         filled = true;
+      }
+
+      // ④ 토스쇼핑 쉐어링크 (bottom 슬롯 · 페이지 맥락별 슬림 바)
+      if (!filled && name === 'bottom' && cfg.toss && cfg.toss.enabled) {
+        filled = renderTossStrip(el, cfg.toss);
       }
 
       // ③ 쿠팡 파트너스는 mid 슬롯 1곳
@@ -380,13 +434,19 @@
 
   function initDisclosure() {
     var cfg = window.DAILYTOOLS_ADS;
-    if (!cfg || !cfg.enabled || !cfg.coupang || !cfg.coupang.enabled) return;
+    if (!cfg || !cfg.enabled) return;
+    var hasCoupang = Boolean(cfg.coupang && cfg.coupang.enabled);
+    var hasToss = Boolean(cfg.toss && cfg.toss.enabled);
+    if (!hasCoupang && !hasToss) return;
     var footer = document.querySelector('.footer-bottom');
     if (!footer || footer.querySelector('.affiliate-note')) return;
     var note = document.createElement('span');
     note.className = 'affiliate-note';
     note.style.cssText = 'flex-basis:100%;color:var(--muted);font-size:.74rem;margin-top:4px';
-    note.textContent = '이 사이트는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 받을 수 있습니다.';
+    var parts = [];
+    if (hasCoupang) parts.push('쿠팡 파트너스');
+    if (hasToss) parts.push('토스쇼핑 쉐어링크');
+    note.textContent = '이 사이트는 ' + parts.join(' 및 ') + ' 활동의 일환으로, 일정액의 수수료를 제공받을 수 있습니다.';
     footer.appendChild(note);
   }
 

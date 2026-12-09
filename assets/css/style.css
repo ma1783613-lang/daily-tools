@@ -289,49 +289,58 @@ button { font-family: inherit; }
 .ad-slot.is-preview::after { content: "AD · 광고 영역"; }
 
 /* ---------- 쿠팡 파트너스 다이나믹 배너 ---------- */
-.coupang-ad { display: flex; justify-content: center; align-items: flex-start; max-width: 100%; overflow: hidden; }
+.ad-banner-card {
+  display: grid; gap: 10px; justify-items: center;
+  padding: 14px 16px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.ad-banner-head {
+  width: 100%; display: flex; align-items: center; gap: 8px;
+}
+.coupang-ad { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 100%; overflow: hidden; }
 .coupang-ad ins { max-width: 100%; }
 .coupang-ad iframe { max-width: 100%; border: 0; }
 .ad-note {
-  margin: 8px 0 0; text-align: center;
-  color: var(--text-soft); font-size: .78rem; line-height: 1.55;
+  margin: 0; text-align: center;
+  color: var(--muted); font-size: .74rem; line-height: 1.5;
 }
 
-/* ---------- 제휴(쉐어링크) 추천 카드 ---------- */
-.shop-pick {
-  display: grid; gap: 10px; padding: 18px 20px;
-  border: 1px solid var(--line-strong); border-radius: var(--radius);
-  background: linear-gradient(135deg, var(--brand-soft), var(--surface) 62%);
-  box-shadow: var(--shadow-sm);
+/* ---------- 제휴(쉐어링크) 슬림 큐레이션 바 ---------- */
+.shop-strip {
+  display: grid; gap: 10px; padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); box-shadow: var(--shadow-sm);
 }
-.shop-pick-head { display: flex; align-items: center; gap: 8px; }
-.shop-pick-badge {
-  display: inline-block; padding: 2px 9px; border-radius: 999px;
-  border: 1px solid var(--line-strong); background: var(--surface);
-  color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .06em;
+.shop-strip-head { display: flex; align-items: center; gap: 8px; }
+.shop-strip-badge {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface-2);
+  color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .06em;
 }
-.shop-pick-src { color: var(--muted); font-size: .74rem; }
-.shop-pick-lead { margin: 0; font-size: .95rem; font-weight: 700; color: var(--text); }
-.shop-pick-list {
-  list-style: none; margin: 0; padding: 0; display: grid; gap: 8px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.shop-strip-label { color: var(--text-soft); font-size: .8rem; font-weight: 600; }
+.shop-strip-chips {
+  display: grid; gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
-.shop-pick-item {
-  display: flex; flex-direction: column; gap: 2px; height: 100%;
-  padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm);
-  background: var(--surface); text-decoration: none; color: var(--text);
-  transition: border-color .15s ease, transform .15s ease;
+.shop-strip-chip {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 13px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface-2); text-decoration: none; color: var(--text);
+  transition: border-color .15s ease, background-color .15s ease;
 }
-.shop-pick-item:hover { border-color: var(--brand); }
-.shop-pick-item:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.shop-pick-item-name { font-size: .92rem; font-weight: 700; }
-.shop-pick-item-desc { font-size: .78rem; color: var(--muted); line-height: 1.45; }
-.shop-pick-item-go { margin-top: 6px; font-size: .78rem; font-weight: 700; color: var(--brand); }
-[data-theme="dark"] .shop-pick-item-go { color: var(--brand); }
-.shop-pick-note { margin: 0; color: var(--text-soft); font-size: .82rem; line-height: 1.55; }
+.shop-strip-chip:hover { border-color: var(--brand); background: var(--surface); }
+.shop-strip-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.shop-strip-title { font-size: .86rem; font-weight: 700; white-space: nowrap; }
+.shop-strip-desc {
+  font-size: .78rem; color: var(--muted); flex: 1;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.shop-strip-go { font-size: .8rem; font-weight: 700; color: var(--brand); flex: none; }
+.shop-strip-note { margin: 0; color: var(--muted); font-size: .74rem; line-height: 1.45; }
 @media (max-width: 560px) {
-  .shop-pick { padding: 16px; }
-  .shop-pick-list { grid-template-columns: 1fr; }
+  .shop-strip { padding: 12px 14px; }
+  .shop-strip-chips { grid-template-columns: 1fr; }
 }
 
 /* ---------- 계산기 레이아웃 ---------- */
