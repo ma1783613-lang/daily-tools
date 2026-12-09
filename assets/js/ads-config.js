@@ -32,10 +32,12 @@
       - 스크립트가 필요한 매체는 html 안에 <script> 를 넣어도 됩니다.
 
    ⑤ 토스쇼핑 쉐어링크 (현재 운영 중)
-      - 토스쇼핑에서 발급받은 쉐어링크를 custom.bottom 카드로 삽입했습니다.
+      - 토스쇼핑 쉐어링크 4개를 custom.bottom 추천 카드로 삽입했습니다.
         (쿠팡 배너가 mid 를 쓰므로 겹치지 않게 bottom 에 배치)
-      - 링크 주소와 상품명, 대가성 문구는 발급받은 그대로 두세요. (임의 수정 금지)
-      - 대가성 문구는 링크 카드 안, 링크 바로 아래에 함께 노출됩니다.
+      - 링크 주소와 대가성 문구는 발급받은 그대로 두세요. (임의 수정 금지)
+      - 카드 제목·설명은 각 링크가 연결하는 토스쇼핑 페이지의 제목/소개를 그대로 쓴 것입니다.
+      - 대가성 문구는 카드 안, 링크 바로 아래에 함께 노출됩니다.
+      - 링크 교체 시 custom.bottom 의 <a href> 값만 바꾸면 됩니다.
 
    ⚠️ 광고 정책 주의
       - 광고와 콘텐츠를 헷갈리게 배치하지 마세요. 광고는 콘텐츠와 분리된 슬롯에만
@@ -72,7 +74,7 @@ window.DAILYTOOLS_ADS = {
   coupang: {
     enabled: true,
     html:
-      '<script src="https://partners.coupangcdn.com/widget/g/main-dc83eb5796a21b98eb1c.js"><\/script>' +
+      '<script src="https://ads-partners.coupang.com/g.js"><\/script>' +
       '<script>' +
         'new PartnersCoupang.G({"id":1064365,"template":"carousel","trackingCode":"AF4204979","width":"320","height":"100","tsource":"","container":"#dt-coupang-mid"});' +
       '<\/script>'
@@ -89,10 +91,29 @@ window.DAILYTOOLS_ADS = {
           '<span class="shop-pick-badge">광고</span>' +
           '<span class="shop-pick-src">토스쇼핑 쉐어링크</span>' +
         '</div>' +
-        '<a class="shop-pick-link" href="https://toss.shopping/_m/Z4q7UXCg" target="_blank" rel="sponsored noopener">' +
-          '<span class="shop-pick-name">제주 맑은콩 무농약 콩나물, 300g, 1개</span>' +
-          '<span class="shop-pick-cta">토스쇼핑에서 보기</span>' +
-        '</a>' +
+        '<p class="shop-pick-lead">가격은 낮게 기준은 높게, 믿음직한 토스쇼핑</p>' +
+        '<ul class="shop-pick-list">' +
+          '<li><a class="shop-pick-item" href="https://toss.shopping/_m/Psp3sBXw" target="_blank" rel="sponsored noopener">' +
+            '<span class="shop-pick-item-name">토스쇼핑 오아시스</span>' +
+            '<span class="shop-pick-item-desc">매일 새벽 도착, 신선식품 새벽배송</span>' +
+            '<span class="shop-pick-item-go">구경하기 →</span>' +
+          '</a></li>' +
+          '<li><a class="shop-pick-item" href="https://toss.shopping/_m/l7xAHrxp" target="_blank" rel="sponsored noopener">' +
+            '<span class="shop-pick-item-name">토스쇼핑 선착순 특가</span>' +
+            '<span class="shop-pick-item-desc">60일 내 최저가인 선착순 특가</span>' +
+            '<span class="shop-pick-item-go">구경하기 →</span>' +
+          '</a></li>' +
+          '<li><a class="shop-pick-item" href="https://toss.shopping/_m/5qSJRQYh" target="_blank" rel="sponsored noopener">' +
+            '<span class="shop-pick-item-name">토스쇼핑</span>' +
+            '<span class="shop-pick-item-desc">특가부터 새벽배송까지</span>' +
+            '<span class="shop-pick-item-go">구경하기 →</span>' +
+          '</a></li>' +
+          '<li><a class="shop-pick-item" href="https://toss.shopping/_m/TjjRXcj9" target="_blank" rel="sponsored noopener">' +
+            '<span class="shop-pick-item-name">토스쇼핑 뷰티</span>' +
+            '<span class="shop-pick-item-desc">매일 새로운 뷰티 특가가 열려요</span>' +
+            '<span class="shop-pick-item-go">구경하기 →</span>' +
+          '</a></li>' +
+        '</ul>' +
         '<p class="shop-pick-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>' +
       '</div>'
   }

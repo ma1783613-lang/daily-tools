@@ -224,6 +224,11 @@
         cnote.className = 'ad-note';
         cnote.textContent = '이 사이트는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 받을 수 있습니다.';
         el.appendChild(cnote);
+        // 광고가 채워지지 않으면(차단·재고 없음) 빈 자국과 문구를 남기지 않습니다.
+        setTimeout(function () {
+          var ins = box.querySelector('ins');
+          if (!ins || getComputedStyle(ins).display === 'none') el.style.display = 'none';
+        }, 6000);
         filled = true;
       }
 

@@ -309,25 +309,27 @@ button { font-family: inherit; }
   color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .06em;
 }
 .shop-pick-src { color: var(--muted); font-size: .74rem; }
-.shop-pick-link {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 4px; margin: -4px; border-radius: var(--radius-sm);
-  text-decoration: none; color: var(--text);
+.shop-pick-lead { margin: 0; font-size: .95rem; font-weight: 700; color: var(--text); }
+.shop-pick-list {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.shop-pick-link:hover .shop-pick-name,
-.shop-pick-link:focus-visible .shop-pick-name { text-decoration: underline; }
-.shop-pick-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.shop-pick-name { font-size: 1rem; font-weight: 700; line-height: 1.4; }
-.shop-pick-cta {
-  flex: none; padding: 9px 16px; border-radius: 999px;
-  background: var(--brand); color: #fff; font-size: .84rem; font-weight: 700;
+.shop-pick-item {
+  display: flex; flex-direction: column; gap: 2px; height: 100%;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface); text-decoration: none; color: var(--text);
+  transition: border-color .15s ease, transform .15s ease;
 }
-[data-theme="dark"] .shop-pick-cta { color: #0b1220; }
+.shop-pick-item:hover { border-color: var(--brand); }
+.shop-pick-item:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.shop-pick-item-name { font-size: .92rem; font-weight: 700; }
+.shop-pick-item-desc { font-size: .78rem; color: var(--muted); line-height: 1.45; }
+.shop-pick-item-go { margin-top: 6px; font-size: .78rem; font-weight: 700; color: var(--brand); }
+[data-theme="dark"] .shop-pick-item-go { color: var(--brand); }
 .shop-pick-note { margin: 0; color: var(--text-soft); font-size: .82rem; line-height: 1.55; }
 @media (max-width: 560px) {
   .shop-pick { padding: 16px; }
-  .shop-pick-link { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .shop-pick-cta { width: 100%; text-align: center; }
+  .shop-pick-list { grid-template-columns: 1fr; }
 }
 
 /* ---------- 계산기 레이아웃 ---------- */
