@@ -886,10 +886,12 @@ table.data tfoot td { font-weight: 800; border-top: 2px solid var(--line-strong)
 .blur-canvas-wrap { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
 .blur-canvas-wrap canvas {
   display: block; max-width: 100%; height: auto; border-radius: 10px;
-  background: #fff; box-shadow: var(--shadow-sm);
 }
-#blurCanvas { touch-action: none; cursor: crosshair; }
-#blurOverlay { position: absolute; left: 0; top: 0; pointer-events: none; }
+#blurCanvas { background: #fff; box-shadow: var(--shadow-sm); touch-action: none; cursor: crosshair; }
+#blurOverlay {
+  position: absolute; left: 0; top: 0; pointer-events: none;
+  background: transparent; box-shadow: none;
+}
 .blur-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
 .blur-tools .field { margin-bottom: 0; min-width: 130px; flex: 1; }
 .blur-range { display: flex; align-items: center; gap: 10px; }

@@ -118,7 +118,7 @@ window.DAILYTOOLS_ADS = {
 
 모든 HTML은 `style.css`, `ads-config.js`, `common.js`를 `?v=YYYYMMDDx` 형태로 불러옵니다.
 이 세 파일(또는 이를 통해 반영되는 내용)을 고치면 **모든 HTML의 `?v=` 값을 같은 날짜/문자로 올려 주세요.**
-(현재 값: `?v=20261210c`)
+(현재 값: `?v=20261210d`)
 
 ```bash
 # 예: 20261209c → 20261210a 로 올리기
