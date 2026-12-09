@@ -536,38 +536,44 @@
     });
   }
 
-  /* ---------- Umami 자체 분석 (Synology NAS 연동용) ---------- */
-  var UMAMI_CONFIG = {
+  /* ---------- Synology NAS 통합 백엔드 (방문·기능 로그 + 비밀 문의) ---------- */
+  var NAS_CONFIG = {
     enabled: false,
-    scriptUrl: '', // 예: 'https://analytics.yourname.synology.me/script.js'
-    websiteId: ''  // Umami 대시보드에서 발급받은 Website ID
+    apiBase: '' // 예: 'https://dt-api.yourname.synology.me' (끝에 / 없이 입력)
   };
 
-  DT.track = function (eventName, data) {
+  DT.getApiBase = function () {
+    if (!NAS_CONFIG.enabled || !NAS_CONFIG.apiBase) return '';
+    return NAS_CONFIG.apiBase.replace(/\/+$/, '');
+  };
+
+  DT.track = function (eventType, detail) {
+    var base = DT.getApiBase();
+    if (!base) return;
     try {
-      if (window.umami && typeof window.umami.track === 'function') {
-        window.umami.track(eventName, data || {});
+      var body = JSON.stringify({
+        event_type: eventType || 'event',
+        page: location.pathname || '/',
+        detail: detail || null
+      });
+      var url = base + '/api/track';
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
+      } else {
+        fetch(url, { method: 'POST', body: body, keepalive: true }).catch(function () {});
       }
     } catch (e) {}
   };
 
-  function initUmami() {
-    if (!UMAMI_CONFIG.enabled || !UMAMI_CONFIG.scriptUrl || !UMAMI_CONFIG.websiteId) return;
-    if (document.getElementById('dt-umami-js')) return;
-    var s = document.createElement('script');
-    s.id = 'dt-umami-js';
-    s.defer = true;
-    s.src = UMAMI_CONFIG.scriptUrl;
-    s.setAttribute('data-website-id', UMAMI_CONFIG.websiteId);
-    document.head.appendChild(s);
+  function initAnalytics() {
+    if (!DT.getApiBase()) return;
+    DT.track('pageview');
 
-    // 제휴 배너·추천 칩 클릭 추적
     document.addEventListener('click', function (e) {
       var chip = e.target && e.target.closest ? e.target.closest('.shop-strip-chip') : null;
       if (chip) {
         DT.track('affiliate_click', {
-          label: (chip.querySelector('.shop-strip-title') || {}).textContent || 'toss',
-          page: location.pathname
+          label: (chip.querySelector('.shop-strip-title') || {}).textContent || 'toss'
         });
       }
     });
@@ -581,7 +587,7 @@
     initHomeFinder();
     initAds();
     initDisclosure();
-    initUmami();
+    initAnalytics();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

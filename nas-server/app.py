@@ -1,0 +1,377 @@
+import hashlib
+import hmac
+import json
+import os
+import secrets
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional
+
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
+from pydantic import BaseModel, Field
+
+DATA_DIR = Path(os.getenv("DATA_DIR", "/app/data"))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+DB_PATH = DATA_DIR / "dailytools.db"
+
+ADMIN_KEY = os.getenv("ADMIN_KEY", "change-this-admin-key")
+ALLOWED_ORIGINS = [
+    o.strip()
+    for o in os.getenv(
+        "ALLOWED_ORIGINS",
+        "https://ma1783613-lang.github.io,http://localhost:8000,http://127.0.0.1:8000",
+    ).split(",")
+    if o.strip()
+]
+
+app = FastAPI(title="DailyTools NAS Backend", version="1.0.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "X-Admin-Key"],
+)
+
+
+def get_conn() -> sqlite3.Connection:
+    conn = sqlite3.connect(DB_PATH, timeout=10)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode=WAL;")
+    return conn
+
+
+def init_db() -> None:
+    with get_conn() as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS event_logs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                day TEXT NOT NULL,
+                event_type TEXT NOT NULL,
+                page TEXT NOT NULL,
+                detail TEXT,
+                visitor_hash TEXT,
+                ua TEXT
+            )
+            """
+        )
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_logs_day ON event_logs(day);")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_logs_page ON event_logs(page);")
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS inquiries (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                author TEXT NOT NULL,
+                category TEXT NOT NULL,
+                title TEXT NOT NULL,
+                content TEXT NOT NULL,
+                pw_salt TEXT NOT NULL,
+                pw_hash TEXT NOT NULL,
+                reply TEXT,
+                replied_at TEXT
+            )
+            """
+        )
+
+
+init_db()
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def today_str() -> str:
+    return datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d")
+
+
+def hash_password(password: str, salt: Optional[str] = None) -> tuple[str, str]:
+    s = salt or secrets.token_hex(16)
+    dk = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), s.encode("utf-8"), 100_000)
+    return s, dk.hex()
+
+
+def verify_password(password: str, salt: str, expected_hex: str) -> bool:
+    _, computed = hash_password(password, salt)
+    return hmac.compare_digest(computed, expected_hex)
+
+
+def is_admin(x_admin_key: Optional[str]) -> bool:
+    return bool(ADMIN_KEY and x_admin_key and hmac.compare_digest(x_admin_key, ADMIN_KEY))
+
+
+class TrackPayload(BaseModel):
+    event_type: str = Field(default="pageview", max_length=40)
+    page: str = Field(default="/", max_length=120)
+    detail: Optional[dict] = None
+
+
+class InquiryCreate(BaseModel):
+    author: str = Field(..., min_length=1, max_length=30)
+    category: str = Field(default="일반", max_length=20)
+    title: str = Field(..., min_length=2, max_length=100)
+    content: str = Field(..., min_length=4, max_length=3000)
+    password: str = Field(..., min_length=4, max_length=50)
+
+
+class UnlockPayload(BaseModel):
+    password: str = Field(..., min_length=1, max_length=100)
+
+
+class ReplyPayload(BaseModel):
+    reply: str = Field(..., min_length=1, max_length=3000)
+
+
+@app.get("/health")
+def health():
+    return {"ok": True, "time": now_iso()}
+
+
+@app.post("/api/track")
+async def track_event(request: Request):
+    try:
+        raw = await request.body()
+        data = json.loads(raw.decode("utf-8")) if raw else {}
+    except Exception:
+        data = {}
+
+    event_type = str(data.get("event_type") or "pageview")[:40]
+    page = str(data.get("page") or "/")[:120]
+    detail_obj = data.get("detail")
+    detail_str = json.dumps(detail_obj, ensure_ascii=False)[:500] if detail_obj else None
+
+    client_ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "").split(",")[0].strip()
+    ua = (request.headers.get("user-agent") or "")[:200]
+    day = today_str()
+    visitor_hash = hashlib.sha256(f"{day}:{client_ip}:{ua}".encode("utf-8")).hexdigest()[:16]
+
+    with get_conn() as conn:
+        conn.execute(
+            """
+            INSERT INTO event_logs (created_at, day, event_type, page, detail, visitor_hash, ua)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (now_iso(), day, event_type, page, detail_str, visitor_hash, ua),
+        )
+    return {"ok": True}
+
+
+@app.get("/api/stats")
+def get_stats(x_admin_key: Optional[str] = Header(default=None)):
+    if not is_admin(x_admin_key):
+        raise HTTPException(status_code=403, detail="관리자 인증이 필요합니다.")
+
+    day = today_str()
+    with get_conn() as conn:
+        today_pv = conn.execute(
+            "SELECT COUNT(*) FROM event_logs WHERE day = ? AND event_type = 'pageview'", (day,)
+        ).fetchone()[0]
+        today_uv = conn.execute(
+            "SELECT COUNT(DISTINCT visitor_hash) FROM event_logs WHERE day = ?", (day,)
+        ).fetchone()[0]
+        total_pv = conn.execute(
+            "SELECT COUNT(*) FROM event_logs WHERE event_type = 'pageview'"
+        ).fetchone()[0]
+        total_uv = conn.execute(
+            "SELECT COUNT(DISTINCT visitor_hash) FROM event_logs"
+        ).fetchone()[0]
+        top_pages = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT page, COUNT(*) AS hits
+                FROM event_logs
+                WHERE event_type = 'pageview'
+                GROUP BY page
+                ORDER BY hits DESC
+                LIMIT 15
+                """
+            ).fetchall()
+        ]
+        top_events = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT event_type, COUNT(*) AS hits
+                FROM event_logs
+                WHERE event_type != 'pageview'
+                GROUP BY event_type
+                ORDER BY hits DESC
+                LIMIT 15
+                """
+            ).fetchall()
+        ]
+        recent_logs = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT id, created_at, event_type, page, detail
+                FROM event_logs
+                ORDER BY id DESC
+                LIMIT 50
+                """
+            ).fetchall()
+        ]
+
+    return {
+        "today": day,
+        "today_pageviews": today_pv,
+        "today_visitors": today_uv,
+        "total_pageviews": total_pv,
+        "total_visitors": total_uv,
+        "top_pages": top_pages,
+        "top_events": top_events,
+        "recent_logs": recent_logs,
+    }
+
+
+@app.get("/api/inquiries")
+def list_inquiries():
+    with get_conn() as conn:
+        rows = conn.execute(
+            """
+            SELECT id, created_at, author, category,
+                   CASE WHEN reply IS NOT NULL AND reply != '' THEN 1 ELSE 0 END AS answered
+            FROM inquiries
+            ORDER BY id DESC
+            LIMIT 100
+            """
+        ).fetchall()
+    items = []
+    for r in rows:
+        name = r["author"]
+        masked = name[0] + ("*" * max(1, len(name) - 1)) if name else "*"
+        items.append(
+            {
+                "id": r["id"],
+                "created_at": r["created_at"],
+                "author": masked,
+                "category": r["category"],
+                "title": "🔒 비밀 문의글입니다.",
+                "answered": bool(r["answered"]),
+            }
+        )
+    return {"items": items}
+
+
+@app.post("/api/inquiries")
+def create_inquiry(payload: InquiryCreate):
+    salt, pw_hash = hash_password(payload.password)
+    with get_conn() as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO inquiries (created_at, author, category, title, content, pw_salt, pw_hash)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                now_iso(),
+                payload.author.strip(),
+                payload.category.strip(),
+                payload.title.strip(),
+                payload.content.strip(),
+                salt,
+                pw_hash,
+            ),
+        )
+        new_id = cur.lastrowid
+    return {"ok": True, "id": new_id}
+
+
+@app.post("/api/inquiries/{item_id}/unlock")
+def unlock_inquiry(item_id: int, payload: UnlockPayload):
+    with get_conn() as conn:
+        row = conn.execute("SELECT * FROM inquiries WHERE id = ?", (item_id,)).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="게시글을 찾을 수 없습니다.")
+
+    pw = payload.password
+    if not (is_admin(pw) or verify_password(pw, row["pw_salt"], row["pw_hash"])):
+        raise HTTPException(status_code=403, detail="비밀번호가 일치하지 않습니다.")
+
+    return {
+        "id": row["id"],
+        "created_at": row["created_at"],
+        "author": row["author"],
+        "category": row["category"],
+        "title": row["title"],
+        "content": row["content"],
+        "reply": row["reply"] or "",
+        "replied_at": row["replied_at"] or "",
+    }
+
+
+@app.post("/api/inquiries/{item_id}/reply")
+def reply_inquiry(item_id: int, payload: ReplyPayload, x_admin_key: Optional[str] = Header(default=None)):
+    if not is_admin(x_admin_key):
+        raise HTTPException(status_code=403, detail="관리자 인증이 필요합니다.")
+    with get_conn() as conn:
+        cur = conn.execute(
+            "UPDATE inquiries SET reply = ?, replied_at = ? WHERE id = ?",
+            (payload.reply.strip(), now_iso(), item_id),
+        )
+        if cur.rowcount == 0:
+            raise HTTPException(status_code=404, detail="게시글을 찾을 수 없습니다.")
+    return {"ok": True}
+
+
+@app.get("/admin", response_class=HTMLResponse)
+def admin_dashboard():
+    return """<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데일리툴즈 NAS 관리자</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:28px auto;padding:0 16px;background:#0f172a;color:#e2e8f0}
+h1,h2{margin:0 0 12px} .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap} input,textarea,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#f8fafc}
+button{background:#2563eb;border-color:#2563eb;cursor:pointer;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.stat{background:#0f172a;padding:12px;border-radius:8px} .stat b{font-size:1.4rem;display:block;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:.86rem} th,td{border-bottom:1px solid #334155;padding:8px;text-align:left}
+</style></head><body>
+<h1>🧰 데일리툴즈 NAS 통계 · 비밀문의 관리</h1>
+<div class="card row"><input id="key" type="password" placeholder="ADMIN_KEY 입력" style="flex:1"><button onclick="loadAll()">불러오기</button></div>
+<div id="out"></div>
+<script>
+async function loadAll(){
+  const k=document.getElementById('key').value;
+  const [stRes,iqRes]=await Promise.all([
+    fetch('/api/stats',{headers:{'X-Admin-Key':k}}),
+    fetch('/api/inquiries')
+  ]);
+  if(!stRes.ok){alert('관리자 키가 올바르지 않습니다.');return;}
+  const st=await stRes.json(), iq=await iqRes.json();
+  let html=`<div class="card grid">
+    <div class="stat">오늘 페이지뷰<b>${st.today_pageviews}</b></div>
+    <div class="stat">오늘 방문자<b>${st.today_visitors}</b></div>
+    <div class="stat">누적 페이지뷰<b>${st.total_pageviews}</b></div>
+    <div class="stat">누적 방문자<b>${st.total_visitors}</b></div>
+  </div>`;
+  html+=`<div class="card"><h2>인기 페이지</h2><table><tr><th>경로</th><th>조회수</th></tr>`+
+    st.top_pages.map(p=>`<tr><td>${p.page}</td><td>${p.hits}</td></tr>`).join('')+`</table></div>`;
+  html+=`<div class="card"><h2>기능 사용 이벤트</h2><table><tr><th>이벤트</th><th>횟수</th></tr>`+
+    st.top_events.map(e=>`<tr><td>${e.event_type}</td><td>${e.hits}</td></tr>`).join('')+`</table></div>`;
+  html+=`<div class="card"><h2>비밀 문의 목록</h2>`+
+    iq.items.map(it=>`<div style="padding:8px 0;border-bottom:1px solid #334155">#${it.id} [${it.category}] ${it.created_at} (${it.answered?'답변완료':'대기'})
+      <button onclick="openItem(${it.id})">열기/답변</button><div id="d-${it.id}"></div></div>`).join('')+`</div>`;
+  document.getElementById('out').innerHTML=html;
+}
+async function openItem(id){
+  const k=document.getElementById('key').value;
+  const r=await fetch('/api/inquiries/'+id+'/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:k})});
+  const d=await r.json();
+  document.getElementById('d-'+id).innerHTML=`<p><b>${d.title}</b> (${d.author})</p><pre style="white-space:pre-wrap">${d.content}</pre>
+    <textarea id="rep-${id}" rows="2" style="width:100%">${d.reply||''}</textarea>
+    <button onclick="sendReply(${id})">답변 저장</button>`;
+}
+async function sendReply(id){
+  const k=document.getElementById('key').value, reply=document.getElementById('rep-'+id).value;
+  const r=await fetch('/api/inquiries/'+id+'/reply',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k},body:JSON.stringify({reply})});
+  if(r.ok) alert('답변이 저장되었습니다.');
+}
+</script></body></html>"""
