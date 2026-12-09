@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>날짜 · D-Day · 영업일 계산기 | 데일리툴즈</title>
+<meta name="description" content="두 날짜 사이의 일수와 주말 제외 영업일(평일)을 계산하고, 기준일로부터 100일·1년 전후 날짜와 D-Day를 한 화면에서 바로 확인하세요.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://ma1783613-lang.github.io/daily-tools/tools/date-calc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리툴즈">
+<meta property="og:title" content="날짜 · D-Day · 영업일 계산기 | 데일리툴즈">
+<meta property="og:description" content="날짜 차이, 주말 제외 평일 수, N일 전후, D-Day까지 한 번에 계산하세요.">
+<meta property="og:url" content="https://ma1783613-lang.github.io/daily-tools/tools/date-calc.html">
+<meta property="og:image" content="https://ma1783613-lang.github.io/daily-tools/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261209c">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈<span class="brand-sub">무료 계산·도구</span></a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance">금융</a>
+      <a href="../index.html#pc">PC·변환</a>
+      <a href="../index.html#daily" class="is-active">날짜·일상</a>
+      <a href="../index.html#share">공유·도구</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="날짜·단위·일상">
+  <div class="container">
+    <a href="date-calc.html" class="is-active" aria-current="page">날짜·D-Day</a>
+    <a href="unit-conv.html">단위 변환기</a>
+    <a href="timer.html">타이머</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol><li><a href="../index.html">홈</a></li><li>날짜·단위·일상</li><li>날짜·D-Day 계산기</li></ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>날짜 · D-Day · 영업일 계산기</h1>
+      <p class="lead">두 날짜 사이의 총 일수와 주말을 제외한 평일 수, 기준일로부터 100일·1년 전후 날짜, 목표일 D-Day를 한 화면에서 계산합니다.</p>
+      <div class="meta">
+        <span class="pill">기간 일수</span>
+        <span class="pill">주말 제외 평일</span>
+        <span class="pill">D-Day 카운터</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="calc-grid" aria-label="날짜 계산">
+      <div class="card calc-card">
+        <h2><span class="step-dot">1</span>두 날짜 사이 기간</h2>
+        <div class="field">
+          <label for="startDate">시작일</label>
+          <input class="input" id="startDate" type="date">
+        </div>
+        <div class="field">
+          <label for="endDate">종료일</label>
+          <input class="input" id="endDate" type="date">
+        </div>
+        <div class="field">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input type="checkbox" id="includeStart" checked> 시작일 포함(초일 산입)
+          </label>
+        </div>
+        <div class="stat-grid" style="margin-top:16px">
+          <div class="stat"><span class="stat-k">총 일수</span><strong class="stat-v" id="diffDays">0일</strong></div>
+          <div class="stat"><span class="stat-k">평일(월~금)</span><strong class="stat-v" id="diffWeekdays">0일</strong></div>
+          <div class="stat"><span class="stat-k">주 환산</span><strong class="stat-v" id="diffWeeks">0주</strong></div>
+        </div>
+        <p class="hint" id="diffSub" style="margin-top:10px"></p>
+      </div>
+
+      <div class="card calc-card">
+        <h2><span class="step-dot">2</span>N일 전·후 &amp; D-Day</h2>
+        <div class="field">
+          <label for="baseDate">기준일</label>
+          <input class="input" id="baseDate" type="date">
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input class="input" id="offsetDays" type="number" min="0" value="100" aria-label="일수">
+          <select class="input" id="offsetDir" style="max-width:120px" aria-label="전후 선택">
+            <option value="after">일 후</option>
+            <option value="before">일 전</option>
+          </select>
+        </div>
+        <div class="seg-tabs" style="margin-bottom:14px">
+          <button type="button" class="btn btn-secondary btn-sm" data-day-preset="30">30일</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-day-preset="100">100일</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-day-preset="200">200일</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-day-preset="365">1년(365일)</button>
+        </div>
+        <div class="stat" style="margin-bottom:20px">
+          <span class="stat-k" id="offsetWeekday">결과 날짜</span>
+          <strong class="stat-v" id="offsetResult">-</strong>
+        </div>
+
+        <div class="field" style="padding-top:16px;border-top:1px solid var(--line)">
+          <label for="ddayTarget">D-Day 목표 날짜</label>
+          <input class="input" id="ddayTarget" type="date">
+        </div>
+        <div class="stat">
+          <span class="stat-k" id="ddaySub">-</span>
+          <strong class="stat-v" id="ddayBadge">D-0</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="salary.html"><strong>연봉 실수령액 계산기</strong><span>월급·4대보험 계산</span></a>
+        <a href="timer.html"><strong>뽀모도로 타이머</strong><span>집중 시간 관리</span></a>
+        <a href="unit-conv.html"><strong>생활 단위 변환기</strong><span>평수·길이·무게 변환</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="date-calc.html">날짜·D-Day</a>
+        <a href="unit-conv.html">단위 변환기</a>
+        <a href="timer.html">타이머</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DailyTools</span>
+      <span class="disclaimer">평일 계산은 토·일요일을 제외한 기준이며 법정 공휴일은 반영하지 않습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js?v=20261209c"></script>
+<script src="../assets/js/common.js?v=20261209c"></script>
+<script src="../assets/js/datecalc.js"></script>
+</body>
+</html>

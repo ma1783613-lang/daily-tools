@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR 코드 · UTM 공유 링크 생성기 | 데일리툴즈</title>
+<meta name="description" content="URL에 네이버 블로그·카페·유튜브·인스타 UTM 추적 파라미터를 자동 부착하고, QR 코드 PNG와 채널별 공유 문구까지 한 번에 생성하세요. 와이파이 QR도 지원합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://ma1783613-lang.github.io/daily-tools/tools/qr-share.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리툴즈">
+<meta property="og:title" content="QR 코드 · UTM 공유 링크 패키지 생성기 | 데일리툴즈">
+<meta property="og:description" content="UTM 추적 링크, QR 코드 PNG, 채널 맞춤 공유 문구를 3초 만에 한 번에 만드세요.">
+<meta property="og:url" content="https://ma1783613-lang.github.io/daily-tools/tools/qr-share.html">
+<meta property="og:image" content="https://ma1783613-lang.github.io/daily-tools/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261209c">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈<span class="brand-sub">무료 계산·도구</span></a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance">금융</a>
+      <a href="../index.html#pc">PC·변환</a>
+      <a href="../index.html#daily">날짜·일상</a>
+      <a href="../index.html#share" class="is-active">공유·도구</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="공유·텍스트·뽑기">
+  <div class="container">
+    <a href="qr-share.html" class="is-active" aria-current="page">QR·UTM 공유</a>
+    <a href="text-count.html">글자수 세기</a>
+    <a href="ladder.html">사다리타기</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol><li><a href="../index.html">홈</a></li><li>공유·텍스트·뽑기</li><li>QR·UTM 공유 링크</li></ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>QR 코드 · UTM 공유 링크 생성기</h1>
+      <p class="lead">홍보할 URL에 채널별 UTM 추적 파라미터를 자동으로 붙이고, QR 코드 이미지와 공유 문구까지 한 번에 만들어 바로 복사·저장하세요.</p>
+      <div class="meta">
+        <span class="pill">채널별 UTM</span>
+        <span class="pill">QR PNG 저장</span>
+        <span class="pill">와이파이 QR</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="calc-grid" aria-label="QR 및 공유 링크 설정">
+      <div class="card calc-card">
+        <h2><span class="step-dot">1</span>공유 정보 입력</h2>
+        <div class="seg-tabs" role="tablist">
+          <button type="button" class="seg-tab is-active" data-qr-mode="url">URL · UTM 패키지</button>
+          <button type="button" class="seg-tab" data-qr-mode="wifi">와이파이 QR</button>
+          <button type="button" class="seg-tab" data-qr-mode="text">일반 텍스트</button>
+        </div>
+
+        <div id="paneUrl">
+          <div class="field">
+            <label for="targetUrl">공유할 URL</label>
+            <input class="input" id="targetUrl" type="url" placeholder="https://example.com/event" value="https://ma1783613-lang.github.io/daily-tools/">
+          </div>
+          <div class="field">
+            <label for="linkTitle">링크 제목 (선택)</label>
+            <input class="input" id="linkTitle" type="text" placeholder="예: 무료 계산기 모음">
+          </div>
+          <div class="field">
+            <label for="shareChannel">공유 채널</label>
+            <select class="input" id="shareChannel">
+              <option value="blog">네이버 블로그</option>
+              <option value="cafe">네이버 카페</option>
+              <option value="youtube">유튜브 설명란</option>
+              <option value="instagram">인스타그램</option>
+              <option value="daangn">당근마켓</option>
+              <option value="etc">일반 공유</option>
+            </select>
+          </div>
+          <div class="field">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+              <input type="checkbox" id="useUtm" checked> 채널별 UTM 추적 링크 자동 생성
+            </label>
+          </div>
+          <div class="field">
+            <label for="utmCampaign">캠페인 이름 (선택, utm_campaign)</label>
+            <input class="input" id="utmCampaign" type="text" placeholder="예: spring_promo">
+          </div>
+        </div>
+
+        <div id="paneWifi" style="display:none">
+          <div class="field">
+            <label for="wifiSsid">와이파이 이름 (SSID)</label>
+            <input class="input" id="wifiSsid" type="text" placeholder="예: Cafe_Guest_5G">
+          </div>
+          <div class="field">
+            <label for="wifiPass">비밀번호</label>
+            <input class="input" id="wifiPass" type="text" placeholder="와이파이 비밀번호">
+          </div>
+          <div class="field">
+            <label for="wifiAuth">보안 방식</label>
+            <select class="input" id="wifiAuth">
+              <option value="WPA">WPA / WPA2 / WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">비밀번호 없음</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="paneText" style="display:none">
+          <div class="field">
+            <label for="plainText">QR 코드에 담을 텍스트</label>
+            <textarea class="input" id="plainText" rows="4" placeholder="연락처, 안내 문구, 계좌번호 등"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card calc-card">
+        <h2><span class="step-dot">2</span>생성된 QR · 공유 패키지</h2>
+        <div class="qr-preview-wrap" style="margin-bottom:16px">
+          <canvas id="qrCanvas" width="240" height="240"></canvas>
+          <button type="button" class="btn btn-sm" id="downloadQrBtn">QR 코드 PNG 저장</button>
+        </div>
+        <div class="field">
+          <label for="finalUrlOut">최종 링크 / QR 데이터</label>
+          <div style="display:flex;gap:8px">
+            <input class="input" id="finalUrlOut" type="text" readonly>
+            <button type="button" class="btn btn-secondary" id="copyFinalUrlBtn">복사</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="shareMsgOut">채널 맞춤 공유 문구</label>
+          <textarea class="input" id="shareMsgOut" rows="3" readonly></textarea>
+          <div style="margin-top:8px;display:flex;justify-content:flex-end">
+            <button type="button" class="btn btn-secondary btn-sm" id="copyShareMsgBtn">공유 문구 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="text-count.html"><strong>글자수 세기</strong><span>블로그·SNS 글자수 확인</span></a>
+        <a href="margin.html"><strong>할인·부가세·마진 계산기</strong><span>판매가·수수료 계산</span></a>
+        <a href="pdf-jpg.html"><strong>PDF → JPG 변환기</strong><span>안내문 이미지 변환</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="qr-share.html">QR·UTM 공유</a>
+        <a href="text-count.html">글자수 세기</a>
+        <a href="ladder.html">사다리타기</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DailyTools</span>
+      <span class="disclaimer">입력한 URL·와이파이 정보는 서버로 전송되지 않습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js?v=20261209c"></script>
+<script src="../assets/js/common.js?v=20261209c"></script>
+<script src="../assets/js/qrshare.js"></script>
+</body>
+</html>

@@ -55,8 +55,9 @@
     </a>
     <nav class="header-nav" aria-label="주요 메뉴">
       <a href="index.html#finance">금융</a>
-      <a href="index.html#pc">PC</a>
-      <a href="index.html#daily">일상</a>
+      <a href="index.html#pc">PC·변환</a>
+      <a href="index.html#daily">날짜·일상</a>
+      <a href="index.html#share">공유·도구</a>
       <a href="about.html" class="hide-sm">소개</a>
       <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
     </nav>
@@ -66,15 +67,15 @@
 <main id="main">
   <section class="hero">
     <div class="container">
-      <span class="eyebrow">2026년 기준 · 무료 도구 9종</span>
+      <span class="eyebrow">2026년 기준 · 무료 도구 12종</span>
       <h1>매일 쓰는 계산을<br><span class="grad">3초 만에</span> 끝내세요</h1>
-      <p class="hero-lead">연봉 실수령액부터 대출 이자, PC 파워 용량, 중고 부품 적정가, 글자수, 사다리타기, 타이머, PDF→JPG 변환까지. 회원가입도 설치도 없이 브라우저에서 바로 처리합니다.</p>
+      <p class="hero-lead">연봉 실수령액부터 대출 이자, PC 파워, PDF→JPG 변환, 날짜·D-Day, 단위 변환, QR·UTM 공유 링크까지. 회원가입도 설치도 없이 브라우저에서 바로 처리합니다.</p>
       <div class="hero-actions">
         <a class="btn" href="tools/salary.html">연봉 실수령액 계산하기 →</a>
         <a class="btn btn-secondary" href="#all-tools">전체 도구 보기</a>
       </div>
       <div class="hero-stats">
-        <span><strong>9</strong>개 도구</span>
+        <span><strong>12</strong>개 도구</span>
         <span><strong>0</strong>회원가입</span>
         <span><strong>0</strong>서버 전송</span>
         <span><strong>100%</strong> 무료</span>
@@ -133,9 +134,9 @@
         <article class="cat-card card" id="pc" data-cat="pc">
           <div class="cat-title">
             <span class="cat-icon" aria-hidden="true">🖥️</span>
-            <h3>PC 견적·파워</h3>
+            <h3>PC · 문서 변환</h3>
           </div>
-          <p>조립 PC의 전력과 중고 부품 가격을 숫자로 확인하세요.</p>
+          <p>조립 PC 전력·시세 확인과 PDF 이미지 변환을 한 번에.</p>
           <ul class="tool-list">
             <li><a href="tools/psu.html" data-keywords="파워 용량 와트 전력 cpu gpu 조립 pc">
               <span class="t-ico" aria-hidden="true">🔌</span>
@@ -147,16 +148,51 @@
               <span class="t-body"><span class="t-name">중고 부품 가성비 체크</span><span class="t-desc">적정가 판정 + 후보 비교 저장</span></span>
               <span class="t-arrow" aria-hidden="true">→</span>
             </a></li>
+            <li><a href="tools/pdf-jpg.html" data-keywords="pdf jpg 변환 이미지 합치기 묶음 저장">
+              <span class="t-ico" aria-hidden="true">🖼️</span>
+              <span class="t-body"><span class="t-name">PDF → JPG 변환기</span><span class="t-desc">페이지 선택·2~3장 묶음 저장</span></span>
+              <span class="t-arrow" aria-hidden="true">→</span>
+            </a></li>
           </ul>
         </article>
 
         <article class="cat-card card" id="daily" data-cat="daily">
           <div class="cat-title">
-            <span class="cat-icon" aria-hidden="true">🎲</span>
-            <h3>일상 유틸리티</h3>
+            <span class="cat-icon" aria-hidden="true">📅</span>
+            <h3>날짜 · 단위 · 일상</h3>
           </div>
-          <p>글자수, 사다리타기, 타이머처럼 자주 쓰는 작은 도구.</p>
+          <p>날짜 차이, 평수·단위 변환, 집중 타이머를 빠르게.</p>
           <ul class="tool-list">
+            <li><a href="tools/date-calc.html" data-keywords="날짜 디데이 d-day 영업일 평일 100일 계산기">
+              <span class="t-ico" aria-hidden="true">📆</span>
+              <span class="t-body"><span class="t-name">날짜 · D-Day · 영업일 계산기</span><span class="t-desc">기간 일수·주말 제외 평일·100일 계산</span></span>
+              <span class="t-arrow" aria-hidden="true">→</span>
+            </a></li>
+            <li><a href="tools/unit-conv.html" data-keywords="단위 변환 평수 제곱미터 인치 파운드 온도 기가">
+              <span class="t-ico" aria-hidden="true">📐</span>
+              <span class="t-body"><span class="t-name">생활 단위 변환기</span><span class="t-desc">평수·㎡, 길이·무게·온도·용량</span></span>
+              <span class="t-arrow" aria-hidden="true">→</span>
+            </a></li>
+            <li><a href="tools/timer.html" data-keywords="뽀모도로 타이머 집중 공부 스톱워치 알람">
+              <span class="t-ico" aria-hidden="true">⏱️</span>
+              <span class="t-body"><span class="t-name">뽀모도로·타이머</span><span class="t-desc">25분 집중, 5분 휴식</span></span>
+              <span class="t-arrow" aria-hidden="true">→</span>
+            </a></li>
+          </ul>
+        </article>
+
+        <article class="cat-card card" id="share" data-cat="share">
+          <div class="cat-title">
+            <span class="cat-icon" aria-hidden="true">🔗</span>
+            <h3>공유 · 텍스트 · 뽑기</h3>
+          </div>
+          <p>마케팅 링크·QR 생성부터 글자수, 랜덤 뽑기까지.</p>
+          <ul class="tool-list">
+            <li><a href="tools/qr-share.html" data-keywords="qr 코드 utm 공유 링크 와이파이 홍보 마케팅">
+              <span class="t-ico" aria-hidden="true">📲</span>
+              <span class="t-body"><span class="t-name">QR · UTM 공유 링크 생성기</span><span class="t-desc">UTM 추적·QR PNG·공유 문구 패키지</span></span>
+              <span class="t-arrow" aria-hidden="true">→</span>
+            </a></li>
             <li><a href="tools/text-count.html" data-keywords="글자수 자소서 자기소개서 바이트 공백">
               <span class="t-ico" aria-hidden="true">🔤</span>
               <span class="t-body"><span class="t-name">글자수 세기</span><span class="t-desc">공백 포함·제외, 바이트, 제한 진행률</span></span>
@@ -165,16 +201,6 @@
             <li><a href="tools/ladder.html" data-keywords="사다리타기 랜덤 뽑기 내기 제비뽑기">
               <span class="t-ico" aria-hidden="true">🪜</span>
               <span class="t-body"><span class="t-name">사다리타기·랜덤 뽑기</span><span class="t-desc">참여자와 항목으로 공정하게</span></span>
-              <span class="t-arrow" aria-hidden="true">→</span>
-            </a></li>
-            <li><a href="tools/timer.html" data-keywords="뽀모도로 타이머 집중 공부 스톱워치 알람">
-              <span class="t-ico" aria-hidden="true">⏱️</span>
-              <span class="t-body"><span class="t-name">뽀모도로·타이머</span><span class="t-desc">25분 집중, 5분 휴식</span></span>
-              <span class="t-arrow" aria-hidden="true">→</span>
-            </a></li>
-            <li><a href="tools/pdf-jpg.html" data-keywords="pdf jpg 변환 이미지 합치기 묶음 저장">
-              <span class="t-ico" aria-hidden="true">🖼️</span>
-              <span class="t-body"><span class="t-name">PDF → JPG 변환기</span><span class="t-desc">페이지 선택·2~3장 묶음 저장</span></span>
               <span class="t-arrow" aria-hidden="true">→</span>
             </a></li>
           </ul>

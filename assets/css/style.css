@@ -227,8 +227,8 @@ button { font-family: inherit; }
 .section-head p { margin: 0; color: var(--muted); font-size: .92rem; }
 
 .cat-grid { display: grid; gap: 22px; }
-@media (min-width: 960px) {
-  .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 860px) {
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cat-grid .cat-card { height: 100%; }
 }
 .cat-card { padding: clamp(20px, 3vw, 30px); display: flex; flex-direction: column; }
@@ -445,6 +445,40 @@ button { font-family: inherit; }
   color: var(--muted); font-size: .92rem;
 }
 .tool-empty.is-show { display: block; }
+
+/* ---------- 세그먼트 탭 / QR / 단위 변환 보조 ---------- */
+.seg-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+}
+.seg-tab {
+  border: 1.5px solid var(--line-strong); background: var(--surface-2); color: var(--text-soft);
+  padding: 7px 14px; border-radius: 999px; font-size: .84rem; font-weight: 700; cursor: pointer;
+  transition: all .15s ease;
+}
+.seg-tab:hover { border-color: var(--brand); color: var(--text); }
+.seg-tab.is-active {
+  background: var(--brand); border-color: var(--brand); color: #fff;
+}
+.qr-preview-wrap {
+  display: grid; place-items: center; gap: 12px;
+  padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: #fff;
+}
+.qr-preview-wrap canvas { max-width: 240px; height: auto; display: block; }
+.unit-grid {
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+}
+.unit-item {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface-2); cursor: pointer; text-align: left;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.unit-item:hover { border-color: var(--brand); background: var(--surface); }
+.unit-item.is-source { border-color: var(--brand); background: var(--brand-soft); }
+.unit-item-name { font-size: .78rem; color: var(--muted); font-weight: 700; }
+.unit-item-val { font-size: 1.12rem; font-weight: 800; color: var(--text); word-break: break-all; }
 
 /* ---------- 계산기 레이아웃 ---------- */
 .calc-grid {

@@ -296,7 +296,7 @@
     var p = (location.pathname || '').toLowerCase();
     if (/\/(salary|loan|margin)\.html$/.test(p)) return 'finance';
     if (/\/(psu|used-pc)\.html$/.test(p)) return 'pc';
-    if (/\/(text-count|ladder|timer|pdf-jpg)\.html$/.test(p)) return 'daily';
+    if (/\/(text-count|ladder|timer|pdf-jpg|qr-share|date-calc|unit-conv)\.html$/.test(p)) return 'daily';
     return 'index';
   }
 
@@ -456,10 +456,13 @@
     'margin.html': { title: '할인·마진', icon: '🏷️' },
     'psu.html': { title: 'PC 파워', icon: '🔌' },
     'used-pc.html': { title: '중고 부품', icon: '🔍' },
-    'text-count.html': { title: '글자수 세기', icon: '🔤' },
-    'ladder.html': { title: '사다리타기', icon: '🪜' },
+    'pdf-jpg.html': { title: 'PDF→JPG', icon: '🖼️' },
+    'date-calc.html': { title: '날짜·D-Day', icon: '📆' },
+    'unit-conv.html': { title: '단위 변환', icon: '📐' },
     'timer.html': { title: '타이머', icon: '⏱️' },
-    'pdf-jpg.html': { title: 'PDF→JPG', icon: '🖼️' }
+    'qr-share.html': { title: 'QR·UTM 공유', icon: '📲' },
+    'text-count.html': { title: '글자수 세기', icon: '🔤' },
+    'ladder.html': { title: '사다리타기', icon: '🪜' }
   };
 
   function trackRecentTool() {
