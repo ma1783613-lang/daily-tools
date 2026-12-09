@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+# 배포 후 ma1783613-lang 를 실제 GitHub 사용자명으로 바꾸세요.
+Sitemap: https://ma1783613-lang.github.io/daily-tools/sitemap.xml

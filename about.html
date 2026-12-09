@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사이트 소개 — 데일리툴즈</title>
+<meta name="description" content="데일리툴즈는 연봉 실수령액·대출 이자·PC 파워·글자수·사다리타기·타이머를 제공하는 무료 도구 사이트입니다. 계산 기준과 운영 원칙, 문의 방법을 안내합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://ma1783613-lang.github.io/daily-tools/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리툴즈">
+<meta property="og:title" content="사이트 소개 — 데일리툴즈">
+<meta property="og:description" content="매일 쓰는 계산을 한곳에. 데일리툴즈의 계산 기준과 운영 원칙을 소개합니다.">
+<meta property="og:url" content="https://ma1783613-lang.github.io/daily-tools/about.html">
+<meta property="og:image" content="https://ma1783613-lang.github.io/daily-tools/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "사이트 소개",
+  "url": "https://ma1783613-lang.github.io/daily-tools/about.html",
+  "inLanguage": "ko-KR",
+  "isPartOf": { "@type": "WebSite", "name": "데일리툴즈", "url": "https://ma1783613-lang.github.io/daily-tools/" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      데일리툴즈
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="index.html#finance">금융</a>
+      <a href="index.html#pc">PC</a>
+      <a href="index.html#daily">일상</a>
+      <a href="about.html" class="is-active hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="main">
+  <div class="container" style="max-width:860px">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol><li><a href="index.html">홈</a></li><li>사이트 소개</li></ol>
+    </nav>
+    <div class="page-head">
+      <h1>사이트 소개</h1>
+      <p class="lead">계산기를 찾아 헤매지 않도록, 매일 쓰는 도구를 한곳에 모았습니다.</p>
+    </div>
+
+    <div class="prose">
+      <h2>데일리툴즈란?</h2>
+      <p>데일리툴즈는 연봉 실수령액, 대출 이자, 할인·부가세·마진, PC 파워 용량, 중고 부품 적정가, 글자수, 사다리타기, 타이머까지 여덟 가지 실용 도구를 제공하는 무료 웹사이트입니다. 회원가입이나 앱 설치 없이 브라우저에서 바로 사용할 수 있고, 모바일과 PC 어디서나 같은 결과를 보여 줍니다.</p>
+      <p>모든 계산은 사용자의 브라우저 안에서 자바스크립트로 이루어집니다. 연봉·대출금액·매물 가격 같은 입력값은 서버로 전송되지 않으며, 사이트 운영자가 볼 수 없습니다.</p>
+
+      <h2>계산 기준</h2>
+      <ul>
+        <li><strong>연봉 실수령액</strong>: 2026년 공개된 4대보험 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%, 고용보험 0.9%)과 소득세 기본세율을 적용한 근사 계산입니다. 원천징수 간이세액표와는 소액 차이가 날 수 있습니다.</li>
+        <li><strong>대출 이자</strong>: 연이율을 12로 나눈 월 단리 기준입니다. 은행별 일수 계산, 인지세, 중도상환수수료는 반영하지 않습니다.</li>
+        <li><strong>PC 파워</strong>: CPU 최대 터보/PPT와 GPU TGP, 부품별 추정 전력을 더한 뒤 1.4배 여유를 두고 표준 용량으로 올림합니다.</li>
+        <li><strong>중고 적정가</strong>: 신품가에 사용 기간별 감가 계수와 잔여 A/S 프리미엄을 적용한 참고 모델입니다. 실제 시세와 다를 수 있습니다.</li>
+        <li><strong>바이트</strong>: EUC-KR(CP949)과 UTF-8 기준을 함께 표시합니다.</li>
+      </ul>
+      <p>각 도구 페이지에 더 자세한 계산 방식과 한계를 적어 두었습니다. 결과는 참고용이며, 법적·재무적·세무적 조언이 아닙니다.</p>
+
+      <h2>운영 원칙</h2>
+      <ul>
+        <li><strong>개인정보 최소화</strong>: 계산을 위해 입력한 값을 수집하지 않습니다. 다크모드 설정과 중고 부품 후보 목록만 브라우저에 저장됩니다.</li>
+        <li><strong>투명한 광고</strong>: 사이트 운영 비용을 위해 광고나 제휴 링크가 표시될 수 있으며, 광고 영역은 콘텐츠와 구분해 표시합니다.</li>
+        <li><strong>정확성 개선</strong>: 요율이나 계산 방식이 바뀌면 페이지를 업데이트합니다. 오류를 발견하면 알려 주세요.</li>
+      </ul>
+
+      <h2 id="contact">문의</h2>
+      <p>오류 제보, 기능 제안, 광고·제휴 문의는 아래 저장소의 이슈로 남겨 주세요. 확인 후 순차적으로 답변드립니다.</p>
+      <p><a href="https://github.com/ma1783613-lang/daily-tools/issues" target="_blank" rel="noopener">GitHub 저장소 이슈 남기기 →</a></p>
+      <p class="small muted">운영자: 데일리툴즈 운영팀 · 사이트 주소: https://ma1783613-lang.github.io/daily-tools/</p>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#finance">금융 계산기</a>
+        <a href="index.html#pc">PC 도구</a>
+        <a href="index.html#daily">일상 도구</a>
+        <a href="about.html">사이트 소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DailyTools</span>
+      <span class="disclaimer">계산 결과는 참고용이며 법적·재무적 조언이 아닙니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/ads-config.js"></script>
+<script src="assets/js/common.js"></script>
+</body>
+</html>

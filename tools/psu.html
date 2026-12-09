@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC 파워 용량 계산기 — CPU·GPU 소비전력으로 권장 W 계산 | 데일리툴즈</title>
+<meta name="description" content="CPU와 그래픽카드, RAM·SSD·팬 구성을 선택하면 예상 최대 소비전력과 권장 파워서플라이 용량(W)을 계산합니다. RTX 3060·4060·5060, 라이젠·인텔 등 주요 모델 지원.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://ma1783613-lang.github.io/daily-tools/tools/psu.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리툴즈">
+<meta property="og:title" content="PC 파워 용량 계산기 — 권장 파워서플라이 W | 데일리툴즈">
+<meta property="og:description" content="CPU·GPU 조합별 예상 소비전력과 권장 파워 용량을 바로 계산하세요.">
+<meta property="og:url" content="https://ma1783613-lang.github.io/daily-tools/tools/psu.html">
+<meta property="og:image" content="https://ma1783613-lang.github.io/daily-tools/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PC 파워 용량 계산기",
+  "url": "https://ma1783613-lang.github.io/daily-tools/tools/psu.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "CPU·GPU·저장장치 구성을 바탕으로 예상 소비전력과 권장 파워서플라이 용량을 계산하는 무료 도구"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "권장 파워 용량은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "CPU 최대 터보 전력과 그래픽카드 TGP, 메인보드·RAM·저장장치·팬 전력을 더한 예상 최대 소비전력에 1.4배 여유를 두고 표준 용량으로 올림합니다. 순간 피크와 파워 노화를 고려한 값입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계산된 용량보다 큰 파워를 사면 낭비인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "너무 큰 용량은 효율 구간을 벗어나 약간 손해일 수 있지만, 100~200W 여유는 업그레이드와 안정성에 도움이 됩니다. 반대로 용량이 부족하면 갑자기 꺼지거나 부품 수명이 줄어듭니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "RTX 5060에는 몇 W 파워가 필요한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "RTX 5060(145W)과 보급형 CPU 조합이면 450~500W면 충분합니다. 상위 CPU나 저장장치가 많으면 550~600W를 권장합니다." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ma1783613-lang.github.io/daily-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "PC 견적·파워", "item": "https://ma1783613-lang.github.io/daily-tools/#pc" },
+    { "@type": "ListItem", "position": 3, "name": "PC 파워 용량 계산기", "item": "https://ma1783613-lang.github.io/daily-tools/tools/psu.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      데일리툴즈
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance">금융</a>
+      <a href="../index.html#pc" class="is-active">PC</a>
+      <a href="../index.html#daily">일상</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="PC 도구">
+  <div class="container">
+    <a href="psu.html" class="is-active" aria-current="page">파워 용량</a>
+    <a href="used-pc.html">중고 부품 가성비</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="../index.html">홈</a></li>
+        <li>PC 견적·파워</li>
+        <li>파워 용량</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>PC 파워 용량 계산기</h1>
+      <p class="lead">CPU와 그래픽카드, 저장장치 구성을 고르면 예상 최대 소비전력과 권장 파워서플라이 용량을 계산합니다. 파워를 너무 낮게 잡아 생기는 갑작스러운 꺼짐을 미리 막아 보세요.</p>
+      <div class="meta">
+        <span class="pill">CPU 최대 전력</span>
+        <span class="pill">GPU TGP</span>
+        <span class="pill">1.4배 여유율</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="calc-grid" aria-label="PC 파워 용량 계산">
+      <form class="calc-card card" id="psuForm" autocomplete="off">
+        <h2><span class="step-dot">1</span>부품 구성</h2>
+        <div class="field">
+          <label for="psuCpu">CPU</label>
+          <select class="input" id="psuCpu">
+            <optgroup label="인텔 (LGA1700 / 1851)">
+              <option value="i3-12100" data-w="89">i3-12100 (89W)</option>
+              <option value="i5-12400" data-w="117" selected>i5-12400 (117W)</option>
+              <option value="i5-13400" data-w="154">i5-13400 (154W)</option>
+              <option value="i5-14400" data-w="148">i5-14400 (148W)</option>
+              <option value="i5-14600K" data-w="181">i5-14600K (181W)</option>
+              <option value="i7-12700" data-w="180">i7-12700 (180W)</option>
+              <option value="i7-13700K" data-w="253">i7-13700K (253W)</option>
+              <option value="i7-14700K" data-w="253">i7-14700K (253W)</option>
+              <option value="i9-13900K" data-w="253">i9-13900K (253W)</option>
+              <option value="i9-14900K" data-w="253">i9-14900K (253W)</option>
+              <option value="ultra5-245k" data-w="159">Core Ultra 5 245K (159W)</option>
+              <option value="ultra7-265k" data-w="250">Core Ultra 7 265K (250W)</option>
+              <option value="ultra9-285k" data-w="250">Core Ultra 9 285K (250W)</option>
+            </optgroup>
+            <optgroup label="AMD (AM4 / AM5)">
+              <option value="r5-5600" data-w="88">라이젠 5 5600 (88W)</option>
+              <option value="r5-5600x" data-w="88">라이젠 5 5600X (88W)</option>
+              <option value="r7-5700x3d" data-w="105">라이젠 7 5700X3D (105W)</option>
+              <option value="r7-5800x3d" data-w="105">라이젠 7 5800X3D (105W)</option>
+              <option value="r5-7500f" data-w="88">라이젠 5 7500F (88W)</option>
+              <option value="r5-7600" data-w="88">라이젠 5 7600 (88W)</option>
+              <option value="r5-7600x" data-w="105">라이젠 5 7600X (105W)</option>
+              <option value="r7-7800x3d" data-w="120">라이젠 7 7800X3D (120W)</option>
+              <option value="r9-7900x" data-w="170">라이젠 9 7900X (170W)</option>
+              <option value="r9-7950x" data-w="230">라이젠 9 7950X (230W)</option>
+              <option value="r5-9600x" data-w="88">라이젠 5 9600X (88W)</option>
+              <option value="r7-9700x" data-w="88">라이젠 7 9700X (88W)</option>
+              <option value="r7-9800x3d" data-w="120">라이젠 7 9800X3D (120W)</option>
+              <option value="r9-9950x" data-w="230">라이젠 9 9950X (230W)</option>
+            </optgroup>
+            <optgroup label="사무용·저전력">
+              <option value="i3-10100" data-w="65">i3-10100 (65W)</option>
+              <option value="i5-10400" data-w="134">i5-10400 (134W)</option>
+              <option value="r3-3200g" data-w="65">라이젠 3 3200G (65W)</option>
+              <option value="r5-5600g" data-w="88">라이젠 5 5600G (88W)</option>
+              <option value="n100" data-w="25">인텔 N100 (25W)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="psuGpu">그래픽카드</label>
+          <select class="input" id="psuGpu">
+            <optgroup label="NVIDIA GeForce">
+              <option value="igpu" data-w="0">내장 그래픽 (0W)</option>
+              <option value="gtx1660s" data-w="125">GTX 1660 Super (125W)</option>
+              <option value="rtx3060" data-w="170" selected>RTX 3060 12GB (170W)</option>
+              <option value="rtx3060ti" data-w="200">RTX 3060 Ti (200W)</option>
+              <option value="rtx3070" data-w="220">RTX 3070 (220W)</option>
+              <option value="rtx3080" data-w="320">RTX 3080 (320W)</option>
+              <option value="rtx4060" data-w="115">RTX 4060 (115W)</option>
+              <option value="rtx4060ti" data-w="160">RTX 4060 Ti (160W)</option>
+              <option value="rtx4070" data-w="200">RTX 4070 (200W)</option>
+              <option value="rtx4070s" data-w="220">RTX 4070 SUPER (220W)</option>
+              <option value="rtx4070tis" data-w="285">RTX 4070 Ti SUPER (285W)</option>
+              <option value="rtx4080s" data-w="320">RTX 4080 SUPER (320W)</option>
+              <option value="rtx5060" data-w="145">RTX 5060 (145W)</option>
+              <option value="rtx5060ti" data-w="180">RTX 5060 Ti (180W)</option>
+              <option value="rtx5070" data-w="250">RTX 5070 (250W)</option>
+              <option value="rtx5070ti" data-w="300">RTX 5070 Ti (300W)</option>
+              <option value="rtx5080" data-w="360">RTX 5080 (360W)</option>
+              <option value="rtx5090" data-w="575">RTX 5090 (575W)</option>
+            </optgroup>
+            <optgroup label="AMD Radeon">
+              <option value="rx6600" data-w="132">RX 6600 (132W)</option>
+              <option value="rx6700xt" data-w="230">RX 6700 XT (230W)</option>
+              <option value="rx7600" data-w="165">RX 7600 (165W)</option>
+              <option value="rx7700xt" data-w="245">RX 7700 XT (245W)</option>
+              <option value="rx7800xt" data-w="263">RX 7800 XT (263W)</option>
+              <option value="rx7900xtx" data-w="355">RX 7900 XTX (355W)</option>
+              <option value="rx9060xt" data-w="160">RX 9060 XT (160W)</option>
+              <option value="rx9070" data-w="220">RX 9070 (220W)</option>
+              <option value="rx9070xt" data-w="304">RX 9070 XT (304W)</option>
+            </optgroup>
+            <optgroup label="Intel Arc">
+              <option value="arc-a750" data-w="225">Arc A750 (225W)</option>
+              <option value="arc-b580" data-w="190">Arc B580 (190W)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="psuRam">RAM</label>
+            <select class="input" id="psuRam">
+              <option value="1">1개</option>
+              <option value="2" selected>2개</option>
+              <option value="3">3개</option>
+              <option value="4">4개</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="psuNvme">NVMe SSD</label>
+            <select class="input" id="psuNvme">
+              <option value="0">없음</option>
+              <option value="1" selected>1개</option>
+              <option value="2">2개</option>
+              <option value="3">3개</option>
+              <option value="4">4개</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="psuSata">SATA SSD</label>
+            <select class="input" id="psuSata">
+              <option value="0" selected>없음</option>
+              <option value="1">1개</option>
+              <option value="2">2개</option>
+              <option value="3">3개</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="psuHdd">HDD</label>
+            <select class="input" id="psuHdd">
+              <option value="0" selected>없음</option>
+              <option value="1">1개</option>
+              <option value="2">2개</option>
+              <option value="3">3개</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="psuFans">케이스 팬</label>
+            <select class="input" id="psuFans">
+              <option value="0">없음</option>
+              <option value="1">1개</option>
+              <option value="2">2개</option>
+              <option value="3" selected>3개</option>
+              <option value="4">4개</option>
+              <option value="6">6개</option>
+              <option value="8">8개</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="psuCooler">CPU 쿨러</label>
+            <select class="input" id="psuCooler">
+              <option value="5" selected>공랭 (5W)</option>
+              <option value="15">수랭 (15W)</option>
+              <option value="0">패시브 (0W)</option>
+            </select>
+          </div>
+        </div>
+        <div class="switch-row">
+          <span>RGB 조명 사용</span>
+          <label class="switch"><input type="checkbox" id="psuRgb" aria-label="RGB 조명 사용"><span class="track"></span></label>
+        </div>
+        <p class="note"><strong>기준</strong> CPU는 제조사 최대 터보/PPT, GPU는 TGP 기준입니다. 오버클럭·수냉 펌프·캡처카드 등 추가 장치는 여유율로 흡수합니다.</p>
+      </form>
+
+      <div class="card result-card" aria-live="polite">
+        <div class="result-hero">
+          <span class="label">권장 파워서플라이</span>
+          <strong class="value" id="psuRecommended">—</strong>
+          <span class="sub" id="psuSub">구성을 선택해 주세요</span>
+          <div class="mt-2"><span class="badge badge-neutral" id="psuBadge">—</span></div>
+        </div>
+        <div class="result-body">
+          <div class="stat-grid mb-2">
+            <div class="stat"><span class="k">예상 최대 소비전력</span><span class="v" id="psuTotal">—</span></div>
+            <div class="stat"><span class="k">권장 여유율</span><span class="v" id="psuHeadroom">—</span></div>
+            <div class="stat"><span class="k">아이들 추정</span><span class="v" id="psuIdle">—</span></div>
+          </div>
+
+          <h3 style="font-size:.98rem">전력 구성</h3>
+          <div class="table-scroll">
+            <table class="data">
+              <caption class="sr-only">부품별 예상 소비전력</caption>
+              <thead><tr><th scope="col">부품</th><th scope="col">예상 전력</th></tr></thead>
+              <tbody id="psuBreakdown">
+                <tr><td colspan="2" class="center muted">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" id="psuGuide">구성을 선택하면 파워 등급 가이드가 표시됩니다.</p>
+          <p class="note" style="border-left-color:var(--warn)"><strong>주의</strong> 순간 피크는 표시값의 2배까지 올라갈 수 있습니다. 80PLUS 등급과 12V 출력, 커넥터 수를 함께 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="prose">
+        <h2>파워 용량, 왜 여유가 필요할까요?</h2>
+        <p>파워서플라이는 표기 용량의 100%를 오랫동안 안정적으로 내보내지 못합니다. 온도가 오르고 부품이 노화되면 실제 공급 가능한 전력은 줄어듭니다. 또 그래픽카드는 평균 소비전력(TGP)보다 순간적으로 훨씬 큰 전류를 끌어당기는 <strong>트랜지언트(transient)</strong> 현상이 있습니다. RTX 30·40·50 시리즈처럼 빠르게 전력이 변하는 카드는 이 피크가 특히 큽니다.</p>
+        <p>그래서 이 계산기는 부품 전력 합계에 <strong>1.4배</strong>의 여유를 두고, 450W부터 50W 단위의 표준 용량 중 필요한 값 이상으로 올림합니다. 예를 들어 합계 487W라면 500W, 747W라면 750W, 943W라면 1000W를 권장합니다.</p>
+
+        <h2>부품별 전력 기준</h2>
+        <ul>
+          <li><strong>CPU</strong>: 제조사가 공개한 최대 터보 전력(PL2/PPT). 실제 게임에서는 이보다 낮게 쓰는 경우가 많습니다.</li>
+          <li><strong>그래픽카드</strong>: 카드 전체 소비전력인 TGP. RTX 3060 170W, RTX 4060 115W, RTX 5060 145W, RTX 5090 575W입니다.</li>
+          <li><strong>메인보드</strong>: 35W, <strong>RAM</strong>: 개당 3W, <strong>NVMe</strong>: 개당 7W, <strong>SATA SSD</strong>: 개당 5W, <strong>HDD</strong>: 개당 9W.</li>
+          <li><strong>팬</strong>: 개당 2.5W, <strong>공랭 쿨러</strong> 5W, <strong>수랭 쿨러</strong> 15W, <strong>RGB</strong> 10W.</li>
+        </ul>
+
+        <h3>견적 예시</h3>
+        <div class="table-scroll">
+          <table class="data">
+            <caption class="sr-only">구성별 예상 소비전력과 권장 파워</caption>
+            <thead><tr><th scope="col">구성</th><th scope="col">예상 최대</th><th scope="col">권장 파워</th></tr></thead>
+            <tbody>
+              <tr><td>i5-12400 + RTX 3060 + RAM 2 + NVMe 1</td><td>약 348W</td><td>500W</td></tr>
+              <tr><td>라이젠 5 7500F + RTX 5060</td><td>약 294W</td><td>450W</td></tr>
+              <tr><td>i7-14700K + RTX 4070 SUPER</td><td>약 534W</td><td>750W</td></tr>
+              <tr><td>i9-14900K + RTX 5080</td><td>약 674W</td><td>1000W</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>파워를 고를 때 함께 볼 것</h2>
+        <ul>
+          <li><strong>80PLUS 등급</strong>: 브론즈·골드·플래티넘. 등급이 높을수록 효율과 발열이 유리합니다.</li>
+          <li><strong>12V 출력</strong>: 요즘 부품은 대부분 12V를 씁니다. 12V 레일의 암페어(A)와 와트(W)를 확인하세요.</li>
+          <li><strong>커넥터</strong>: RTX 40·50 시리즈는 12V-2x6(12VHPWR) 케이블이 필요합니다. ATX 3.x 파워는 기본 포함되는 경우가 많습니다.</li>
+          <li><strong>크기</strong>: 케이스에 들어가는 파워 길이(ATX 140mm·160mm 등)를 확인하세요.</li>
+          <li><strong>보증</strong>: 5~10년 보증 제품이 장기적으로 안전합니다.</li>
+        </ul>
+
+        <div class="callout warn">
+          <p><strong>주의</strong> 저가형 파워는 표기 용량과 실제 공급 능력이 다를 수 있습니다. 계산 결과는 필요 용량의 하한선으로 보고, 검증된 브랜드의 정격 제품을 고르세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details>
+          <summary>RTX 5090에는 1000W면 충분한가요?</summary>
+          <div class="a"><p>이 계산기는 i9-14900K(253W)와 RTX 5090(575W), 기본 구성 기준으로 약 674W를 계산해 1000W를 권장합니다. 다만 순간 피크와 오버클럭을 고려하면 1200W ATX 3.1 제품을 쓰는 사례도 많습니다. 케이스와 예산에 따라 선택하세요.</p></div>
+        </details>
+        <details>
+          <summary>계산 결과보다 낮은 파워를 쓰면 어떻게 되나요?</summary>
+          <div class="a"><p>부하가 높은 순간 전원이 꺼지거나, 재부팅·블루스크린이 생기고, 장기적으로 파워와 부품 수명이 줄 수 있습니다. 특히 그래픽카드 순간 피크가 큰 구성은 여유를 두는 것이 안전합니다.</p></div>
+        </details>
+        <details>
+          <summary>내장 그래픽이면 450W면 충분한가요?</summary>
+          <div class="a"><p>네. 내장 그래픽 사무용 구성은 실제 소비전력이 100W 안팎이라 450W면 넉넉합니다. 다만 나중에 그래픽카드를 추가할 계획이라면 500~600W를 미리 선택하는 편이 좋습니다.</p></div>
+        </details>
+        <details>
+          <summary>파워 효율 등급이 전기요금을 줄여 주나요?</summary>
+          <div class="a"><p>효율이 높으면 같은 출력에 더 적은 전력을 끌어와 전기요금과 발열이 조금 줄어듭니다. 다만 하루 몇 시간 사용하는 가정용 PC에서는 등급 차이보다 용량을 적정하게 맞추는 것이 더 중요합니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="used-pc.html"><strong>중고 부품 가성비 체크</strong><span>중고 그래픽카드 적정가 판정</span></a>
+        <a href="margin.html"><strong>마진·부가세 계산기</strong><span>부품 되팔 때 마진 계산</span></a>
+        <a href="timer.html"><strong>뽀모도로 타이머</strong><span>조립 전 공부 시간 관리</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="psu.html">파워 용량</a>
+        <a href="used-pc.html">중고 가성비</a>
+        <a href="../index.html#daily">일상 도구</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DailyTools</span>
+      <span class="disclaimer">계산 결과는 참고용입니다. 제품 사양과 시스템 구성에 따라 실제 소비전력은 달라질 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/psu.js"></script>
+</body>
+</html>

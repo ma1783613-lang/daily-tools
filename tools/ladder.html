@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사다리타기·랜덤 뽑기 — 공정한 제비뽑기 | 데일리툴즈</title>
+<meta name="description" content="참여자와 항목을 입력하면 사다리를 무작위로 만들어 결과를 애니메이션으로 보여줍니다. 중복 없는 랜덤 뽑기, 역할·내기·커피값 정하기에 활용하세요.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://ma1783613-lang.github.io/daily-tools/tools/ladder.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리툴즈">
+<meta property="og:title" content="사다리타기·랜덤 뽑기 | 데일리툴즈">
+<meta property="og:description" content="참여자와 항목만 넣으면 공정하게 결과를 뽑아 줍니다.">
+<meta property="og:url" content="https://ma1783613-lang.github.io/daily-tools/tools/ladder.html">
+<meta property="og:image" content="https://ma1783613-lang.github.io/daily-tools/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "사다리타기·랜덤 뽑기",
+  "url": "https://ma1783613-lang.github.io/daily-tools/tools/ladder.html",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "참여자와 항목으로 사다리타기와 랜덤 뽑기를 하는 무료 도구"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "사다리타기는 정말 공정한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "사다리의 가로발판을 매번 무작위로 새로 만들기 때문에 특정 사람에게 유리하게 결과가 고정되지 않습니다. 다만 결과를 미리 조작할 수는 없도록 화면에 경로가 공개됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "참여자는 몇 명까지 가능한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2명에서 8명까지 지원합니다. 항목 수는 참여자 수와 같아야 하며, 항목이 부족하면 결과를 만들 수 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "랜덤 뽑기는 중복 없이 뽑을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. '중복 없이 뽑기'를 체크하면 한 번 뽑힌 항목은 다음 추첨에서 제외됩니다. 체크하지 않으면 같은 항목이 여러 번 나올 수 있습니다." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ma1783613-lang.github.io/daily-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "일상 유틸리티", "item": "https://ma1783613-lang.github.io/daily-tools/#daily" },
+    { "@type": "ListItem", "position": 3, "name": "사다리타기·랜덤 뽑기", "item": "https://ma1783613-lang.github.io/daily-tools/tools/ladder.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      데일리툴즈
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance">금융</a>
+      <a href="../index.html#pc">PC</a>
+      <a href="../index.html#daily" class="is-active">일상</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="일상 유틸리티">
+  <div class="container">
+    <a href="text-count.html">글자수 세기</a>
+    <a href="ladder.html" class="is-active" aria-current="page">사다리타기</a>
+    <a href="timer.html">타이머</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="../index.html">홈</a></li>
+        <li>일상 유틸리티</li>
+        <li>사다리타기</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>사다리타기 · 랜덤 뽑기</h1>
+      <p class="lead">참여자와 항목을 한 줄에 하나씩 입력하면 사다리를 새로 만들고, 결과를 한 명씩 보여줍니다. 내기·역할 분담·커피값 정하기에 딱 맞습니다.</p>
+      <div class="meta">
+        <span class="pill">2~8명</span>
+        <span class="pill">무작위 사다리</span>
+        <span class="pill">랜덤 뽑기</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="calc-grid" aria-label="사다리타기">
+      <form class="calc-card card" id="ladderForm" autocomplete="off">
+        <h2><span class="step-dot">1</span>참여자와 항목</h2>
+        <div class="field">
+          <label for="ladderPeople">참여자 <span class="muted" id="peopleCount">4명</span></label>
+          <textarea class="input" id="ladderPeople" rows="4" style="resize:vertical">나
+친구 A
+친구 B
+친구 C</textarea>
+          <p class="hint">한 줄에 한 명씩, 2~8명까지 입력하세요.</p>
+        </div>
+        <div class="field">
+          <label for="ladderItems">항목 <span class="muted" id="itemCount">4개</span></label>
+          <textarea class="input" id="ladderItems" rows="4" style="resize:vertical">아메리카노
+라떼
+주스
+물</textarea>
+          <p class="hint">참여자 수와 같은 개수로 입력하세요. 순서는 무작위로 섞입니다.</p>
+        </div>
+        <p class="hint" id="ladderMessage" hidden style="color:var(--bad)"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-block" type="button" id="ladderBuild" style="flex:1">사다리 만들기</button>
+          <button class="btn btn-secondary" type="button" id="ladderSample">예시</button>
+        </div>
+      </form>
+
+      <div class="card result-card" aria-live="polite">
+        <div class="result-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px">
+            <h2 style="margin:0;font-size:1rem">사다리 결과</h2>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-sm" type="button" id="ladderReveal">결과 보기</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="ladderReset">초기화</button>
+            </div>
+          </div>
+          <div class="ladder-stage" id="ladderStage"></div>
+          <div class="ladder-result-list" id="ladderResult"></div>
+          <p class="note">사다리를 새로 만들 때마다 가로발판이 무작위로 바뀝니다. 결과가 마음에 들지 않아도 다시 뽑으면 공정합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="card card-pad">
+        <div class="section-head" style="margin-bottom:12px">
+          <h2 style="font-size:1.15rem">🎲 랜덤 뽑기</h2>
+          <p>추첨·당번·메뉴 정하기에 사용하세요.</p>
+        </div>
+        <div class="grid-2" style="gap:22px">
+          <div>
+            <div class="field">
+              <label for="pickItems">항목 (한 줄에 하나)</label>
+              <textarea class="input" id="pickItems" rows="5" style="resize:vertical">치킨
+피자
+족발
+떡볶이</textarea>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="pickCount">뽑을 개수</label>
+                <input class="input" id="pickCount" type="number" value="1" min="1" max="30">
+              </div>
+              <div class="field" style="display:flex;align-items:flex-end">
+                <div class="switch-row" style="width:100%;padding-bottom:10px">
+                  <span>중복 없이 뽑기</span>
+                  <label class="switch"><input type="checkbox" id="pickNoRepeat" aria-label="중복 없이 뽑기" checked><span class="track"></span></label>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-block" type="button" id="pickBtn">뽑기</button>
+          </div>
+          <div>
+            <span class="field-label">결과</span>
+            <div class="chip-grid" id="pickResult" aria-live="polite">
+              <span class="muted small">뽑기 버튼을 누르면 결과가 나옵니다.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="prose">
+        <h2>사다리타기, 이렇게 공정합니다</h2>
+        <p>사다리타기는 참여자마다 세로줄을 하나씩 잡고, 가로발판을 따라 내려가며 도착한 항목을 결과로 삼는 방식입니다. 이 도구는 사다리를 만들 때마다 가로발판의 위치를 <strong>암호학적 난수(crypto.getRandomValues)</strong>로 새로 배치합니다. 미리 정해진 결과가 없고, 같은 조건으로 다시 만들면 다른 결과가 나옵니다.</p>
+        <p>결과는 한 명씩 경로를 색으로 표시하며 공개됩니다. 누가 어디로 내려갔는지 눈으로 확인할 수 있어, 회의나 모임에서 "조작 아니냐"는 의심을 줄일 수 있습니다.</p>
+
+        <h3>이런 때 쓰세요</h3>
+        <ul>
+          <li><strong>역할 분담</strong>: 발표자, 서기, 청소 당번을 정할 때</li>
+          <li><strong>내기</strong>: 커피값, 점심 메뉴, 노래방 순서 정하기</li>
+          <li><strong>선물 교환</strong>: 참여자와 준비한 선물을 1:1로 매칭</li>
+          <li><strong>팀 편성</strong>: 항목 자리에 팀 이름을 넣으면 무작위 배정</li>
+        </ul>
+
+        <h3>랜덤 뽑기 활용법</h3>
+        <p>사다리와 달리 뽑을 개수를 자유롭게 정할 수 있습니다. "중복 없이 뽑기"를 켜면 한 번 뽑힌 항목은 제외되어 추첨·당첨자 발표에 적합합니다. 체크를 끄면 같은 항목이 여러 번 나올 수 있어, 주사위처럼 독립적인 추첨을 할 때 사용하세요.</p>
+
+        <div class="callout">
+          <p><strong>팁</strong> 참여자 이름이 길면 사다리 위쪽에서 줄임표로 표시됩니다. 결과 목록에서는 전체 이름이 그대로 보이니 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details>
+          <summary>결과를 미리 정해 둘 수 있나요?</summary>
+          <div class="a"><p>아니요. 사다리는 매번 무작위로 생성되며 결과를 지정하는 기능은 없습니다. 그래서 내기나 추첨에 공정하게 쓸 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>참여자 수와 항목 수가 다르면 어떻게 되나요?</summary>
+          <div class="a"><p>사다리타기는 1:1 매칭이라 두 수가 같아야 합니다. 다르면 오류 메시지가 나오고 사다리를 만들지 않습니다. 항목이 부족하면 빈 줄을 추가하거나 항목을 늘려 주세요.</p></div>
+        </details>
+        <details>
+          <summary>모바일에서도 사다리가 잘 보이나요?</summary>
+          <div class="a"><p>네. 사다리 그림은 화면 너비에 맞춰 줄어들고, 참여자가 많으면 가로로 스크롤할 수 있습니다. 휴대폰을 가로로 돌리면 더 넓게 볼 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>랜덤 뽑기 결과가 계속 같은 항목만 나와요.</summary>
+          <div class="a"><p>난수이므로 우연히 같은 결과가 나올 수 있습니다. 특정 항목이 반복되는 것이 불가능하다고 느껴지면 "중복 없이 뽑기"를 켜거나 항목 순서를 바꿔 다시 시도해 보세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="timer.html"><strong>뽀모도로 타이머</strong><span>내기 후 집중 시간 관리</span></a>
+        <a href="text-count.html"><strong>글자수 세기</strong><span>결과 공지 문구 다듬기</span></a>
+        <a href="../tools/margin.html"><strong>마진 계산기</strong><span>커피값·회비 정산</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="text-count.html">글자수 세기</a>
+        <a href="ladder.html">사다리타기</a>
+        <a href="timer.html">타이머</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DailyTools</span>
+      <span class="disclaimer">사다리·랜덤 결과는 무작위이며, 중요한 결정의 유일한 근거로 사용하지 마세요.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/ladder.js"></script>
+</body>
+</html>

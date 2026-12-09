@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중고 부품 가성비 체크 — 적정가·할인율 계산 | 데일리툴즈</title>
+<meta name="description" content="신품 최저가와 중고가, 사용 기간, 잔여 A/S를 입력하면 중고 부품의 적정가 범위와 할인율을 계산합니다. 후보를 저장해 여러 매물을 한눈에 비교하세요.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://ma1783613-lang.github.io/daily-tools/tools/used-pc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리툴즈">
+<meta property="og:title" content="중고 부품 가성비 체크 — 적정가 판정 | 데일리툴즈">
+<meta property="og:description" content="중고 그래픽카드·CPU·메인보드가 적정가인지 3초 만에 판정하고 후보를 비교하세요.">
+<meta property="og:url" content="https://ma1783613-lang.github.io/daily-tools/tools/used-pc.html">
+<meta property="og:image" content="https://ma1783613-lang.github.io/daily-tools/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "중고 부품 가성비 체크",
+  "url": "https://ma1783613-lang.github.io/daily-tools/tools/used-pc.html",
+  "applicationCategory": "ShoppingApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "신품가 대비 중고가 할인율과 사용 기간·잔여 A/S를 반영한 적정가를 계산하는 무료 도구"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "적정가는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "신품 최저가에 사용 개월별 감가 계수(예: 12개월 75%, 36개월 52%)를 곱하고, 잔여 A/S 비율에 따라 최대 8%포인트의 프리미엄을 더합니다. 여기에 ±7% 범위를 적용해 적정가 구간을 제시합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "중고 그래픽카드 살 때 무엇을 확인해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "보증 잔여 기간과 시리얼, 채굴·과도한 오버클럭 이력, 팬과 쿨러 상태, 3D 부하 테스트 온도, 12V 커넥터 변색 여부를 확인하세요. 가능하면 직거래로 실제 화면과 온도를 보는 것이 안전합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "A/S가 끝난 제품은 얼마나 깎아야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "보증이 끝나면 고장 위험을 구매자가 떠안으므로 일반적으로 잔여 보증이 있을 때보다 5~10% 더 낮은 가격이 적정합니다. 이 계산기의 프리미엄(최대 8%)이 그 차이를 반영합니다." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ma1783613-lang.github.io/daily-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "PC 견적·파워", "item": "https://ma1783613-lang.github.io/daily-tools/#pc" },
+    { "@type": "ListItem", "position": 3, "name": "중고 부품 가성비 체크", "item": "https://ma1783613-lang.github.io/daily-tools/tools/used-pc.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      데일리툴즈
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance">금융</a>
+      <a href="../index.html#pc" class="is-active">PC</a>
+      <a href="../index.html#daily">일상</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="PC 도구">
+  <div class="container">
+    <a href="psu.html">파워 용량</a>
+    <a href="used-pc.html" class="is-active" aria-current="page">중고 부품 가성비</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="../index.html">홈</a></li>
+        <li>PC 견적·파워</li>
+        <li>중고 부품 가성비</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>중고 부품 가성비 체크</h1>
+      <p class="lead">신품 최저가와 중고가, 사용 기간, 남은 A/S를 넣으면 이 매물이 적정가인지 판정합니다. 마음에 드는 후보를 저장해 여러 개를 나란히 비교해 보세요.</p>
+      <div class="meta">
+        <span class="pill">적정가 범위</span>
+        <span class="pill">감가 + A/S 반영</span>
+        <span class="pill">후보 저장·비교</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="calc-grid" aria-label="중고 부품 가성비 계산">
+      <form class="calc-card card" id="usedForm" autocomplete="off">
+        <h2><span class="step-dot">1</span>매물 정보</h2>
+        <div class="field">
+          <label for="usedName">부품 이름</label>
+          <input class="input" id="usedName" type="text" value="RTX 3060 12GB" placeholder="예: RTX 3060 12GB, i5-12400">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="usedNewPrice">신품 최저가</label>
+            <div class="input-wrap">
+              <input class="input" id="usedNewPrice" data-money="won" type="text" value="350,000" inputmode="numeric">
+              <span class="input-unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="usedPrice">중고 판매가</label>
+            <div class="input-wrap">
+              <input class="input" id="usedPrice" data-money="won" type="text" value="200,000" inputmode="numeric">
+              <span class="input-unit">원</span>
+            </div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="usedAge">사용 기간</label>
+            <div class="input-wrap">
+              <input class="input" id="usedAge" type="number" value="30" min="0" max="120" step="1">
+              <span class="input-unit">개월</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="usedWarrantyLeft">남은 A/S</label>
+            <div class="input-wrap">
+              <input class="input" id="usedWarrantyLeft" type="number" value="6" min="0" max="120" step="1">
+              <span class="input-unit">개월</span>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="usedWarrantyTotal">보증 총 기간</label>
+          <div class="input-wrap">
+            <input class="input" id="usedWarrantyTotal" type="number" value="36" min="1" max="120" step="1">
+            <span class="input-unit">개월</span>
+          </div>
+          <p class="hint">제조사 보증 기준입니다. 보통 그래픽카드 3년, CPU 3년, 메인보드 3~5년입니다.</p>
+        </div>
+        <div class="field">
+          <label for="usedMemo">메모</label>
+          <textarea class="input" id="usedMemo" rows="2" placeholder="예: 채굴 이력 없음, 박스 풀세트, 팬 소음 있음"></textarea>
+        </div>
+        <p class="note"><strong>참고</strong> 감가 모델은 시장 평균을 단순화한 값입니다. 인기 모델·한정판은 시세가 더 높을 수 있으니 판정은 참고용으로 보세요.</p>
+      </form>
+
+      <div class="card result-card" aria-live="polite">
+        <div class="result-hero">
+          <span class="label">적정가</span>
+          <strong class="value" id="usedFair">—</strong>
+          <span class="sub" id="usedSub">신품가와 중고가를 입력해 주세요</span>
+          <div class="mt-2"><span class="badge badge-neutral" id="usedVerdict">대기</span></div>
+        </div>
+        <div class="result-body">
+          <div class="stat-grid mb-2">
+            <div class="stat"><span class="k">적정가 범위 (±7%)</span><span class="v" id="usedRange" style="font-size:.95rem">—</span></div>
+            <div class="stat"><span class="k">신품가 대비 할인율</span><span class="v" id="usedDiscount">—</span></div>
+            <div class="stat"><span class="k">사용 기간 감가 계수</span><span class="v" id="usedFactor">—</span></div>
+            <div class="stat"><span class="k">A/S 1개월 가치</span><span class="v" id="usedWarrantyValue" style="font-size:.95rem">—</span></div>
+          </div>
+          <p class="small" style="margin:10px 0">적정가 대비: <strong id="usedDiff">—</strong></p>
+
+          <div class="table-scroll">
+            <table class="data">
+              <caption class="sr-only">적정가 계산 근거</caption>
+              <thead><tr><th scope="col">계산 항목</th><th scope="col">값</th></tr></thead>
+              <tbody id="usedBreakdown">
+                <tr><td colspan="2" class="center muted">값을 입력하면 계산 근거가 표시됩니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-sm" type="button" id="saveCandidate">＋ 후보 저장</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="copyCandidates">목록 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>저장한 후보 <span class="muted" id="savedCount" style="font-size:.6em">0개</span></h2>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm" type="button" id="copyCandidates2">복사</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="clearCandidates">전체 삭제</button>
+        </div>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+      <p class="hint">후보는 이 브라우저에만 저장됩니다. 다른 기기와 공유되지 않으며, 브라우저 데이터를 지우면 함께 삭제됩니다.</p>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="prose">
+        <h2>적정가는 어떻게 계산하나요?</h2>
+        <p>중고 부품 가격은 신품가, 사용 기간, 보증 잔여 기간, 인기와 상태에 따라 달라집니다. 이 도구는 그중 객관적으로 확인 가능한 세 가지를 반영합니다.</p>
+        <ol>
+          <li><strong>신품 최저가</strong>: 같은 모델의 현재 최저 신품가. 중고 시세의 기준점입니다.</li>
+          <li><strong>사용 기간 감가</strong>: 아래 감가 곡선을 적용합니다. 12개월 75%, 24개월 62%, 36개월 52%처럼 시간이 지날수록 완만하게 떨어집니다.</li>
+          <li><strong>잔여 A/S 프리미엄</strong>: 보증이 남아 있으면 고장 위험이 줄어드므로 최대 8%포인트를 더합니다. A/S 1개월당 가치는 신품가의 8%를 보증 기간으로 나눈 값입니다.</li>
+        </ol>
+        <div class="table-scroll">
+          <table class="data">
+            <caption class="sr-only">사용 기간별 감가 계수</caption>
+            <thead><tr><th scope="col">사용 기간</th><th scope="col">신품가 대비 잔존가치</th></tr></thead>
+            <tbody>
+              <tr><td>0개월</td><td>92%</td></tr>
+              <tr><td>6개월</td><td>82%</td></tr>
+              <tr><td>12개월</td><td>75%</td></tr>
+              <tr><td>24개월</td><td>62%</td></tr>
+              <tr><td>36개월</td><td>52%</td></tr>
+              <tr><td>48개월</td><td>42%</td></tr>
+              <tr><td>60개월</td><td>33%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>여기에 ±7%의 범위를 두고, 중고가가 범위보다 낮으면 "아주 좋은 딜", 범위 안이면 "적정가", 조금 높으면 "조금 비쌈", 크게 높으면 "비쌈"으로 판정합니다. 예를 들어 신품 35만원, 30개월 사용, A/S 6개월 남은 RTX 3060은 적정가 약 20.4만원, 범위 19만~21.8만원으로 계산됩니다.</p>
+
+        <h3>숫자만으로 알 수 없는 것</h3>
+        <p>같은 모델이라도 채굴 이력, 오버클럭, 팬 소음, 나사·시리얼 상태에 따라 가치가 달라집니다. 계산 결과가 "적정가"여도 아래 항목을 확인하지 않으면 손해를 볼 수 있습니다.</p>
+        <ul>
+          <li><strong>보증</strong>: 시리얼과 구매 영수증, 제조사 보증 조회로 남은 기간을 확인하세요.</li>
+          <li><strong>채굴·부하 이력</strong>: 채굴 카드는 팬·써멀 패드가 지쳐 있을 수 있습니다. 판매자에게 사용 용도를 물어보세요.</li>
+          <li><strong>온도</strong>: 직거래 시 3DMark·FurMark 등으로 10분 부하 후 GPU 온도와 핫스팟을 확인합니다.</li>
+          <li><strong>외관</strong>: 12V 커넥터 변색, PCIe 슬롯 손상, 팬 유격, 나사 녹을 봅니다.</li>
+          <li><strong>사양 확인</strong>: CPU-Z·GPU-Z로 모델명과 바이오스, 메모리 용량을 확인하세요.</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>중고 거래 팁</strong> 택배 거래보다 직거래가 안전하고, 결제는 플랫폼 안전결제를 이용하세요. "급처", "선입금" 요구는 사기 위험이 큽니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details>
+          <summary>신품가가 계속 바뀌면 어떻게 하나요?</summary>
+          <div class="a"><p>가장 최근에 확인한 최저가를 넣는 것이 좋습니다. 신품가가 내려가면 적정가도 함께 내려가므로, 며칠 사이 가격이 바뀌었다면 다시 계산해 보세요.</p></div>
+        </details>
+        <details>
+          <summary>후보 목록은 어디에 저장되나요?</summary>
+          <div class="a"><p>브라우저의 로컬 저장소에만 저장됩니다. 서버로 전송되지 않으며, 시크릿 모드나 브라우저 데이터 삭제 시 사라집니다. 최대 30개까지 보관합니다.</p></div>
+        </details>
+        <details>
+          <summary>그래픽카드 외에 어떤 부품에 쓸 수 있나요?</summary>
+          <div class="a"><p>CPU, 메인보드, RAM, SSD, 파워, 모니터 등 신품가와 중고가를 아는 제품이면 모두 사용할 수 있습니다. 감가 곡선은 부품 종류와 무관한 평균값이므로, 인기 부품은 결과보다 시세를 우선하세요.</p></div>
+        </details>
+        <details>
+          <summary>보증이 끝난 제품인데 A/S 개월을 0으로 두면 되나요?</summary>
+          <div class="a"><p>네. 남은 A/S를 0으로 두면 프리미엄 없이 사용 기간 감가만 적용됩니다. 보증이 끝난 제품은 같은 가격이라면 잔여 보증 제품보다 불리하다는 점을 기억하세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="psu.html"><strong>PC 파워 용량 계산기</strong><span>중고 그래픽카드 교체 전 전력 확인</span></a>
+        <a href="margin.html"><strong>마진·부가세 계산기</strong><span>되팔 때 마진 계산</span></a>
+        <a href="../tools/ladder.html"><strong>사다리타기</strong><span>누가 먼저 쓸지 정할 때</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="psu.html">파워 용량</a>
+        <a href="used-pc.html">중고 가성비</a>
+        <a href="../index.html#daily">일상 도구</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DailyTools</span>
+      <span class="disclaimer">적정가는 시장 평균을 단순화한 참고값입니다. 실제 거래 전 제품 상태와 시세를 확인하세요.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/usedpc.js"></script>
+</body>
+</html>
