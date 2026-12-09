@@ -15,12 +15,16 @@
       - 광고 단위의 가로/세로 크기는 adfit.width / adfit.height (기본 320x100, 반응형은 0)
       - 애드핏은 광고 단위별 <ins> + 스크립트를 자동 생성합니다.
 
-   ③ 쿠팡 파트너스
+   ③ 쿠팡 파트너스 (현재 운영 중)
       - coupang.enabled : true
       - coupang.html    : 파트너스에서 발급받은 배너 HTML을 그대로 붙여 넣으세요.
         (예: <a href="https://link.coupang.com/a/xxxx" target="_blank" rel="sponsored noopener">
               <img src="https://ads-partners.coupang.com/..." alt="쿠팡 파트너스 배너"></a>)
       - 쿠팡 파트너스 배너는 'mid' 슬롯에만 노출됩니다. (정책상 본문 중간 1개 권장)
+      - 다이나믹 배너는 g.js → 생성자 스크립트 순서가 중요합니다.
+        common.js 가 <script> 를 순서대로 실행하고, 배너가 mid 슬롯 안에 들어가도록
+        container 옵션(#dt-coupang-mid)만 추가해 두었습니다. 나머지 값은 발급 그대로입니다.
+      - 대가성 문구는 배너 아래와 페이지 하단(푸터)에 자동 표시됩니다.
 
    ④ 그 밖의 광고/제휴 (custom)
       - custom.top/mid/bottom 에 HTML 문자열을 넣으면 해당 슬롯에 그대로 삽입됩니다.
@@ -28,7 +32,8 @@
       - 스크립트가 필요한 매체는 html 안에 <script> 를 넣어도 됩니다.
 
    ⑤ 토스쇼핑 쉐어링크 (현재 운영 중)
-      - 토스쇼핑에서 발급받은 쉐어링크를 custom.mid 카드로 삽입했습니다.
+      - 토스쇼핑에서 발급받은 쉐어링크를 custom.bottom 카드로 삽입했습니다.
+        (쿠팡 배너가 mid 를 쓰므로 겹치지 않게 bottom 에 배치)
       - 링크 주소와 상품명, 대가성 문구는 발급받은 그대로 두세요. (임의 수정 금지)
       - 대가성 문구는 링크 카드 안, 링크 바로 아래에 함께 노출됩니다.
 
@@ -63,16 +68,22 @@ window.DAILYTOOLS_ADS = {
     height: 100
   },
 
-  // ③ 쿠팡 파트너스
+  // ③ 쿠팡 파트너스 (다이나믹 배너 · mid 슬롯)
   coupang: {
-    enabled: false,
-    html: ""
+    enabled: true,
+    html:
+      '<script src="https://ads-partners.coupang.com/g.js"><\/script>' +
+      '<script>' +
+        'new PartnersCoupang.G({"id":1064365,"template":"carousel","trackingCode":"AF4204979","width":"320","height":"100","tsource":"","container":"#dt-coupang-mid"});' +
+      '<\/script>'
   },
 
   // ④ 기타 직접 삽입 (⑤ 토스쇼핑 쉐어링크 포함)
   custom: {
     top: "",
-    mid:
+    // mid 는 쿠팡 파트너스 배너가 사용합니다.
+    mid: "",
+    bottom:
       '<div class="shop-pick">' +
         '<div class="shop-pick-head">' +
           '<span class="shop-pick-badge">광고</span>' +
@@ -83,7 +94,6 @@ window.DAILYTOOLS_ADS = {
           '<span class="shop-pick-cta">토스쇼핑에서 보기</span>' +
         '</a>' +
         '<p class="shop-pick-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>' +
-      '</div>',
-    bottom: ""
+      '</div>'
   }
 };

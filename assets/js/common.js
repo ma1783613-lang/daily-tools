@@ -165,14 +165,28 @@
   function insertHtml(el, html) {
     el.innerHTML = html;
     // innerHTML 로 삽입한 <script> 는 실행되지 않으므로 다시 만들어 실행합니다.
-    DT.$$('script', el).forEach(function (old) {
+    // 외부 스크립트(g.js 등)를 먼저 먼저 로드한 뒤 그 다음 스크립트를 실행해야
+    // 이어지는 인라인 스크립트가 정의된 객체(PartnersCoupang 등)를 쓸 수 있습니다.
+    var olds = DT.$$('script', el);
+    var idx = 0;
+    function runNext() {
+      if (idx >= olds.length) return;
+      var old = olds[idx++];
       var s = document.createElement('script');
       for (var i = 0; i < old.attributes.length; i++) {
         s.setAttribute(old.attributes[i].name, old.attributes[i].value);
       }
-      s.text = old.textContent;
+      if (!old.getAttribute('src')) s.text = old.textContent;
       old.parentNode.replaceChild(s, old);
-    });
+      if (s.src) {
+        // 로드(또는 실패) 뒤에 다음 스크립트를 실행합니다.
+        s.addEventListener('load', runNext);
+        s.addEventListener('error', runNext);
+      } else {
+        runNext();
+      }
+    }
+    runNext();
   }
 
   function initAds() {
@@ -200,7 +214,16 @@
 
       // ③ 쿠팡 파트너스는 mid 슬롯 1곳
       if (!filled && name === 'mid' && cfg.coupang && cfg.coupang.enabled && cfg.coupang.html) {
-        insertHtml(el, cfg.coupang.html);
+        // 배너가 슬롯 밖(문서 끝)에 붙지 않도록 전용 컨테이너 안에 삽입합니다.
+        var box = document.createElement('div');
+        box.id = 'dt-coupang-mid';
+        box.className = 'coupang-ad';
+        el.appendChild(box);
+        insertHtml(box, cfg.coupang.html);
+        var cnote = document.createElement('p');
+        cnote.className = 'ad-note';
+        cnote.textContent = '이 사이트는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 받을 수 있습니다.';
+        el.appendChild(cnote);
         filled = true;
       }
 

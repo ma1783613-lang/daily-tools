@@ -288,6 +288,13 @@ button { font-family: inherit; }
 }
 .ad-slot.is-preview::after { content: "AD · 광고 영역"; }
 
+/* ---------- 쿠팡 파트너스 다이나믹 배너 ---------- */
+.coupang-ad { display: flex; justify-content: center; align-items: flex-start; }
+.ad-note {
+  margin: 8px 0 0; text-align: center;
+  color: var(--text-soft); font-size: .78rem; line-height: 1.55;
+}
+
 /* ---------- 제휴(쉐어링크) 추천 카드 ---------- */
 .shop-pick {
   display: grid; gap: 10px; padding: 18px 20px;
