@@ -162,31 +162,124 @@
     document.head.appendChild(s);
   }
 
-  function insertHtml(el, html) {
-    el.innerHTML = html;
-    // innerHTML 로 삽입한 <script> 는 실행되지 않으므로 다시 만들어 실행합니다.
-    // 외부 스크립트(g.js 등)를 먼저 먼저 로드한 뒤 그 다음 스크립트를 실행해야
-    // 이어지는 인라인 스크립트가 정의된 객체(PartnersCoupang 등)를 쓸 수 있습니다.
-    var olds = DT.$$('script', el);
-    var idx = 0;
-    function runNext() {
-      if (idx >= olds.length) return;
-      var old = olds[idx++];
+  // 동적 <script> 는 async 가 기본이므로, load/error 를 직접 기다립니다.
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      for (var i = 0; i < old.attributes.length; i++) {
-        s.setAttribute(old.attributes[i].name, old.attributes[i].value);
-      }
-      if (!old.getAttribute('src')) s.text = old.textContent;
-      old.parentNode.replaceChild(s, old);
-      if (s.src) {
-        // 로드(또는 실패) 뒤에 다음 스크립트를 실행합니다.
-        s.addEventListener('load', runNext);
-        s.addEventListener('error', runNext);
-      } else {
-        runNext();
-      }
+      s.async = false;
+      s.src = src;
+      s.onload = function () { resolve(src); };
+      s.onerror = function () { reject(new Error('script load failed: ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadScriptWithRetry(src) {
+    return loadScript(src).catch(function () {
+      // 브라우저/프록시가 실패 응답을 캐시한 경우를 피하려고 한 번만 재시도합니다.
+      var retry = src + (src.indexOf('?') > -1 ? '&' : '?') + 'dt_retry=1';
+      return loadScript(retry);
+    });
+  }
+
+  function runInlineScript(code) {
+    var s = document.createElement('script');
+    s.text = code;
+    (document.body || document.documentElement).appendChild(s);
+    if (s.parentNode) s.parentNode.removeChild(s);
+  }
+
+  // html 조각에서 <script> 를 떼어 내 순서대로 실행합니다.
+  // 외부 스크립트(g.js 등)를 먼저 로드한 뒤 인라인 스크립트를 실행해야
+  // 이어지는 코드가 정의된 객체(PartnersCoupang 등)를 쓸 수 있습니다.
+  function insertHtml(el, html) {
+    var holder = document.createElement('div');
+    holder.innerHTML = html || '';
+    var scripts = DT.$$('script', holder);
+    scripts.forEach(function (s) { s.parentNode.removeChild(s); });
+    while (holder.firstChild) el.appendChild(holder.firstChild);
+
+    var chain = Promise.resolve();
+    scripts.forEach(function (old) {
+      var src = old.getAttribute('src');
+      chain = chain.then(function () {
+        if (src) return loadScriptWithRetry(src);
+        runInlineScript(old.textContent);
+      });
+    });
+    return chain;
+  }
+
+  // 쿠팡 파트너스 다이나믹 배너
+  // - g.js 는 container 옵션을 실제로 지원합니다(container.nodeType 또는 querySelector 로 찾은
+  //   요소의 자식으로 <ins> 를 붙이고, 못 찾으면 "container is error!" 를 던집니다).
+  // - <ins> 는 처음에 display:none 이고, iframe 이 크기를 알려 오면 그때 보입니다.
+  //   그래서 광고가 실제로 그려진 뒤에만 슬롯을 노출하고, 실패하면 빈 자리를 남기지 않습니다.
+  function initCoupang(el, cfg) {
+    var box = document.createElement('div');
+    box.id = 'dt-coupang-mid';
+    box.className = 'coupang-ad';
+    el.appendChild(box);
+
+    var note = document.createElement('p');
+    note.className = 'ad-note';
+    note.textContent = '이 사이트는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 받을 수 있습니다.';
+    note.style.display = 'none'; // 배너가 그려질 때 함께 보입니다.
+    el.appendChild(note);
+
+    var shown = false;
+    var timer = null;
+    var startedAt = 0;
+
+    function clearTimer() {
+      if (timer) { clearInterval(timer); timer = null; }
     }
-    runNext();
+    function showSlot() {
+      if (shown) return;
+      shown = true;
+      clearTimer();
+      el.style.display = '';
+      note.style.display = '';
+      el.setAttribute('data-filled', '1');
+    }
+    function hideSlot() {
+      if (shown) return;
+      clearTimer();
+      el.style.display = 'none';
+    }
+
+    function insHeight(ins) {
+      var iframe = ins.querySelector('iframe');
+      if (!iframe) return 0;
+      var attr = parseInt(iframe.getAttribute('height'), 10);
+      if (attr > 0) return attr;
+      return iframe.clientHeight || 0;
+    }
+
+    function check() {
+      var ins = box.querySelector('ins');
+      if (!ins) return false;
+      if (getComputedStyle(ins).display === 'none') return false;
+      if (insHeight(ins) <= 0) return false;
+      showSlot();
+      return true;
+    }
+
+    insertHtml(box, cfg.html || '').then(function () {
+      startedAt = Date.now();
+      if (check()) return;
+      timer = setInterval(function () {
+        if (check()) return;
+        var elapsed = Date.now() - startedAt;
+        // <ins> 조차 안 생겼다면 스크립트가 막힌 것이므로 곧바로 접습니다.
+        if (!box.querySelector('ins') && elapsed > 2500) { hideSlot(); return; }
+        // iframe 은 붙었는데 광고가 채워지지 않는 경우(재고 없음·차단)도 빈 자리를 남기지 않습니다.
+        if (elapsed > 20000) hideSlot();
+      }, 400);
+    }, function () {
+      // g.js 로드 실패: 광고 자리를 비워 둡니다.
+      hideSlot();
+    });
   }
 
   function initAds() {
@@ -205,6 +298,7 @@
     slots.forEach(function (el) {
       var name = el.getAttribute('data-ad-slot');
       var filled = false;
+      var deferred = false;
 
       // ④ 직접 삽입이 가장 우선
       if (cfg.custom && cfg.custom[name]) {
@@ -214,22 +308,9 @@
 
       // ③ 쿠팡 파트너스는 mid 슬롯 1곳
       if (!filled && name === 'mid' && cfg.coupang && cfg.coupang.enabled && cfg.coupang.html) {
-        // 배너가 슬롯 밖(문서 끝)에 붙지 않도록 전용 컨테이너 안에 삽입합니다.
-        var box = document.createElement('div');
-        box.id = 'dt-coupang-mid';
-        box.className = 'coupang-ad';
-        el.appendChild(box);
-        insertHtml(box, cfg.coupang.html);
-        var cnote = document.createElement('p');
-        cnote.className = 'ad-note';
-        cnote.textContent = '이 사이트는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 받을 수 있습니다.';
-        el.appendChild(cnote);
-        // 광고가 채워지지 않으면(차단·재고 없음) 빈 자국과 문구를 남기지 않습니다.
-        setTimeout(function () {
-          var ins = box.querySelector('ins');
-          if (!ins || getComputedStyle(ins).display === 'none') el.style.display = 'none';
-        }, 6000);
+        initCoupang(el, cfg.coupang);
         filled = true;
+        deferred = true; // 실제 광고가 그려질 때 initCoupang 이 data-filled 를 붙입니다.
       }
 
       // ① AdSense
@@ -272,8 +353,8 @@
         filled = true;
       }
 
-      if (filled) el.setAttribute('data-filled', '1');
-      else if (preview) el.classList.add('is-preview');
+      if (filled && !deferred) el.setAttribute('data-filled', '1');
+      else if (!filled && preview) el.classList.add('is-preview');
     });
   }
 

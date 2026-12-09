@@ -289,7 +289,9 @@ button { font-family: inherit; }
 .ad-slot.is-preview::after { content: "AD · 광고 영역"; }
 
 /* ---------- 쿠팡 파트너스 다이나믹 배너 ---------- */
-.coupang-ad { display: flex; justify-content: center; align-items: flex-start; }
+.coupang-ad { display: flex; justify-content: center; align-items: flex-start; max-width: 100%; overflow: hidden; }
+.coupang-ad ins { max-width: 100%; }
+.coupang-ad iframe { max-width: 100%; border: 0; }
 .ad-note {
   margin: 8px 0 0; text-align: center;
   color: var(--text-soft); font-size: .78rem; line-height: 1.55;
