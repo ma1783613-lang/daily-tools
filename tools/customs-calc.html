@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해외직구 관부가세 계산기 (관세·부가세) | 데일리툴즈</title>
+<meta name="description" content="해외직구 물품 가격과 배송비, 환율을 넣으면 목록통관 면세 한도($150·미국 $200)를 자동 판별하고, 품목별 관세율과 부가세 10%를 더한 예상 납부세액과 원화 총액을 계산합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://ma1783613-lang.github.io/daily-tools/tools/customs-calc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리툴즈">
+<meta property="og:title" content="해외직구 관부가세 계산기 | 데일리툴즈">
+<meta property="og:description" content="물품값·배송비·환율로 면세 한도 판정부터 관세·부가세 예상액까지 한 번에 계산하세요.">
+<meta property="og:url" content="https://ma1783613-lang.github.io/daily-tools/tools/customs-calc.html">
+<meta property="og:image" content="https://ma1783613-lang.github.io/daily-tools/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261210a">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "해외직구 관부가세 계산기",
+  "url": "https://ma1783613-lang.github.io/daily-tools/tools/customs-calc.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "해외직구 물품의 면세 한도 판정과 품목별 관세·부가세 예상액을 계산하는 무료 도구"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ma1783613-lang.github.io/daily-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "생활·금융 계산기", "item": "https://ma1783613-lang.github.io/daily-tools/#finance" },
+    { "@type": "ListItem", "position": 3, "name": "해외직구 관부가세 계산기", "item": "https://ma1783613-lang.github.io/daily-tools/tools/customs-calc.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "해외직구 면세 한도는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "일반 해외직구는 물품 가격이 150달러 이하이면 관세와 부가세가 면세됩니다. 미국에서 발송된 물품은 목록통관 기준 200달러까지 면세입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "한도를 넘으면 세금이 얼마나 나오나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "과세가격(물품가격 + 국제 배송비)에 품목별 관세율을 곱한 관세와, 과세가격과 관세를 합한 금액의 10%인 부가세를 냅니다. 예를 들어 의류 13% 관세면 세금은 대략 물품값의 24% 수준이 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "배송비도 과세 대상인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "해외에서 한국까지 오는 국제 배송비는 과세가격에 포함됩니다. 다만 면세 한도 판정은 물품 가격만으로 합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      데일리툴즈
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance" class="is-active">금융</a>
+      <a href="../index.html#pc">PC·변환</a>
+      <a href="../index.html#daily">날짜·일상</a>
+      <a href="../index.html#share">공유·도구</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="금융 계산기 도구">
+  <div class="container">
+    <a href="salary.html">연봉 실수령액</a>
+    <a href="loan.html">대출 이자</a>
+    <a href="margin.html">할인·부가세·마진</a>
+    <a href="tax-calc.html">부가세·3.3%</a>
+    <a href="customs-calc.html" class="is-active" aria-current="page">관부가세</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="../index.html">홈</a></li>
+        <li>생활·금융</li>
+        <li>해외직구 관부가세 계산기</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>해외직구 관부가세 계산기</h1>
+      <p class="lead">아마존·알리·타오바오에서 담은 물건의 달러·위안·엔·유로 가격을 넣으면, 면세 한도($150·미국 $200)를 넘는지 자동으로 판단하고 품목별 관세와 부가세 10%를 더한 예상 납부액을 알려줍니다.</p>
+      <div class="meta">
+        <span class="pill">면세 한도 자동 판별</span>
+        <span class="pill">품목별 관세율</span>
+        <span class="pill">USD·CNY·JPY·EUR</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="calc-grid" aria-label="관부가세 계산">
+      <form class="calc-card card" autocomplete="off" onsubmit="return false">
+        <h2><span class="step-dot">1</span>물품 정보 입력</h2>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ccCurrency">통화</label>
+            <select class="input" id="ccCurrency">
+              <option value="usd" selected>미국 달러 (USD)</option>
+              <option value="cny">중국 위안 (CNY)</option>
+              <option value="jpy">일본 엔 (JPY)</option>
+              <option value="eur">유로 (EUR)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ccCountry">발송 국가</label>
+            <select class="input" id="ccCountry">
+              <option value="other" selected>그 외 국가 (한도 $150)</option>
+              <option value="us">미국 (한도 $200)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ccGoods">물품 가격</label>
+            <div class="input-wrap">
+              <input class="input" id="ccGoods" type="number" min="0" step="0.01" value="89.99" inputmode="decimal">
+              <span class="input-unit" id="ccGoodsUnit">$</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ccShip">현지 배송비</label>
+            <div class="input-wrap">
+              <input class="input" id="ccShip" type="number" min="0" step="0.01" value="0" inputmode="decimal">
+              <span class="input-unit" id="ccShipUnit">$</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ccRate" id="ccRateLabel">환율 (1$ = ? 원)</label>
+            <div class="input-wrap">
+              <input class="input" id="ccRate" type="number" min="1" step="0.01" value="1340" inputmode="decimal">
+              <span class="input-unit">원</span>
+            </div>
+            <p class="hint" id="ccRateHint">기본값은 예시입니다. 결제 예정일의 실제 환율로 바꿔 주세요.</p>
+          </div>
+          <div class="field" id="ccUsdRateWrap" hidden>
+            <label for="ccUsdRate">USD 환율 (한도 판정용)</label>
+            <div class="input-wrap">
+              <input class="input" id="ccUsdRate" type="number" min="1" step="0.01" value="1340" inputmode="decimal">
+              <span class="input-unit">원</span>
+            </div>
+            <p class="hint">면세 한도($150·$200)는 달러 기준이라 환산에 씁니다.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ccCategory">품목 (기본 관세율)</label>
+          <select class="input" id="ccCategory">
+            <option value="apparel">의류 · 패션잡화 (13%)</option>
+            <option value="shoes">신발 (13%)</option>
+            <option value="electronics" selected>전자제품 · PC부품 (8%)</option>
+            <option value="supplement">건강기능식품 (8%)</option>
+            <option value="cosmetics">화장품 (8%)</option>
+            <option value="general">일반잡화 · 생활용품 (8%)</option>
+            <option value="custom">직접 입력</option>
+          </select>
+          <p class="hint">실제 세율은 품목의 세번(HS코드)에 따라 달라집니다. 한·미 FTA 등 협정세율을 적용받으면 관세가 0%가 될 수 있습니다.</p>
+        </div>
+
+        <div class="field" id="ccCustomDutyWrap" hidden>
+          <label for="ccCustomDuty">관세율 직접 입력</label>
+          <div class="input-wrap">
+            <input class="input" id="ccCustomDuty" type="number" min="0" max="100" step="0.1" value="8" inputmode="decimal">
+            <span class="input-unit">%</span>
+          </div>
+        </div>
+
+        <p class="note"><strong>참고</strong> 술·담배·향수 일부, 의약품, 총포 등은 목록통관이 되지 않아 금액과 상관없이 세금이 붙거나 통관이 제한됩니다.</p>
+      </form>
+
+      <div class="card result-card" aria-live="polite">
+        <div class="result-hero">
+          <span class="label" id="ccHeroLabel">예상 관세 + 부가세</span>
+          <strong class="value" id="ccHero">—</strong>
+          <span class="sub" id="ccSub">물품 가격을 입력하면 바로 계산됩니다.</span>
+        </div>
+        <div class="result-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+            <h2 style="margin:0;font-size:1rem">예상 납부 내역</h2>
+            <span class="badge badge-neutral" id="ccBadge">대기</span>
+          </div>
+
+          <div class="stat-grid mb-2">
+            <div class="stat"><span class="k">과세가격 (물품+배송)</span><span class="v" id="ccCif">—</span></div>
+            <div class="stat"><span class="k">관세 (<span id="ccDutyRate">8%</span>)</span><span class="v" id="ccDuty">—</span></div>
+            <div class="stat"><span class="k">부가세 (10%)</span><span class="v" id="ccVat">—</span></div>
+            <div class="stat is-warn"><span class="k">납부세액 합계</span><span class="v" id="ccTaxTotal">—</span></div>
+            <div class="stat"><span class="k">물품가 (USD 환산)</span><span class="v" id="ccUsdValue">—</span></div>
+            <div class="stat is-good"><span class="k">원화 총 결제액</span><span class="v" id="ccGrandTotal">—</span></div>
+          </div>
+
+          <p class="hint" id="ccLimitNote">일반 해외직구는 물품가격 $150까지 면세입니다. 배송비는 면세 판정에는 들어가지 않지만, 과세 시 과세가격에는 포함됩니다.</p>
+          <p class="note" style="margin-top:10px"><strong>세액은 10원 단위 절사</strong>로 계산한 예상치입니다. 실제 고지서는 환율·운임·품목 분류에 따라 달라질 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="prose">
+        <h2>면세 한도, 이렇게 봅니다</h2>
+        <ul>
+          <li><strong>일반 해외직구</strong>: 한 건당 물품 가격이 <code>$150</code>(약 20만원) 이하면 관세·부가세가 모두 면세입니다.</li>
+          <li><strong>미국 발송</strong>: 목록통관 대상이면 <code>$200</code>까지 면세입니다. 한도를 넘으면 일반통관으로 전환되어 과세됩니다.</li>
+          <li><strong>합산 과세</strong>: 같은 날 같은 통관고유부호로 여러 건이 들어오면 합쳐서 한도를 판정할 수 있습니다. 쪼개 사기를 노린다면 오히려 세금이 붙을 수 있어요.</li>
+          <li><strong>배송비</strong>: 국제 배송료는 과세가격에 포함되지만, 면세 한도 판정에는 물품 가격만 봅니다.</li>
+        </ul>
+        <h2>세금은 어떻게 계산되나요?</h2>
+        <p><code>관세 = 과세가격 × 관세율</code>, <code>부가세 = (과세가격 + 관세) × 10%</code>입니다. 과세가격은 물품 가격과 국제 배송비를 원화로 환산한 금액입니다. 예를 들어 13% 관세 품목이면 부가세까지 합쳐 대략 물품값의 24%를 세금으로 내게 됩니다.</p>
+        <p>환율은 결제 시점이 아니라 통관 시점(수입신고일) 기준으로 적용되는 경우가 많아, 계산 결과와 실제 고지서가 조금 다를 수 있습니다. 정확한 세액은 관세청 유니패스에서 확인할 수 있습니다.</p>
+        <p>해외 결제 전에 <a href="tax-calc.html">부가세·3.3% 계산기</a>로 국내 거래 세금도 함께 확인해 보세요.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details>
+          <summary>면세 한도는 $150인가요, $200인가요?</summary>
+          <div class="a"><p>일반 해외직구는 $150, 미국에서 발송된 물품은 목록통관 기준 $200입니다. 다만 목록통관이 불가한 품목은 $150 기준이 적용됩니다.</p></div>
+        </details>
+        <details>
+          <summary>한도를 조금 넘으면 어떻게 되나요?</summary>
+          <div class="a"><p>한도를 넘으면 물품 전체 금액에 대해 관세와 부가세가 부과됩니다. 초과분만 과세하는 것이 아니므로 $151과 $160의 세금 차이가 크지 않을 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>관세율은 어디서 확인하나요?</summary>
+          <div class="a"><p>관세청 유니패스의 관세율표에서 품목별 세번(HS코드)으로 확인할 수 있습니다. 이 계산기의 관세율은 대표적인 기본세율 예시입니다.</p></div>
+        </details>
+        <details>
+          <summary>미국산 제품은 관세가 없나요?</summary>
+          <div class="a"><p>한·미 FTA 협정세율을 적용받으면 관세가 0%가 될 수 있지만, 원산지 증명이 필요하고 부가세 10%는 별도로 붙습니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="tax-calc.html"><strong>부가세·3.3% 계산기</strong><span>부가세 포함가 역산</span></a>
+        <a href="margin.html"><strong>할인·부가세·마진</strong><span>판매가·마진율</span></a>
+        <a href="unit-conv.html"><strong>생활 단위 변환기</strong><span>인치·파운드·온스 변환</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="tax-calc.html">부가세·3.3%</a>
+        <a href="customs-calc.html">관부가세</a>
+        <a href="margin.html">할인·마진</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DailyTools</span>
+      <span class="disclaimer">관세·부가세는 예상치이며, 실제 고지서와 다를 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js?v=20261210a"></script>
+<script src="../assets/js/common.js?v=20261210a"></script>
+<script src="../assets/js/customscalc.js?v=20261210a"></script>
+</body>
+</html>

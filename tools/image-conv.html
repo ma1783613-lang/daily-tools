@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 압축·리사이즈·포맷 변환기 (JPG·PNG·WebP) | 데일리툴즈</title>
+<meta name="description" content="여러 장의 사진을 드래그&드롭으로 한 번에 JPG·PNG·WebP로 변환하고, 품질과 최대 크기를 조절해 용량을 줄이세요. 변환 전후 용량·절감률 비교와 ZIP 일괄 다운로드를 지원하며 모든 처리는 브라우저 안에서만 이루어집니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://ma1783613-lang.github.io/daily-tools/tools/image-conv.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리툴즈">
+<meta property="og:title" content="이미지 압축·리사이즈·포맷 변환기 | 데일리툴즈">
+<meta property="og:description" content="사진 여러 장을 한 번에 JPG·PNG·WebP로 변환하고 용량을 줄이세요. 서버 업로드 없이 브라우저에서만 처리합니다.">
+<meta property="og:url" content="https://ma1783613-lang.github.io/daily-tools/tools/image-conv.html">
+<meta property="og:image" content="https://ma1783613-lang.github.io/daily-tools/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261210a">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이미지 압축·리사이즈·포맷 변환기",
+  "url": "https://ma1783613-lang.github.io/daily-tools/tools/image-conv.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "여러 장의 이미지를 서버 전송 없이 브라우저에서 JPG·PNG·WebP로 변환하고, 품질·최대 크기를 조절해 용량을 줄이는 무료 도구"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ma1783613-lang.github.io/daily-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "PC·문서 변환", "item": "https://ma1783613-lang.github.io/daily-tools/#pc" },
+    { "@type": "ListItem", "position": 3, "name": "이미지 압축·변환기", "item": "https://ma1783613-lang.github.io/daily-tools/tools/image-conv.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      데일리툴즈
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance">금융</a>
+      <a href="../index.html#pc" class="is-active">PC·변환</a>
+      <a href="../index.html#daily">날짜·일상</a>
+      <a href="../index.html#share">공유·도구</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="PC·문서 변환 도구">
+  <div class="container">
+    <a href="psu.html">파워 용량</a>
+    <a href="used-pc.html">중고 부품 가성비</a>
+    <a href="pdf-jpg.html">PDF→JPG</a>
+    <a href="image-conv.html" class="is-active" aria-current="page">이미지 압축·변환</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="../index.html">홈</a></li>
+        <li>PC·문서 변환</li>
+        <li>이미지 압축·변환기</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>이미지 압축 · 리사이즈 · 포맷 변환기</h1>
+      <p class="lead">사진 여러 장을 한 번에 끌어다 놓고 JPG·PNG·WebP 중 원하는 포맷으로 바꾸세요. 품질과 최대 크기를 조절하면 변환 전후 용량과 절감률이 바로 표시되고, 개별 저장이나 ZIP 묶음 저장으로 받을 수 있습니다.</p>
+      <div class="meta">
+        <span class="pill">여러 장 동시 변환</span>
+        <span class="pill">JPG · PNG · WebP</span>
+        <span class="pill">용량 절감률 비교</span>
+        <span class="pill">ZIP 일괄 다운로드</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="card" aria-label="이미지 변환 작업 공간">
+      <div class="card-pad">
+        <input type="file" id="imgInput" accept="image/*" multiple class="sr-only">
+        <div class="pdf-drop" id="imgDrop" tabindex="0" role="button" aria-label="이미지 파일 선택 또는 끌어다 놓기">
+          <span class="pdf-drop-ico" aria-hidden="true">🖼️</span>
+          <p class="pdf-drop-title">여기에 이미지를 끌어다 놓거나 클릭해서 선택하세요</p>
+          <p class="pdf-drop-sub">JPG · PNG · WebP · GIF · 한 번에 최대 30장 — 사진은 서버로 올라가지 않고 이 기기 안에서만 변환됩니다.</p>
+        </div>
+
+        <div id="imgWorkspace" style="display:none;margin-top:16px">
+          <div class="pdf-file-bar">
+            <div class="pdf-file-meta">변환 결과 <span id="imgCount"></span></div>
+            <div class="hint" id="imgSummary" style="margin:0"></div>
+          </div>
+
+          <div class="pdf-toolbar">
+            <div class="field">
+              <label for="imgFormat">출력 포맷</label>
+              <select class="input" id="imgFormat">
+                <option value="image/jpeg" selected>JPG (사진·용량 절약)</option>
+                <option value="image/png">PNG (무손실·투명 유지)</option>
+                <option value="image/webp">WebP (가장 작음)</option>
+              </select>
+            </div>
+            <div class="field" id="imgQualityField">
+              <label for="imgQuality">품질 <span id="imgQualityVal">80%</span></label>
+              <input type="range" id="imgQuality" min="10" max="100" step="5" value="80" style="width:100%;min-width:150px">
+            </div>
+            <div class="field">
+              <label for="imgMax">최대 크기</label>
+              <select class="input" id="imgMax">
+                <option value="orig">원본 그대로</option>
+                <option value="1920" selected>긴 변 1920px (블로그·SNS)</option>
+                <option value="1200">긴 변 1200px (메일·첨부)</option>
+                <option value="800">긴 변 800px (썸네일)</option>
+                <option value="custom">직접 입력</option>
+              </select>
+            </div>
+            <div class="field" id="imgCustomWrap" hidden style="min-width:210px">
+              <label>가로 · 세로 최대 (px)</label>
+              <div style="display:flex;gap:8px">
+                <input class="input" id="imgMaxW" type="number" min="1" inputmode="numeric" placeholder="가로" aria-label="가로 최대 픽셀">
+                <input class="input" id="imgMaxH" type="number" min="1" inputmode="numeric" placeholder="세로" aria-label="세로 최대 픽셀">
+              </div>
+              <p class="hint">비워 두면 그 방향은 제한하지 않습니다. 원본보다 크게 늘리지는 않아요.</p>
+            </div>
+          </div>
+
+          <div class="pdf-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="imgClearBtn">전체 비우기</button>
+            <span style="flex:1"></span>
+            <button type="button" class="btn btn-secondary" id="imgSaveAllBtn">개별로 모두 저장</button>
+            <button type="button" class="btn" id="imgZipBtn">ZIP으로 한 번에 받기</button>
+          </div>
+
+          <div class="pdf-progress" id="imgProgress" role="status" aria-live="polite"></div>
+
+          <div class="img-grid" id="imgGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="prose">
+        <h2>이렇게 쓰세요</h2>
+        <ul>
+          <li><strong>용량 줄이기</strong>: 포맷을 <code>JPG</code>로 두고 품질을 70~80%로 낮추면 사진이 눈에 띄게 가벼워집니다. 카드마다 <code>-73.2%</code>처럼 절감률이 표시됩니다.</li>
+          <li><strong>투명 배경 유지</strong>: 로고·아이콘은 <code>PNG</code>를 고르세요. PNG는 품질 슬라이더 대신 무손실로 저장됩니다.</li>
+          <li><strong>가장 작은 파일</strong>: <code>WebP</code>는 같은 화질에서 JPG보다 20~30% 작습니다. 최신 브라우저에서 열리며, 지원하지 않는 브라우저는 PNG로 대신 저장합니다.</li>
+          <li><strong>크기 제한</strong>: 게시판 첨부 제한이 있다면 최대 크기를 <code>1200px</code>로 줄이고 품질을 조절해 보세요. 비율은 자동으로 유지됩니다.</li>
+        </ul>
+        <h2>왜 브라우저에서만 처리하나요?</h2>
+        <p>사진에는 얼굴·주소·문서 화면처럼 올리고 싶지 않은 내용이 담기기 쉽습니다. 이 도구는 파일을 서버로 보내지 않고 브라우저의 캔버스 기능만으로 변환·압축합니다. 인터넷이 끊겨도 페이지가 열려 있으면 변환됩니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details>
+          <summary>사진이 서버에 저장되나요?</summary>
+          <div class="a"><p>아니요. 선택한 이미지는 브라우저 메모리에서만 처리되고 어디에도 업로드되지 않습니다. 페이지를 새로고침하면 목록도 사라집니다.</p></div>
+        </details>
+        <details>
+          <summary>품질을 낮추면 화질이 많이 떨어지나요?</summary>
+          <div class="a"><p>JPG는 75~85% 구간에서 육안 차이가 거의 없으면서 용량이 크게 줄어듭니다. 인쇄용 원본은 90% 이상을 권장하고, 웹 게시용은 70~80%면 충분합니다.</p></div>
+        </details>
+        <details>
+          <summary>여러 장을 한 번에 받을 수 있나요?</summary>
+          <div class="a"><p><code>ZIP으로 한 번에 받기</code>를 누르면 변환된 이미지가 한 파일로 묶여 내려받아집니다. 개별 저장은 각 카드의 <code>저장</code> 버튼을 쓰세요.</p></div>
+        </details>
+        <details>
+          <summary>아이폰 HEIC 사진도 되나요?</summary>
+          <div class="a"><p>브라우저가 HEIC를 읽을 수 있는 경우(사파리 최신 버전 등)에만 변환됩니다. 열리지 않으면 사진 앱에서 JPG로 한 번 내보낸 뒤 사용해 주세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="pdf-jpg.html"><strong>PDF → JPG 변환기</strong><span>페이지별·묶음 저장</span></a>
+        <a href="text-count.html"><strong>글자수 세기</strong><span>자기소개서 글자수·바이트</span></a>
+        <a href="qr-share.html"><strong>QR · UTM 공유 링크</strong><span>홍보 링크 만들기</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="pdf-jpg.html">PDF→JPG</a>
+        <a href="image-conv.html">이미지 변환</a>
+        <a href="text-count.html">글자수 세기</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DailyTools</span>
+      <span class="disclaimer">이미지 변환·압축은 사용자의 브라우저 안에서만 이루어집니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js?v=20261210a"></script>
+<script src="../assets/js/common.js?v=20261210a"></script>
+<script src="../assets/js/imageconv.js?v=20261210a"></script>
+</body>
+</html>

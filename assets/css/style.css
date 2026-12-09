@@ -798,3 +798,43 @@ table.data tfoot td { font-weight: 800; border-top: 2px solid var(--line-strong)
   .presets[role="tablist"] { gap: 4px; }
   .presets[role="tablist"] .preset { padding: 6px 8px; font-size: .76rem; }
 }
+
+/* ---------- 이미지 압축·변환기 ---------- */
+.img-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+.img-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.img-card img {
+  width: 100%; height: 120px; object-fit: contain;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px;
+}
+.img-name {
+  font-size: .78rem; font-weight: 700; color: var(--text-soft);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.img-sizes {
+  display: flex; justify-content: space-between; gap: 8px;
+  font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.img-cut { font-weight: 800; color: var(--good); }
+.img-cut.is-plus { color: var(--bad); }
+.img-card .pdf-thumb-foot { margin-top: auto; }
+
+/* ---------- 비밀번호 강도 ---------- */
+.pw-meter {
+  height: 9px; border-radius: 999px; background: var(--surface-3);
+  overflow: hidden; margin-top: 12px;
+}
+.pw-meter > i {
+  display: block; height: 100%; width: 0; border-radius: inherit;
+  background: var(--bad); transition: width .2s ease, background .2s ease;
+}
+.pw-meter[data-level="0"] > i { width: 0 !important; }
+.pw-meter[data-level="2"] > i { background: var(--warn); }
+.pw-meter[data-level="3"] > i { background: var(--good); }
+.pw-meter[data-level="4"] > i { background: var(--accent); }

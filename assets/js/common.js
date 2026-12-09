@@ -294,9 +294,9 @@
 
   function getPageContext() {
     var p = (location.pathname || '').toLowerCase();
-    if (/\/(salary|loan|margin)\.html$/.test(p)) return 'finance';
-    if (/\/(psu|used-pc)\.html$/.test(p)) return 'pc';
-    if (/\/(text-count|ladder|timer|pdf-jpg|qr-share|date-calc|unit-conv)\.html$/.test(p)) return 'daily';
+    if (/\/(salary|loan|margin|tax-calc|customs-calc)\.html$/.test(p)) return 'finance';
+    if (/\/(psu|used-pc|image-conv)\.html$/.test(p)) return 'pc';
+    if (/\/(text-count|ladder|timer|pdf-jpg|qr-share|date-calc|unit-conv|text-pw)\.html$/.test(p)) return 'daily';
     return 'index';
   }
 
@@ -462,7 +462,11 @@
     'timer.html': { title: '타이머', icon: '⏱️' },
     'qr-share.html': { title: 'QR·UTM 공유', icon: '📲' },
     'text-count.html': { title: '글자수 세기', icon: '🔤' },
-    'ladder.html': { title: '사다리타기', icon: '🪜' }
+    'ladder.html': { title: '사다리타기', icon: '🪜' },
+    'image-conv.html': { title: '이미지 압축·변환', icon: '🗜️' },
+    'tax-calc.html': { title: '부가세·3.3%', icon: '🧾' },
+    'customs-calc.html': { title: '관부가세', icon: '✈️' },
+    'text-pw.html': { title: '비밀번호·텍스트', icon: '🔐' }
   };
 
   function trackRecentTool() {

@@ -2,9 +2,9 @@
 
 설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 허브. **GitHub Pages에 그대로 올릴 수 있는 순수 정적 사이트**입니다. (외부 CDN·프레임워크·빌드 과정 없음)
 
-- 금융: 연봉 실수령액 / 대출 이자 / 할인·부가세·마진
-- PC: 파워 용량 / 중고 부품 가성비
-- 일상: 글자수 세기 / 사다리타기·랜덤 뽑기 / 뽀모도로·타이머
+- 금융: 연봉 실수령액 / 대출 이자 / 할인·부가세·마진 / 부가세·3.3% 원천징수 / 해외직구 관부가세
+- PC·변환: 파워 용량 / 중고 부품 가성비 / PDF→JPG / 이미지 압축·포맷 변환
+- 일상: 날짜·D-Day / 단위 변환 / 타이머 / 글자수 세기 / 사다리타기 / 비밀번호·텍스트 정리 / QR·UTM 공유
 
 ---
 
@@ -35,13 +35,16 @@ daily-tools/
 │     ├─ margin.js
 │     ├─ psu.js
 │     ├─ usedpc.js
+│     ├─ pdfjpg.js        imageconv.js
+│     ├─ taxcalc.js       customscalc.js     ← 세금·관부가세
+│     ├─ textpw.js        ← 비밀번호·텍스트 정리
 │     ├─ textcount.js
 │     ├─ ladder.js
 │     └─ timer.js
 └─ tools/
-   ├─ salary.html   loan.html   margin.html
-   ├─ psu.html      used-pc.html
-   └─ text-count.html  ladder.html  timer.html
+   ├─ salary.html   loan.html   margin.html   tax-calc.html   customs-calc.html
+   ├─ psu.html      used-pc.html   pdf-jpg.html   image-conv.html
+   └─ text-count.html  ladder.html  timer.html  qr-share.html  date-calc.html  unit-conv.html  text-pw.html
 ```
 
 모든 경로는 **상대 경로**라 `/daily-tools/` 같은 하위 폴더 배포에서도 동작합니다. (`404.html`만 `<base href="/daily-tools/">`를 사용하므로 저장소 이름을 바꾸면 이 한 줄도 바꿔 주세요.)
@@ -130,6 +133,9 @@ grep -rl 'v=20261209c' *.html tools/*.html | xargs sed -i 's/v=20261209c/v=20261
 | 연봉 실수령액 | 국민연금 4.75%(총 9.5%, 기준소득월액 41만~659만), 건강보험 3.595%(총 7.19%), 장기요양 건보료의 13.14%, 고용보험 0.9%. 소득세는 근로소득공제·인적공제(150만/명)·연금/특별소득공제·표준세액공제(13만) 후 기본세율, 자녀·근로소득세액공제 적용 → 연간 세액 ÷ 12 (간이세액 근사) |
 | 대출 이자 | 월 이율 = 연이율 ÷ 12, 원리금균등/원금균등/만기일시, 거치기간 지원 |
 | 부가세 | 10% (일반 과세 기준) |
+| 부가세·3.3% | 부가세 10% 양방향(포함가 ÷ 1.1). 프리랜서는 소득세 3% + 지방소득세 0.3%(소득세의 10%), 원 단위 절사. 실수령액 역산은 3.3% 공제 후 목표액 이상이 되는 최소 세전 금액 |
+| 관부가세 | 면세 한도: 일반 $150 / 미국 목록통관 $200(물품가 기준, 배송비 제외). 과세 시 과세가격 = (물품가 + 국제 배송비) × 환율, 관세 = 과세가격 × 품목 기본세율(의류·신발 13%, 전자·건기식·화장품·잡화 8%), 부가세 = (과세가격 + 관세) × 10%, 10원 단위 절사. 기본 환율은 예시값 |
+| 이미지 변환 | Canvas API + `toBlob`. JPG는 흰 배경 합성, PNG는 무손실, WebP 미지원 브라우저는 PNG로 대체. 리사이즈는 비율 유지·확대 없음. ZIP은 내장 Store 방식(crc32) 빌더 |
 | PC 파워 | CPU 최대 터보/PPT + GPU TGP + 메인보드 35W + RAM 3W/개 + NVMe 7W/개 + SATA 5W/개 + HDD 9W/개 + 팬 2.5W/개 + 쿨러 + RGB 10W, ×1.4 여유 후 표준 용량(450~1500W) |
 | 중고 적정가 | 사용 개월별 감가 계수(0개월 92% ~ 60개월 33%) + 잔여 A/S 최대 8%p, ±7% 범위 |
 | 바이트 | EUC-KR(한글 2B/영문 1B), UTF-8(한글 3B/영문 1B, 이모지 4B) |
