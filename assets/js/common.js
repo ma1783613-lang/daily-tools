@@ -450,10 +450,95 @@
     footer.appendChild(note);
   }
 
+  var TOOL_CATALOG = {
+    'salary.html': { title: '연봉 실수령액', icon: '💵' },
+    'loan.html': { title: '대출 이자', icon: '🏦' },
+    'margin.html': { title: '할인·마진', icon: '🏷️' },
+    'psu.html': { title: 'PC 파워', icon: '🔌' },
+    'used-pc.html': { title: '중고 부품', icon: '🔍' },
+    'text-count.html': { title: '글자수 세기', icon: '🔤' },
+    'ladder.html': { title: '사다리타기', icon: '🪜' },
+    'timer.html': { title: '타이머', icon: '⏱️' },
+    'pdf-jpg.html': { title: 'PDF→JPG', icon: '🖼️' }
+  };
+
+  function trackRecentTool() {
+    var m = (location.pathname || '').match(/\/tools\/([^/?#]+\.html)$/i);
+    if (!m) return;
+    var slug = m[1].toLowerCase();
+    if (!TOOL_CATALOG[slug]) return;
+    var list = DT.store.get('recent', []);
+    if (!Array.isArray(list)) list = [];
+    list = [slug].concat(list.filter(function (s) { return s !== slug; })).slice(0, 4);
+    DT.store.set('recent', list);
+  }
+
+  function initHomeFinder() {
+    var searchEl = DT.$('#toolSearch');
+    var recentBar = DT.$('#recentToolsBar');
+    var emptyEl = DT.$('#toolEmpty');
+    if (!searchEl) return;
+
+    if (recentBar) {
+      var recents = DT.store.get('recent', []);
+      if (Array.isArray(recents) && recents.length) {
+        var valid = recents.filter(function (slug) { return Boolean(TOOL_CATALOG[slug]); });
+        if (valid.length) {
+          recentBar.innerHTML =
+            '<span class="recent-label">최근 사용:</span>' +
+            valid.map(function (slug) {
+              var info = TOOL_CATALOG[slug];
+              return '<a class="recent-chip" href="tools/' + DT.escapeHtml(slug) + '">' +
+                '<span aria-hidden="true">' + info.icon + '</span>' +
+                '<span>' + DT.escapeHtml(info.title) + '</span>' +
+              '</a>';
+            }).join('');
+          recentBar.style.display = '';
+        }
+      }
+    }
+
+    var cards = DT.$$('#all-tools .cat-card');
+    function filterTools() {
+      var q = searchEl.value.trim().toLowerCase();
+      var totalShown = 0;
+      cards.forEach(function (card) {
+        var items = DT.$$('.tool-list li', card);
+        var cardShown = 0;
+        items.forEach(function (li) {
+          var a = li.querySelector('a');
+          var hay = ((a ? a.textContent : '') + ' ' + (a ? (a.getAttribute('data-keywords') || '') : '')).toLowerCase();
+          var hit = !q || hay.indexOf(q) !== -1;
+          li.style.display = hit ? '' : 'none';
+          if (hit) cardShown++;
+        });
+        card.style.display = cardShown ? '' : 'none';
+        totalShown += cardShown;
+      });
+      if (emptyEl) emptyEl.classList.toggle('is-show', totalShown === 0);
+    }
+
+    searchEl.addEventListener('input', filterTools);
+    document.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName) || '';
+      var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        searchEl.focus();
+        searchEl.select();
+      } else if (e.key === 'Escape' && document.activeElement === searchEl && searchEl.value) {
+        searchEl.value = '';
+        filterTools();
+      }
+    });
+  }
+
   function init() {
     initTheme();
     DT.initMoneyInputs(document);
     initMisc();
+    trackRecentTool();
+    initHomeFinder();
     initAds();
     initDisclosure();
   }

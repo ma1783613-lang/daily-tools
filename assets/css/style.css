@@ -407,6 +407,45 @@ button { font-family: inherit; }
 }
 .pdf-thumb-dl:hover { border-color: var(--brand); color: var(--brand); }
 
+/* ---------- 도구 검색 및 최근 사용 바 ---------- */
+.tool-finder {
+  display: grid; gap: 12px; margin-bottom: 22px;
+}
+.tool-search-box {
+  position: relative; display: flex; align-items: center;
+}
+.tool-search-box .input {
+  padding-left: 40px; padding-right: 64px;
+}
+.tool-search-ico {
+  position: absolute; left: 14px; font-size: 1rem; pointer-events: none; opacity: .7;
+}
+.tool-search-kbd {
+  position: absolute; right: 12px; padding: 2px 8px; border-radius: 6px;
+  border: 1px solid var(--line-strong); background: var(--surface-2);
+  color: var(--muted); font-size: .72rem; font-weight: 700; pointer-events: none;
+}
+.recent-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.recent-label {
+  font-size: .8rem; font-weight: 700; color: var(--muted); margin-right: 2px;
+}
+.recent-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface);
+  color: var(--text); text-decoration: none; font-size: .8rem; font-weight: 600;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.recent-chip:hover { border-color: var(--brand); background: var(--brand-soft); }
+.tool-empty {
+  display: none; padding: 26px; text-align: center;
+  border: 1px dashed var(--line-strong); border-radius: var(--radius);
+  color: var(--muted); font-size: .92rem;
+}
+.tool-empty.is-show { display: block; }
+
 /* ---------- 계산기 레이아웃 ---------- */
 .calc-grid {
   display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr);

@@ -93,6 +93,17 @@
         <p>모든 도구는 모바일·PC에서 동일하게 작동합니다.</p>
       </div>
 
+      <div class="tool-finder">
+        <div class="tool-search-box">
+          <span class="tool-search-ico" aria-hidden="true">🔎</span>
+          <input class="input" id="toolSearch" type="search" placeholder="도구 검색 (예: 연봉, 대출, PDF, 자소서, 파워...)" aria-label="도구 검색">
+          <span class="tool-search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="recent-bar" id="recentToolsBar" style="display:none" aria-label="최근 사용한 도구"></div>
+      </div>
+
+      <div class="tool-empty" id="toolEmpty">검색어와 일치하는 도구가 없습니다. 다른 키워드(예: <code>연봉</code>, <code>대출</code>, <code>PDF</code>, <code>타이머</code>)를 입력해 보세요.</div>
+
       <div class="cat-grid">
         <article class="cat-card card" id="finance" data-cat="finance">
           <div class="cat-title">
@@ -101,17 +112,17 @@
           </div>
           <p>월급·대출·판매가처럼 돈이 걸린 계산을 정확하게.</p>
           <ul class="tool-list">
-            <li><a href="tools/salary.html">
+            <li><a href="tools/salary.html" data-keywords="월급 세금 4대보험 실수령 소득세 연봉">
               <span class="t-ico" aria-hidden="true">💵</span>
               <span class="t-body"><span class="t-name">연봉 실수령액 계산기</span><span class="t-desc">2026년 4대보험·소득세 반영</span></span>
               <span class="t-arrow" aria-hidden="true">→</span>
             </a></li>
-            <li><a href="tools/loan.html">
+            <li><a href="tools/loan.html" data-keywords="이자 원리금 원금 만기일시 주담대 대출">
               <span class="t-ico" aria-hidden="true">🏦</span>
               <span class="t-body"><span class="t-name">대출 이자 계산기</span><span class="t-desc">원리금균등·원금균등·만기일시</span></span>
               <span class="t-arrow" aria-hidden="true">→</span>
             </a></li>
-            <li><a href="tools/margin.html">
+            <li><a href="tools/margin.html" data-keywords="할인 부가세 마진 원가 판매가 수수료">
               <span class="t-ico" aria-hidden="true">🏷️</span>
               <span class="t-body"><span class="t-name">할인·부가세·마진 계산기</span><span class="t-desc">판매가·부가세·마진율 한 번에</span></span>
               <span class="t-arrow" aria-hidden="true">→</span>
@@ -126,12 +137,12 @@
           </div>
           <p>조립 PC의 전력과 중고 부품 가격을 숫자로 확인하세요.</p>
           <ul class="tool-list">
-            <li><a href="tools/psu.html">
+            <li><a href="tools/psu.html" data-keywords="파워 용량 와트 전력 cpu gpu 조립 pc">
               <span class="t-ico" aria-hidden="true">🔌</span>
               <span class="t-body"><span class="t-name">PC 파워 용량 계산기</span><span class="t-desc">CPU·GPU 조합별 소비전력과 권장 W</span></span>
               <span class="t-arrow" aria-hidden="true">→</span>
             </a></li>
-            <li><a href="tools/used-pc.html">
+            <li><a href="tools/used-pc.html" data-keywords="중고 부품 가성비 시세 감가 그래픽카드 cpu">
               <span class="t-ico" aria-hidden="true">🔍</span>
               <span class="t-body"><span class="t-name">중고 부품 가성비 체크</span><span class="t-desc">적정가 판정 + 후보 비교 저장</span></span>
               <span class="t-arrow" aria-hidden="true">→</span>
@@ -146,22 +157,22 @@
           </div>
           <p>글자수, 사다리타기, 타이머처럼 자주 쓰는 작은 도구.</p>
           <ul class="tool-list">
-            <li><a href="tools/text-count.html">
+            <li><a href="tools/text-count.html" data-keywords="글자수 자소서 자기소개서 바이트 공백">
               <span class="t-ico" aria-hidden="true">🔤</span>
               <span class="t-body"><span class="t-name">글자수 세기</span><span class="t-desc">공백 포함·제외, 바이트, 제한 진행률</span></span>
               <span class="t-arrow" aria-hidden="true">→</span>
             </a></li>
-            <li><a href="tools/ladder.html">
+            <li><a href="tools/ladder.html" data-keywords="사다리타기 랜덤 뽑기 내기 제비뽑기">
               <span class="t-ico" aria-hidden="true">🪜</span>
               <span class="t-body"><span class="t-name">사다리타기·랜덤 뽑기</span><span class="t-desc">참여자와 항목으로 공정하게</span></span>
               <span class="t-arrow" aria-hidden="true">→</span>
             </a></li>
-            <li><a href="tools/timer.html">
+            <li><a href="tools/timer.html" data-keywords="뽀모도로 타이머 집중 공부 스톱워치 알람">
               <span class="t-ico" aria-hidden="true">⏱️</span>
               <span class="t-body"><span class="t-name">뽀모도로·타이머</span><span class="t-desc">25분 집중, 5분 휴식</span></span>
               <span class="t-arrow" aria-hidden="true">→</span>
             </a></li>
-            <li><a href="tools/pdf-jpg.html">
+            <li><a href="tools/pdf-jpg.html" data-keywords="pdf jpg 변환 이미지 합치기 묶음 저장">
               <span class="t-ico" aria-hidden="true">🖼️</span>
               <span class="t-body"><span class="t-name">PDF → JPG 변환기</span><span class="t-desc">페이지 선택·2~3장 묶음 저장</span></span>
               <span class="t-arrow" aria-hidden="true">→</span>
