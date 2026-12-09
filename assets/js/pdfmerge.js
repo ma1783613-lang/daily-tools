@@ -183,8 +183,26 @@
       var reader = new FileReader();
       reader.onload = function () {
         var bytes = new Uint8Array(reader.result);
+
+        // 확장자만 PDF인 파일·손상된 헤더는 pdf-lib에 넣기 전에 걸러 냅니다.
+        var head = '';
+        for (var i = 0; i < Math.min(bytes.length, 1024); i++) head += String.fromCharCode(bytes[i]);
+        if (head.indexOf('%PDF') === -1) {
+          reject(new Error('PDF 파일이 아니거나 손상되었습니다. 다른 파일로 시도해 주세요.'));
+          return;
+        }
+
+        var timeout = new Promise(function (_, timedOut) {
+          setTimeout(function () {
+            timedOut(new Error('PDF를 읽는 데 시간이 너무 오래 걸립니다. 파일이 손상되었는지 확인해 주세요.'));
+          }, 20000);
+        });
+
         ensurePdfLib().then(function (PDFLib) {
-          return PDFLib.PDFDocument.load(bytes, { ignoreEncryption: false });
+          return Promise.race([
+            PDFLib.PDFDocument.load(bytes, { ignoreEncryption: false }),
+            timeout
+          ]);
         }).then(function (doc) {
           resolve({
             id: 'f' + Date.now() + Math.random().toString(36).slice(2, 7),
@@ -193,7 +211,11 @@
             bytes: bytes,
             pageCount: doc.getPageCount()
           });
-        }, function (err) { reject(new Error(friendlyError(err))); });
+        }).catch(function (err) {
+          var msg;
+          try { msg = friendlyError(err); } catch (e) { msg = 'PDF를 읽지 못했습니다.'; }
+          reject(new Error(msg));
+        });
       };
       reader.onerror = function () { reject(new Error('파일을 읽지 못했습니다.')); };
       reader.readAsArrayBuffer(file);
@@ -288,29 +310,34 @@
     renderMergeList();
   }
 
-  function addMergeFiles(fileList) {
+  async function addMergeFiles(fileList) {
     var files = Array.prototype.slice.call(fileList || []);
-    if (!files.length) return Promise.resolve();
+    if (!files.length) return;
+    var added = 0;
     var skipped = 0;
-    var chain = Promise.resolve();
     setProgress(mergeProgress, 'PDF를 확인하는 중…');
-    files.forEach(function (file) {
-      chain = chain.then(function () {
-        return readPdf(file).then(function (item) {
+    showNote(mergeResultNote, '');
+    try {
+      for (var i = 0; i < files.length; i++) {
+        var file = files[i];
+        if (files.length > 1) {
+          setProgress(mergeProgress, (i + 1) + '/' + files.length + ' · ' + file.name + ' 확인 중…');
+        }
+        try {
+          var item = await readPdf(file);
           state.merge.push(item);
+          added++;
           renderMergeList();
-        }, function (err) {
+        } catch (err) {
           skipped++;
-          DT.toast(file.name + ' — ' + err.message);
-        });
-      });
-    });
-    return chain.then(function () {
+          DT.toast(file.name + ' — ' + ((err && err.message) || 'PDF를 읽지 못했습니다.'));
+        }
+      }
+    } finally {
       setProgress(mergeProgress, '');
-      showNote(mergeResultNote, '');
       renderMergeList();
-      if (files.length - skipped > 0) DT.toast(files.length - skipped + '개 PDF를 목록에 추가했습니다.');
-    });
+      if (added > 0 && !skipped) DT.toast(added + '개 PDF를 목록에 추가했습니다.');
+    }
   }
 
   async function runMerge() {
