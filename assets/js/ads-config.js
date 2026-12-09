@@ -72,7 +72,7 @@ window.DAILYTOOLS_ADS = {
   coupang: {
     enabled: true,
     html:
-      '<script src="https://ads-partners.coupang.com/g.js"><\/script>' +
+      '<script src="https://partners.coupangcdn.com/widget/g/main-dc83eb5796a21b98eb1c.js"><\/script>' +
       '<script>' +
         'new PartnersCoupang.G({"id":1064365,"template":"carousel","trackingCode":"AF4204979","width":"320","height":"100","tsource":"","container":"#dt-coupang-mid"});' +
       '<\/script>'
