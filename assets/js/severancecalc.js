@@ -110,6 +110,21 @@
     var days = DT.int(workDays.value);
     if ((!days || isNaN(days)) && autoDays != null) days = autoDays;
 
+    if (hire && leave && dayDiff(hire, leave) < 0) {
+      lastSev = null;
+      sevHero.textContent = '—';
+      sevSub.textContent = '퇴사일이 입사일보다 앞서면 계산할 수 없습니다.';
+      sevDaysOut.textContent = '—';
+      sevPeriodDaysOut.textContent = '—';
+      sevWageTotalOut.textContent = '—';
+      sevAvgDailyOut.textContent = '—';
+      sevAvgMonthOut.textContent = '—';
+      sevYearBadge.textContent = '—';
+      sevWarn.hidden = false;
+      sevWarn.innerHTML = '<strong>퇴사일이 입사일보다 앞섭니다.</strong> 두 날짜를 다시 확인해 주세요.';
+      return;
+    }
+
     var wage3 = DT.num(wageSum.value);
     var bonus = DT.num(annualBonus.value);
     var leaveAllow = DT.num(annualLeave.value);
