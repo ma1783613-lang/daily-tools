@@ -191,89 +191,124 @@
     });
   }
 
-  /* ---------- 카드 렌더링 ---------- */
+  /* ---------- 카드 렌더링 (카드 DOM은 한 번만 만들고 값만 갱신) ---------- */
+  var cards = {}; // item.id -> { card, img, name, left, right, sizes, dim, saveBtn }
+
   function cutText(item) {
     if (!item.outSize) return { text: '—', plus: false };
+    var self = item.origSize > 0 ? item.origSize : 1;
     var diff = item.origSize - item.outSize;
-    if (item.origSize <= 0) return { text: '—', plus: false };
-    var rate = diff / item.origSize * 100;
+    var rate = diff / self * 100;
     var plus = rate < 0;
     return { text: (plus ? '+' : '-') + DT.fmt(Math.abs(rate), 1) + '%', plus: plus };
   }
 
+  function createCard(item) {
+    var card = document.createElement('div');
+    card.className = 'img-card';
+
+    var thumb = document.createElement('img');
+    thumb.alt = item.name + ' 미리보기';
+    thumb.loading = 'lazy';
+    card.appendChild(thumb);
+
+    var name = document.createElement('span');
+    name.className = 'img-name';
+    name.textContent = item.name;
+    name.title = item.name;
+    card.appendChild(name);
+
+    var sizes = document.createElement('div');
+    sizes.className = 'img-sizes';
+    var left = document.createElement('span');
+    var right = document.createElement('span');
+    sizes.appendChild(left);
+    sizes.appendChild(right);
+    card.appendChild(sizes);
+
+    var dim = document.createElement('p');
+    dim.className = 'hint';
+    dim.style.margin = '0';
+    card.appendChild(dim);
+
+    var foot = document.createElement('div');
+    foot.className = 'pdf-thumb-foot';
+
+    var saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'pdf-thumb-dl';
+    saveBtn.textContent = '저장';
+    saveBtn.disabled = true;
+    saveBtn.addEventListener('click', function () {
+      if (!item.blob) return;
+      triggerDownload(item.blob, baseName(item.name) + '.' + extFor(item.outType || item.blob.type));
+    });
+
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'pdf-thumb-dl';
+    delBtn.textContent = '삭제';
+    delBtn.setAttribute('aria-label', item.name + ' 목록에서 빼기');
+    delBtn.addEventListener('click', function () { removeItem(item); });
+
+    foot.appendChild(saveBtn);
+    foot.appendChild(delBtn);
+    card.appendChild(foot);
+
+    return { card: card, img: thumb, name: name, left: left, right: right, sizes: sizes, dim: dim, saveBtn: saveBtn };
+  }
+
+  function refreshCard(item) {
+    var r = cards[item.id];
+    if (!r) return;
+
+    if (item.url && r.img.getAttribute('src') !== item.url) r.img.src = item.url;
+
+    r.left.textContent = '';
+    r.right.textContent = '';
+    r.right.className = '';
+    r.sizes.style.color = '';
+
+    if (item.error) {
+      r.left.textContent = '변환 실패';
+      r.right.textContent = '';
+      r.sizes.style.color = 'var(--bad)';
+      r.dim.textContent = item.error;
+    } else if (!item.outSize) {
+      r.left.textContent = formatBytes(item.origSize);
+      r.right.textContent = '변환 중…';
+      r.dim.textContent = '';
+    } else {
+      r.left.textContent = formatBytes(item.origSize) + ' → ' + formatBytes(item.outSize);
+      var cut = cutText(item);
+      r.right.textContent = cut.text;
+      r.right.className = 'img-cut' + (cut.plus ? ' is-plus' : '');
+      r.dim.textContent = item.outW
+        ? (item.sourceWidth + '×' + item.sourceHeight + ' → ' + item.outW + '×' + item.outH)
+        : '';
+    }
+    r.saveBtn.disabled = !item.blob;
+  }
+
   function renderGrid() {
     if (!gridEl) return;
-    gridEl.innerHTML = '';
 
-    state.items.forEach(function (item) {
-      var card = document.createElement('div');
-      card.className = 'img-card';
-
-      var thumb = document.createElement('img');
-      thumb.alt = item.name + ' 미리보기';
-      thumb.loading = 'lazy';
-      thumb.src = item.url || item.previewUrl || '';
-      card.appendChild(thumb);
-
-      var name = document.createElement('span');
-      name.className = 'img-name';
-      name.textContent = item.name;
-      name.title = item.name;
-      card.appendChild(name);
-
-      var sizes = document.createElement('div');
-      sizes.className = 'img-sizes';
-      var left = document.createElement('span');
-      var right = document.createElement('span');
-      if (item.error) {
-        left.textContent = '변환 실패';
-        right.textContent = '';
-        sizes.style.color = 'var(--bad)';
-      } else if (!item.outSize) {
-        left.textContent = formatBytes(item.origSize);
-        right.textContent = '변환 중…';
-      } else {
-        left.textContent = formatBytes(item.origSize) + ' → ' + formatBytes(item.outSize);
-        var cut = cutText(item);
-        right.textContent = cut.text;
-        right.className = 'img-cut' + (cut.plus ? ' is-plus' : '');
+    // 사라진 항목의 카드 정리
+    Object.keys(cards).forEach(function (id) {
+      var still = state.items.some(function (i) { return String(i.id) === String(id); });
+      if (!still) {
+        cards[id].card.remove();
+        delete cards[id];
       }
-      sizes.appendChild(left);
-      sizes.appendChild(right);
-      card.appendChild(sizes);
+    });
 
-      if (item.outW) {
-        var dim = document.createElement('p');
-        dim.className = 'hint';
-        dim.style.margin = '0';
-        dim.textContent = item.sourceWidth + '×' + item.sourceHeight + ' → ' + item.outW + '×' + item.outH;
-        card.appendChild(dim);
+    state.items.forEach(function (item, idx) {
+      if (!cards[item.id]) cards[item.id] = createCard(item);
+      var card = cards[item.id].card;
+      if (gridEl.children[idx] !== card) {
+        gridEl.insertBefore(card, gridEl.children[idx] || null);
       }
-
-      var foot = document.createElement('div');
-      foot.className = 'pdf-thumb-foot';
-      var saveBtn = document.createElement('button');
-      saveBtn.type = 'button';
-      saveBtn.className = 'pdf-thumb-dl';
-      saveBtn.textContent = '저장';
-      saveBtn.disabled = !item.blob;
-      saveBtn.addEventListener('click', function () {
-        if (!item.blob) return;
-        triggerDownload(item.blob, baseName(item.name) + '.' + extFor(item.outType || item.blob.type));
-      });
-      var delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'pdf-thumb-dl';
-      delBtn.textContent = '삭제';
-      delBtn.setAttribute('aria-label', item.name + ' 목록에서 빼기');
-      delBtn.addEventListener('click', function () {
-        removeItem(item);
-      });
-      foot.appendChild(saveBtn);
-      foot.appendChild(delBtn);
-      card.appendChild(foot);
-
-      gridEl.appendChild(card);
+      refreshCard(item);
     });
   }
 
@@ -310,7 +345,6 @@
 
   function releaseItem(item) {
     if (item.url) { URL.revokeObjectURL(item.url); item.url = ''; }
-    if (item.previewUrl) { URL.revokeObjectURL(item.previewUrl); item.previewUrl = ''; }
   }
 
   function removeItem(item) {
@@ -329,6 +363,7 @@
     state.items = [];
     state.busy = false;
     if (gridEl) gridEl.innerHTML = '';
+    cards = {};
     setProgress('');
     renderSummary();
     updateFileBar();
@@ -370,7 +405,7 @@
         item.sourceWidth = res.sourceWidth;
         item.sourceHeight = res.sourceHeight;
         item.url = URL.createObjectURL(res.blob);
-        renderGrid();
+        refreshCard(item);
         renderSummary();
         updateButtons();
         next();
@@ -379,7 +414,7 @@
         item.error = err && err.message ? err.message : '변환 실패';
         item.blob = null;
         item.outSize = 0;
-        renderGrid();
+        refreshCard(item);
         renderSummary();
         next();
       });
