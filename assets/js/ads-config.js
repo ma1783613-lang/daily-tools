@@ -27,6 +27,11 @@
         예: "<a href='...'>제휴 링크</a>"
       - 스크립트가 필요한 매체는 html 안에 <script> 를 넣어도 됩니다.
 
+   ⑤ 토스쇼핑 쉐어링크 (현재 운영 중)
+      - 토스쇼핑에서 발급받은 쉐어링크를 custom.mid 카드로 삽입했습니다.
+      - 링크 주소와 상품명, 대가성 문구는 발급받은 그대로 두세요. (임의 수정 금지)
+      - 대가성 문구는 링크 카드 안, 링크 바로 아래에 함께 노출됩니다.
+
    ⚠️ 광고 정책 주의
       - 광고와 콘텐츠를 헷갈리게 배치하지 마세요. 광고는 콘텐츠와 분리된 슬롯에만
         표시되며, AdSense는 자체 '광고' 라벨을 표시합니다.
@@ -35,7 +40,7 @@
 ============================================================================= */
 window.DAILYTOOLS_ADS = {
   // 광고를 실제로 노출하려면 true
-  enabled: false,
+  enabled: true,
 
   // ① Google AdSense
   adsense: {
@@ -64,10 +69,21 @@ window.DAILYTOOLS_ADS = {
     html: ""
   },
 
-  // ④ 기타 직접 삽입
+  // ④ 기타 직접 삽입 (⑤ 토스쇼핑 쉐어링크 포함)
   custom: {
     top: "",
-    mid: "",
+    mid:
+      '<div class="shop-pick">' +
+        '<div class="shop-pick-head">' +
+          '<span class="shop-pick-badge">광고</span>' +
+          '<span class="shop-pick-src">토스쇼핑 쉐어링크</span>' +
+        '</div>' +
+        '<a class="shop-pick-link" href="https://toss.shopping/_m/Z4q7UXCg" target="_blank" rel="sponsored noopener">' +
+          '<span class="shop-pick-name">제주 맑은콩 무농약 콩나물, 300g, 1개</span>' +
+          '<span class="shop-pick-cta">토스쇼핑에서 보기</span>' +
+        '</a>' +
+        '<p class="shop-pick-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>' +
+      '</div>',
     bottom: ""
   }
 };

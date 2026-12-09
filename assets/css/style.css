@@ -288,6 +288,41 @@ button { font-family: inherit; }
 }
 .ad-slot.is-preview::after { content: "AD · 광고 영역"; }
 
+/* ---------- 제휴(쉐어링크) 추천 카드 ---------- */
+.shop-pick {
+  display: grid; gap: 10px; padding: 18px 20px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--brand-soft), var(--surface) 62%);
+  box-shadow: var(--shadow-sm);
+}
+.shop-pick-head { display: flex; align-items: center; gap: 8px; }
+.shop-pick-badge {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface);
+  color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .06em;
+}
+.shop-pick-src { color: var(--muted); font-size: .74rem; }
+.shop-pick-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 4px; margin: -4px; border-radius: var(--radius-sm);
+  text-decoration: none; color: var(--text);
+}
+.shop-pick-link:hover .shop-pick-name,
+.shop-pick-link:focus-visible .shop-pick-name { text-decoration: underline; }
+.shop-pick-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.shop-pick-name { font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.shop-pick-cta {
+  flex: none; padding: 9px 16px; border-radius: 999px;
+  background: var(--brand); color: #fff; font-size: .84rem; font-weight: 700;
+}
+[data-theme="dark"] .shop-pick-cta { color: #0b1220; }
+.shop-pick-note { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }
+@media (max-width: 560px) {
+  .shop-pick { padding: 16px; }
+  .shop-pick-link { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .shop-pick-cta { width: 100%; text-align: center; }
+}
+
 /* ---------- 계산기 레이아웃 ---------- */
 .calc-grid {
   display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
