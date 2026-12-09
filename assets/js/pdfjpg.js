@@ -9,14 +9,17 @@
   var DT = window.DT;
   if (!DT) return;
 
+  var PDFJS_SRI = 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e';
   var PDFJS_CDNS = [
     {
       lib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-      worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+      worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+      integrity: PDFJS_SRI
     },
     {
       lib: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
-      worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+      worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
+      integrity: PDFJS_SRI
     }
   ];
 
@@ -61,11 +64,15 @@
     pdfChangeBtn.disabled = busy;
   }
 
-  function loadScript(src) {
+  function loadScript(src, integrity) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
       s.src = src;
       s.async = true;
+      if (integrity) {
+        s.integrity = integrity;
+        s.crossOrigin = 'anonymous';
+      }
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -80,7 +87,7 @@
         return Promise.reject(new Error('PDF 엔진을 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.'));
       }
       var entry = PDFJS_CDNS[idx++];
-      return loadScript(entry.lib).then(function () {
+      return loadScript(entry.lib, entry.integrity).then(function () {
         if (!window.pdfjsLib) return tryNext();
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = entry.worker;
         return window.pdfjsLib;
