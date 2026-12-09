@@ -316,7 +316,7 @@ button { font-family: inherit; }
   background: var(--brand); color: #fff; font-size: .84rem; font-weight: 700;
 }
 [data-theme="dark"] .shop-pick-cta { color: #0b1220; }
-.shop-pick-note { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }
+.shop-pick-note { margin: 0; color: var(--text-soft); font-size: .82rem; line-height: 1.55; }
 @media (max-width: 560px) {
   .shop-pick { padding: 16px; }
   .shop-pick-link { flex-direction: column; align-items: flex-start; gap: 10px; }
