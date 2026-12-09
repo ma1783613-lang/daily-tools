@@ -838,3 +838,63 @@ table.data tfoot td { font-weight: 800; border-top: 2px solid var(--line-strong)
 .pw-meter[data-level="2"] > i { background: var(--warn); }
 .pw-meter[data-level="3"] > i { background: var(--good); }
 .pw-meter[data-level="4"] > i { background: var(--accent); }
+
+/* ---------- PDF 합치기 · 페이지 나누기 ---------- */
+.merge-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.merge-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+}
+.merge-item .idx {
+  width: 24px; height: 24px; flex: none; display: grid; place-items: center;
+  border-radius: 7px; background: var(--brand-soft); color: var(--brand);
+  font-size: .76rem; font-weight: 850; font-variant-numeric: tabular-nums;
+}
+.merge-item .info { min-width: 0; flex: 1; }
+.merge-item .name {
+  display: block; font-weight: 700; font-size: .9rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.merge-item .meta { display: block; font-size: .75rem; color: var(--muted); margin-top: 1px; }
+.merge-item .tools { display: flex; gap: 4px; flex: none; }
+.mini-btn {
+  width: 30px; height: 30px; flex: none; display: grid; place-items: center;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--text-soft); cursor: pointer; font-size: .82rem; line-height: 1;
+}
+.mini-btn:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+.mini-btn:disabled { opacity: .35; cursor: not-allowed; }
+.mini-btn.is-del:hover { border-color: var(--bad); color: var(--bad); }
+.page-chip-grid {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px;
+  max-height: 210px; overflow: auto; padding: 2px;
+}
+.page-chip {
+  min-width: 42px; padding: 7px 9px; border-radius: 9px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text-soft);
+  font-size: .82rem; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.page-chip:hover { border-color: var(--brand); }
+.page-chip.is-on { background: var(--brand); border-color: var(--brand); color: #fff; }
+[data-theme="dark"] .page-chip.is-on { color: #0b1220; }
+
+/* ---------- 사진 모자이크 · 개인정보 가리기 ---------- */
+.blur-stage {
+  margin-top: 16px; padding: 10px; border: 1px solid var(--line);
+  border-radius: 14px; background: var(--surface-2); text-align: center;
+}
+.blur-canvas-wrap { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.blur-canvas-wrap canvas {
+  display: block; max-width: 100%; height: auto; border-radius: 10px;
+  background: #fff; box-shadow: var(--shadow-sm);
+}
+#blurCanvas { touch-action: none; cursor: crosshair; }
+#blurOverlay { position: absolute; left: 0; top: 0; pointer-events: none; }
+.blur-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.blur-tools .field { margin-bottom: 0; min-width: 130px; flex: 1; }
+.blur-range { display: flex; align-items: center; gap: 10px; }
+.blur-range input[type="range"] { flex: 1; accent-color: var(--brand); }
+.blur-range .val {
+  min-width: 54px; text-align: right; font-size: .82rem; font-weight: 800;
+  color: var(--text-soft); font-variant-numeric: tabular-nums;
+}

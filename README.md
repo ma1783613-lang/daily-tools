@@ -2,9 +2,9 @@
 
 설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 허브. **GitHub Pages에 그대로 올릴 수 있는 순수 정적 사이트**입니다. (외부 CDN·프레임워크·빌드 과정 없음)
 
-- 금융: 연봉 실수령액 / 대출 이자 / 할인·부가세·마진 / 부가세·3.3% 원천징수 / 해외직구 관부가세
-- PC·변환: 파워 용량 / 중고 부품 가성비 / PDF→JPG / 이미지 압축·포맷 변환
-- 일상: 날짜·D-Day / 단위 변환 / 타이머 / 글자수 세기 / 사다리타기 / 비밀번호·텍스트 정리 / QR·UTM 공유
+- 금융: 연봉 실수령액 / 퇴직금·실업급여 / 대출 이자 / 할인·부가세·마진 / 부가세·3.3% 원천징수 / 해외직구 관부가세
+- PC·변환: 파워 용량 / 중고 부품 가성비 / PDF 합치기·페이지 나누기 / PDF→JPG / 이미지 압축·포맷 변환
+- 일상: 날짜·D-Day / 단위 변환 / 타이머 / 사진 모자이크·개인정보 가리기 / 글자수 세기 / 사다리타기 / 비밀번호·텍스트 정리 / QR·UTM 공유
 
 ---
 
@@ -35,15 +35,17 @@ daily-tools/
 │     ├─ margin.js
 │     ├─ psu.js
 │     ├─ usedpc.js
-│     ├─ pdfjpg.js        imageconv.js
+│     ├─ pdfjpg.js        pdfmerge.js     imageconv.js    imageblur.js
 │     ├─ taxcalc.js       customscalc.js     ← 세금·관부가세
 │     ├─ textpw.js        ← 비밀번호·텍스트 정리
+│     ├─ severancecalc.js ← 퇴직금·실업급여
 │     ├─ textcount.js
 │     ├─ ladder.js
 │     └─ timer.js
 └─ tools/
    ├─ salary.html   loan.html   margin.html   tax-calc.html   customs-calc.html
-   ├─ psu.html      used-pc.html   pdf-jpg.html   image-conv.html
+   ├─ psu.html      used-pc.html   pdf-jpg.html   pdf-merge.html   image-conv.html   image-blur.html
+   ├─ severance-calc.html
    └─ text-count.html  ladder.html  timer.html  qr-share.html  date-calc.html  unit-conv.html  text-pw.html
 ```
 
@@ -116,7 +118,7 @@ window.DAILYTOOLS_ADS = {
 
 모든 HTML은 `style.css`, `ads-config.js`, `common.js`를 `?v=YYYYMMDDx` 형태로 불러옵니다.
 이 세 파일(또는 이를 통해 반영되는 내용)을 고치면 **모든 HTML의 `?v=` 값을 같은 날짜/문자로 올려 주세요.**
-(현재 값: `?v=20261210a`)
+(현재 값: `?v=20261210c`)
 
 ```bash
 # 예: 20261209c → 20261210a 로 올리기
@@ -140,6 +142,10 @@ grep -rl 'v=20261209c' *.html tools/*.html | xargs sed -i 's/v=20261209c/v=20261
 | PC 파워 | CPU 최대 터보/PPT + GPU TGP + 메인보드 35W + RAM 3W/개 + NVMe 7W/개 + SATA 5W/개 + HDD 9W/개 + 팬 2.5W/개 + 쿨러 + RGB 10W, ×1.4 여유 후 표준 용량(450~1500W) |
 | 중고 적정가 | 사용 개월별 감가 계수(0개월 92% ~ 60개월 33%) + 잔여 A/S 최대 8%p, ±7% 범위 |
 | 바이트 | EUC-KR(한글 2B/영문 1B), UTF-8(한글 3B/영문 1B, 이모지 4B) |
+| 퇴직금 | 재직일수 = 입사일~퇴사일(입사일 포함). 1일 평균임금 = (퇴직 전 3개월 임금 총액 + (연간 상여금 + 연차수당) × 3/12) ÷ 3개월 총일수(달력 기준 89~92일). 퇴직금 = 평균임금 × 30 × 재직일수 ÷ 365, 원 미만 버림. 1년 미만은 법정 퇴직금 없음 안내, 통상임금 비교·퇴직소득세는 미반영 |
+| 실업급여 | 2026.1.1 이후 이직자: 기초일액 상한 113,500원 → 1일 상한 68,100원, 하한 = 최저임금 10,320원 × 8시간 × 80% = 66,048원. 기초일액 = 월평균임금 × 12 ÷ 365, 구직급여일액 = 기초일액 × 60%를 상·하한으로 클램프. 소정급여일수는 나이(50세 미만/이상)·가입기간 5구간(120~270일) |
+| PDF 합치기 | pdf-lib 1.17.1(CDN, SRI `sha384` 적용)으로 페이지를 그대로 복사·병합. 이미지 재렌더 없음(원본 화질 유지). 페이지 추출·삭제는 1-based 범위(`1-3, 5`) 지원, 암호 걸린 PDF는 안내 후 중단 |
+| 사진 모자이크 | Canvas 2D. 긴 변 2,400px 초과 시 비율 유지 축소. 모자이크(픽셀 6~48), 블러(ctx.filter, 4~40px), 검은 박스. 실행 취소 12단계(PNG 스냅샷), 캔버스 재렌더로 EXIF(GPS) 제거, PNG/JPG(흰 배경) 저장 |
 
 요율이 바뀌면 `assets/js/salary.js` 상단 `RATES`, `assets/js/psu.js`의 CPU/GPU 옵션(`data-w`)과 `psu.html`의 선택지를 함께 업데이트하세요.
 

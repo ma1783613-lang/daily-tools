@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 합치기·페이지 나누기 — 서버 전송 없이 | 데일리툴즈</title>
+<meta name="description" content="여러 PDF를 순서대로 합쳐 하나의 merged.pdf로 만들고, 원하는 페이지만 추출하거나 특정 페이지를 삭제해 새 PDF로 저장하세요. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://ma1783613-lang.github.io/daily-tools/tools/pdf-merge.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리툴즈">
+<meta property="og:title" content="PDF 합치기·페이지 나누기 — 서버 전송 없이 | 데일리툴즈">
+<meta property="og:description" content="여러 PDF를 한 번에 합치고, 페이지만 골라 추출하거나 삭제하세요. 모든 처리는 브라우저 안에서만 이루어집니다.">
+<meta property="og:url" content="https://ma1783613-lang.github.io/daily-tools/tools/pdf-merge.html">
+<meta property="og:image" content="https://ma1783613-lang.github.io/daily-tools/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261210c">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF 합치기·페이지 나누기",
+  "url": "https://ma1783613-lang.github.io/daily-tools/tools/pdf-merge.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "여러 PDF를 순서대로 합치고, 원하는 페이지만 추출하거나 삭제해 새 PDF로 저장하는 무료 도구. 파일은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ma1783613-lang.github.io/daily-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "PC · 문서 변환", "item": "https://ma1783613-lang.github.io/daily-tools/#pc" },
+    { "@type": "ListItem", "position": 3, "name": "PDF 합치기·페이지 나누기", "item": "https://ma1783613-lang.github.io/daily-tools/tools/pdf-merge.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "합친 PDF나 추출한 PDF 파일이 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. PDF 읽기·합치기·페이지 추출은 브라우저 안에서 pdf-lib 라이브러리로만 처리되며, 파일이 서버로 업로드되거나 저장되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "암호가 걸린 PDF도 합칠 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "보안 암호가 설정된 PDF는 열 수 없습니다. 미리 암호를 해제한 파일을 사용해 주세요. 일부 PDF는 암호가 없어도 복사 방지 설정 때문에 열리지 않을 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "페이지 순서를 바꾸거나 특정 페이지만 뺄 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "합치기 탭에서 파일별 위·아래 화살표로 순서를 바꿀 수 있고, 페이지 나누기 탭에서는 1-3, 5처럼 범위를 적어 추출하거나 그 페이지만 삭제할 수 있습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      데일리툴즈
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance">금융</a>
+      <a href="../index.html#pc" class="is-active">PC·변환</a>
+      <a href="../index.html#daily">날짜·일상</a>
+      <a href="../index.html#share">공유·도구</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="PC·문서 변환 도구">
+  <div class="container">
+    <a href="psu.html">파워 용량</a>
+    <a href="used-pc.html">중고 부품 가성비</a>
+    <a href="pdf-jpg.html">PDF→JPG</a>
+    <a href="image-conv.html">이미지 압축·변환</a>
+    <a href="pdf-merge.html" class="is-active" aria-current="page">PDF 합치기</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="../index.html">홈</a></li>
+        <li>PC · 문서 변환</li>
+        <li>PDF 합치기·페이지 나누기</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>PDF 합치기 · 페이지 나누기</h1>
+      <p class="lead">흩어진 PDF 여러 개를 순서대로 이어 붙여 <code>merged.pdf</code> 하나로 만들고, 한 파일에서는 필요한 페이지만 골라 뽑거나 특정 페이지를 뺀 새 PDF를 저장합니다. 파일은 서버로 보내지 않고 내 기기 안에서만 처리합니다.</p>
+      <div class="meta">
+        <span class="pill">서버 업로드 없음</span>
+        <span class="pill">여러 PDF 순서 합치기</span>
+        <span class="pill">페이지 추출·삭제</span>
+        <span class="pill">원본 화질 유지</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="card card-pad" aria-label="PDF 합치기 작업 공간">
+      <div class="presets" role="tablist" aria-label="PDF 작업 종류">
+        <button type="button" class="preset is-active" data-pdf-tab="merge" role="tab" aria-selected="true">📚 PDF 합치기</button>
+        <button type="button" class="preset" data-pdf-tab="split" role="tab" aria-selected="false">✂️ 페이지 추출·삭제</button>
+      </div>
+
+      <!-- ① 합치기 -->
+      <div data-pdf-panel="merge">
+        <input type="file" id="mergeInput" accept="application/pdf,.pdf" multiple class="sr-only">
+        <div class="pdf-drop" id="mergeDrop" tabindex="0" role="button" aria-label="PDF 파일 선택 또는 끌어다 놓기">
+          <span class="pdf-drop-ico" aria-hidden="true">📚</span>
+          <p class="pdf-drop-title">합칠 PDF 파일을 끌어다 놓거나 클릭해서 선택하세요</p>
+          <p class="pdf-drop-sub">여러 개를 한 번에 고를 수 있습니다. 계약서·증명서도 브라우저 안에서만 처리됩니다.</p>
+        </div>
+
+        <div id="mergeWorkspace" style="display:none">
+          <div class="pdf-file-bar">
+            <div class="pdf-file-meta" id="mergeFileMeta">파일 0개 <span>0페이지</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-secondary btn-sm" id="mergeAddBtn">+ 파일 추가</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="mergeClearBtn">전체 비우기</button>
+            </div>
+          </div>
+
+          <ol class="merge-list" id="mergeList" aria-label="합칠 PDF 순서"></ol>
+          <p class="hint">위에서부터 차례로 이어 붙입니다. ↑ ↓ 로 순서를 바꾸고 ✕ 로 뺄 수 있습니다.</p>
+
+          <div class="pdf-actions">
+            <span class="muted small" id="mergeSummary">PDF를 2개 이상 올리면 바로 합칠 수 있습니다.</span>
+            <span style="flex:1"></span>
+            <button type="button" class="btn" id="mergeRunBtn">PDF 합치기 · merged.pdf 받기</button>
+          </div>
+
+          <div class="pdf-progress" id="mergeProgress" role="status" aria-live="polite"></div>
+          <p class="hint" id="mergeResultNote" hidden></p>
+        </div>
+      </div>
+
+      <!-- ② 페이지 추출·삭제 -->
+      <div data-pdf-panel="split" hidden>
+        <input type="file" id="splitInput" accept="application/pdf,.pdf" class="sr-only">
+        <div class="pdf-drop" id="splitDrop" tabindex="0" role="button" aria-label="PDF 파일 선택 또는 끌어다 놓기">
+          <span class="pdf-drop-ico" aria-hidden="true">✂️</span>
+          <p class="pdf-drop-title">페이지를 골라낼 PDF 한 개를 선택하세요</p>
+          <p class="pdf-drop-sub">총 페이지 수를 확인한 뒤 원하는 페이지만 추출하거나, 그 페이지만 삭제할 수 있습니다.</p>
+        </div>
+
+        <div id="splitWorkspace" style="display:none">
+          <div class="pdf-file-bar">
+            <div class="pdf-file-meta" id="splitFileMeta">파일명.pdf <span>0페이지</span></div>
+            <button type="button" class="btn btn-secondary btn-sm" id="splitChangeBtn">다른 PDF 선택</button>
+          </div>
+
+          <div class="pdf-toolbar">
+            <div class="field">
+              <label>처리 방식</label>
+              <div class="segmented">
+                <label><input type="radio" name="splitMode" value="keep" checked><span>선택 페이지만 추출</span></label>
+                <label><input type="radio" name="splitMode" value="drop"><span>선택 페이지 삭제</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="splitRange">페이지 범위 (예: 1-3, 5)</label>
+              <input class="input" id="splitRange" type="text" inputmode="numeric" placeholder="예: 1-3, 5">
+            </div>
+          </div>
+
+          <p class="hint" style="margin-top:12px">아래 페이지 번호를 눌러 직접 골라도 됩니다. 선택한 페이지는 파란색으로 표시됩니다.</p>
+          <div class="page-chip-grid" id="splitChips" role="group" aria-label="페이지 선택"></div>
+
+          <div class="pdf-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="splitAllBtn">전체 선택</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="splitNoneBtn">선택 해제</button>
+            <span class="muted small" id="splitSummary">선택 0페이지</span>
+            <span style="flex:1"></span>
+            <button type="button" class="btn" id="splitRunBtn">새 PDF 받기</button>
+          </div>
+
+          <div class="pdf-progress" id="splitProgress" role="status" aria-live="polite"></div>
+          <p class="hint" id="splitResultNote" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="prose">
+        <h2>이렇게 쓰면 됩니다</h2>
+        <ul>
+          <li><strong>스캔 서류 합치기</strong>: 신분증 앞·뒤, 통장 사본, 재직증명서를 각각 찍어 PDF로 만든 뒤 한 번에 합쳐 제출용 파일 하나로 만드세요.</li>
+          <li><strong>순서 바꾸기</strong>: 합치기 목록에서 ↑ ↓ 버튼으로 순서를 바꿉니다. 맨 위 파일의 1페이지부터 차례로 들어갑니다.</li>
+          <li><strong>필요한 페이지만 뽑기</strong>: 페이지 추출 탭에서 <code>1-3, 5</code>처럼 적으면 1·2·3·5페이지로 새 PDF를 만듭니다.</li>
+          <li><strong>특정 페이지 지우기</strong>: 처리 방식을 <code>선택 페이지 삭제</code>로 바꾸고 지울 페이지를 고르면, 나머지만 남은 PDF가 만들어집니다.</li>
+        </ul>
+        <p>페이지를 이미지로 바꿔야 한다면 <a href="pdf-jpg.html">PDF → JPG 변환기</a>를, 사진에서 개인정보를 가려야 한다면 <a href="image-blur.html">사진 모자이크·개인정보 가리기</a>를 이어서 사용해 보세요.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details>
+          <summary>파일이 서버로 올라가나요?</summary>
+          <div class="a"><p>아니요. 합치기·추출·삭제는 브라우저에서 pdf-lib 라이브러리로만 처리합니다. 업로드 버튼 없이 기기 안에서 파일을 읽기 때문에 계약서·증명서 같은 민감한 문서도 서버에 남지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>암호가 걸린 PDF는 왜 안 열리나요?</summary>
+          <div class="a"><p>보안 암호(열기 암호)가 설정된 PDF는 브라우저에서 내용을 읽을 수 없습니다. 미리 암호를 풀거나 인쇄 허용 상태로 다시 저장한 파일을 사용해 주세요. 암호가 없어도 복사 방지(권한 암호)가 걸린 파일은 처리에 실패할 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>화질이나 글꼴이 바뀌나요?</summary>
+          <div class="a"><p>아니요. 페이지를 이미지로 다시 그리지 않고 PDF의 페이지를 그대로 복사해 붙이므로, 원본의 글자·이미지·벡터가 그대로 유지됩니다. 다만 일부 PDF의 입력 가능한 폼(양식) 필드 값은 복사 과정에서 빠질 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>몇 개까지, 얼마나 큰 파일까지 되나요?</summary>
+          <div class="a"><p>개수 제한은 두지 않았지만, 기기의 메모리를 함께 쓰기 때문에 한 번에 수십 MB를 넘는 파일 여러 개를 다루면 느려질 수 있습니다. 큰 작업은 5~10개씩 나눠서 합치는 편이 안전합니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="pdf-jpg.html"><strong>PDF → JPG 변환기</strong><span>페이지를 이미지로 저장</span></a>
+        <a href="image-conv.html"><strong>이미지 압축·포맷 변환기</strong><span>여러 장 한 번에 용량 줄이기</span></a>
+        <a href="image-blur.html"><strong>사진 모자이크</strong><span>개인정보 가리기</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값과 파일은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="pdf-jpg.html">PDF→JPG</a>
+        <a href="pdf-merge.html">PDF 합치기</a>
+        <a href="image-conv.html">이미지 변환</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DailyTools</span>
+      <span class="disclaimer">모든 변환은 사용자의 브라우저 안에서만 이루어집니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js?v=20261210c"></script>
+<script src="../assets/js/common.js?v=20261210c"></script>
+<script src="../assets/js/pdfmerge.js?v=20261210c"></script>
+</body>
+</html>

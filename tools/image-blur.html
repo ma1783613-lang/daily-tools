@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 모자이크·개인정보 가리기 — 서버 전송 없이 | 데일리툴즈</title>
+<meta name="description" content="사진에서 얼굴·번호판·계좌번호 같은 개인정보를 드래그로 가리세요. 모자이크·블러·검은 박스 중 골라 적용하고, 실행 취소와 초기화를 지원합니다. 저장할 때 EXIF(GPS) 메타데이터도 함께 제거되며 모든 처리는 브라우저 안에서만 이루어집니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://ma1783613-lang.github.io/daily-tools/tools/image-blur.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리툴즈">
+<meta property="og:title" content="사진 모자이크·개인정보 가리기 | 데일리툴즈">
+<meta property="og:description" content="얼굴·번호판·계좌번호를 모자이크·블러·검은 박스로 가리고 EXIF 정보까지 지워서 저장하세요. 사진은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://ma1783613-lang.github.io/daily-tools/tools/image-blur.html">
+<meta property="og:image" content="https://ma1783613-lang.github.io/daily-tools/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261210c">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "사진 모자이크·개인정보 가리기",
+  "url": "https://ma1783613-lang.github.io/daily-tools/tools/image-blur.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "사진에서 개인정보를 모자이크·블러·검은 박스로 가리고 EXIF 메타데이터를 제거해 PNG/JPG로 저장하는 무료 도구"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ma1783613-lang.github.io/daily-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "날짜 · 단위 · 일상", "item": "https://ma1783613-lang.github.io/daily-tools/#daily" },
+    { "@type": "ListItem", "position": 3, "name": "사진 모자이크·개인정보 가리기", "item": "https://ma1783613-lang.github.io/daily-tools/tools/image-blur.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "사진이 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 사진은 브라우저의 캔버스에서만 처리되고 서버로 업로드되거나 저장되지 않습니다. 신분증·계좌번호가 담긴 사진도 기기 안에서만 가려집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "EXIF 위치 정보도 지워지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 캔버스에 사진을 다시 그려 저장하면 촬영 일시·기기·GPS 좌표 같은 EXIF 메타데이터는 저장 파일에 포함되지 않습니다. 그래서 원본 파일을 그대로 올리는 것보다 안전합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "모자이크가 풀릴 수도 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "픽셀을 뭉개는 모자이크는 원본 대비 정보가 크게 줄지만, 아주 굵기가 가늘면 복원 시도에 취약할 수 있습니다. 민감한 정보는 굵기 20 이상의 모자이크나 검은 박스로 완전히 덮는 편이 안전합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      데일리툴즈
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance">금융</a>
+      <a href="../index.html#pc">PC·변환</a>
+      <a href="../index.html#daily" class="is-active">날짜·일상</a>
+      <a href="../index.html#share">공유·도구</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="날짜·단위·일상 도구">
+  <div class="container">
+    <a href="date-calc.html">날짜·D-Day</a>
+    <a href="unit-conv.html">단위 변환</a>
+    <a href="timer.html">타이머</a>
+    <a href="image-blur.html" class="is-active" aria-current="page">사진 모자이크</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="../index.html">홈</a></li>
+        <li>날짜 · 단위 · 일상</li>
+        <li>사진 모자이크</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>사진 모자이크 · 개인정보 가리기</h1>
+      <p class="lead">중고거래 사진, 후기 인증샷, 계좌 캡처에서 얼굴·번호판·전화번호·계좌번호를 가리세요. 사진을 올리고 가릴 부분을 드래그하면 모자이크·블러·검은 박스가 적용됩니다. 저장할 때 EXIF(GPS) 정보도 함께 사라지고, 사진은 서버로 전송되지 않습니다.</p>
+      <div class="meta">
+        <span class="pill">드래그로 영역 지정</span>
+        <span class="pill">모자이크 · 블러 · 검은 박스</span>
+        <span class="pill">실행 취소</span>
+        <span class="pill">EXIF 제거</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="card card-pad" aria-label="사진 모자이크 작업 공간">
+      <input type="file" id="blurInput" accept="image/*" class="sr-only">
+      <div class="pdf-drop" id="blurDrop" tabindex="0" role="button" aria-label="사진 선택 또는 끌어다 놓기">
+        <span class="pdf-drop-ico" aria-hidden="true">🫥</span>
+        <p class="pdf-drop-title">가릴 사진을 끌어다 놓거나 클릭해서 선택하세요</p>
+        <p class="pdf-drop-sub">JPG · PNG · WebP · HEIC(브라우저 지원 시) — 사진은 내 기기 안에서만 처리됩니다.</p>
+      </div>
+
+      <div id="blurWorkspace" style="display:none">
+        <div class="pdf-file-bar">
+          <div class="pdf-file-meta" id="blurFileMeta">사진.jpg <span>0 × 0</span></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="blurChangeBtn">다른 사진 선택</button>
+        </div>
+
+        <div class="blur-stage" id="blurStage">
+          <div class="blur-canvas-wrap" id="blurWrap">
+            <canvas id="blurCanvas" aria-label="사진을 드래그해 가릴 영역을 지정하세요"></canvas>
+            <canvas id="blurOverlay" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <div class="blur-tools">
+          <div class="field">
+            <label>가리는 방식</label>
+            <div class="segmented">
+              <label><input type="radio" name="blurMode" value="mosaic" checked><span>모자이크</span></label>
+              <label><input type="radio" name="blurMode" value="blur"><span>블러</span></label>
+              <label><input type="radio" name="blurMode" value="box"><span>검은 박스</span></label>
+            </div>
+          </div>
+          <div class="field" id="blurSizeField">
+            <label for="blurBlock">모자이크 픽셀 크기</label>
+            <div class="blur-range">
+              <input type="range" id="blurBlock" min="6" max="48" step="2" value="18">
+              <span class="val" id="blurBlockVal">18px</span>
+            </div>
+          </div>
+          <div class="field" id="blurRadiusField" hidden>
+            <label for="blurRadius">블러 강도</label>
+            <div class="blur-range">
+              <input type="range" id="blurRadius" min="4" max="40" step="2" value="14">
+              <span class="val" id="blurRadiusVal">14px</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pdf-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="blurUndoBtn" disabled>↶ 실행 취소</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="blurResetBtn" disabled>원본으로 되돌리기</button>
+          <span class="muted small" id="blurHint">가릴 부분을 마우스나 손가락으로 드래그하세요.</span>
+          <span style="flex:1"></span>
+          <button type="button" class="btn btn-secondary" id="blurSavePng">PNG로 저장</button>
+          <button type="button" class="btn" id="blurSaveJpg">JPG로 저장</button>
+        </div>
+
+        <p class="hint" id="blurInfo">저장 시 촬영 일시·기기·GPS 같은 EXIF 메타데이터는 제거됩니다.</p>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="prose">
+        <h2>어디에 쓰나요?</h2>
+        <ul>
+          <li><strong>중고거래 사진</strong>: 집 주소가 담긴 택배 상자, 차량 번호판, 현관문 앞 사진을 가리고 올리세요.</li>
+          <li><strong>후기·인증샷</strong>: 영수증의 카드번호 끝자리, 전화번호, 주문번호를 모자이크 처리합니다.</li>
+          <li><strong>계좌·캡처 공유</strong>: 잔액·계좌번호처럼 민감한 숫자는 <code>검은 박스</code>로 완전히 덮는 편이 가장 안전합니다.</li>
+          <li><strong>가족·지인 사진</strong>: 초상권을 위해 얼굴을 블러로 부드럽게 가릴 수 있습니다.</li>
+        </ul>
+        <h2>안전하게 가리는 요령</h2>
+        <p>모자이크는 픽셀을 뭉개는 방식이라 굵기가 가늘면 복원 시도에 노출될 수 있습니다. 전화번호·계좌번호처럼 짧고 규칙적인 숫자는 <strong>픽셀 크기 20 이상</strong>으로 굵게 주거나 검은 박스로 완전히 덮으세요. 영역을 지정할 때는 글자 끝이 남지 않도록 여백을 조금 두고 조금 넉넉하게 잡는 것이 좋습니다.</p>
+        <p>가린 사진의 용량을 더 줄이고 싶다면 <a href="image-conv.html">이미지 압축·포맷 변환기</a>로 WebP·JPG 변환을, PDF 서류의 개인정보를 가려야 한다면 <a href="pdf-jpg.html">PDF → JPG 변환기</a>로 페이지를 이미지로 바꾼 뒤 이 도구를 사용하세요.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details>
+          <summary>사진이 서버로 올라가나요?</summary>
+          <div class="a"><p>아니요. 업로드 없이 브라우저의 캔버스에서만 이미지를 읽고 그립니다. 사이트 운영자도 사진을 볼 수 없고, 서버에 파일이 남지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>EXIF 위치 정보도 지워지나요?</summary>
+          <div class="a"><p>네. 캔버스에 다시 그려 저장하는 방식이라 촬영 일시·기기 정보·GPS 좌표 같은 EXIF 메타데이터가 저장 파일에 들어가지 않습니다. 원본 파일에는 그대로 남아 있으니, 공유할 때는 꼭 이 도구로 저장한 파일을 올리세요.</p></div>
+        </details>
+        <details>
+          <summary>모자이크를 되돌릴 수 있나요?</summary>
+          <div class="a"><p><code>실행 취소</code>로 직전 작업을 하나씩 되돌릴 수 있고, <code>원본으로 되돌리기</code>를 누르면 올린 사진 상태로 완전히 돌아갑니다. 원본 파일 자체는 수정되지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>휴대폰에서도 드래그가 되나요?</summary>
+          <div class="a"><p>네. 터치 드래그를 지원하도록 만들어 화면 스크롤 대신 영역 지정이 되고, 손가락 위치가 사진 좌표로 정확히 변환됩니다. 아주 작은 영역은 확대해서 잡는 편이 편합니다.</p></div>
+        </details>
+        <details>
+          <summary>사진이 자동으로 줄어드는 이유는?</summary>
+          <div class="a"><p>브라우저 메모리를 과하게 쓰지 않도록 긴 변이 2,400px을 넘는 사진은 비율을 유지한 채 줄여서 작업합니다. 화면·SNS 공유용으로는 충분한 크기입니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="image-conv.html"><strong>이미지 압축·포맷 변환기</strong><span>용량 줄이기·WebP 변환</span></a>
+        <a href="pdf-merge.html"><strong>PDF 합치기·페이지 나누기</strong><span>서류 한 파일로 묶기</span></a>
+        <a href="pdf-jpg.html"><strong>PDF → JPG 변환기</strong><span>서류 페이지를 이미지로</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 사진과 입력값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="image-blur.html">사진 모자이크</a>
+        <a href="image-conv.html">이미지 변환</a>
+        <a href="date-calc.html">날짜 계산</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DailyTools</span>
+      <span class="disclaimer">모든 처리는 사용자의 브라우저 안에서만 이루어집니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js?v=20261210c"></script>
+<script src="../assets/js/common.js?v=20261210c"></script>
+<script src="../assets/js/imageblur.js?v=20261210c"></script>
+</body>
+</html>

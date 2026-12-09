@@ -294,9 +294,9 @@
 
   function getPageContext() {
     var p = (location.pathname || '').toLowerCase();
-    if (/\/(salary|loan|margin|tax-calc|customs-calc)\.html$/.test(p)) return 'finance';
-    if (/\/(psu|used-pc|image-conv)\.html$/.test(p)) return 'pc';
-    if (/\/(text-count|ladder|timer|pdf-jpg|qr-share|date-calc|unit-conv|text-pw)\.html$/.test(p)) return 'daily';
+    if (/\/(salary|loan|margin|tax-calc|customs-calc|severance-calc)\.html$/.test(p)) return 'finance';
+    if (/\/(psu|used-pc|image-conv|pdf-jpg|pdf-merge)\.html$/.test(p)) return 'pc';
+    if (/\/(text-count|ladder|timer|qr-share|date-calc|unit-conv|text-pw|image-blur)\.html$/.test(p)) return 'daily';
     return 'index';
   }
 
@@ -466,7 +466,10 @@
     'image-conv.html': { title: '이미지 압축·변환', icon: '🗜️' },
     'tax-calc.html': { title: '부가세·3.3%', icon: '🧾' },
     'customs-calc.html': { title: '관부가세', icon: '✈️' },
-    'text-pw.html': { title: '비밀번호·텍스트', icon: '🔐' }
+    'text-pw.html': { title: '비밀번호·텍스트', icon: '🔐' },
+    'pdf-merge.html': { title: 'PDF 합치기', icon: '📚' },
+    'severance-calc.html': { title: '퇴직금·실업급여', icon: '🧮' },
+    'image-blur.html': { title: '사진 모자이크', icon: '🫥' }
   };
 
   function trackRecentTool() {
