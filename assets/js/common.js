@@ -296,7 +296,7 @@
     var p = (location.pathname || '').toLowerCase();
     if (/\/(salary|loan|margin)\.html$/.test(p)) return 'finance';
     if (/\/(psu|used-pc)\.html$/.test(p)) return 'pc';
-    if (/\/(text-count|ladder|timer)\.html$/.test(p)) return 'daily';
+    if (/\/(text-count|ladder|timer|pdf-jpg)\.html$/.test(p)) return 'daily';
     return 'index';
   }
 

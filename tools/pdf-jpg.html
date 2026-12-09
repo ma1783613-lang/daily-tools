@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF JPG 변환기 — 페이지 선택·묶음 저장 | 데일리툴즈</title>
+<meta name="description" content="PDF 파일을 서버 업로드 없이 브라우저에서 바로 고화질 JPG 이미지로 변환하세요. 원하는 페이지만 선택하거나 1장·2~3페이지씩 묶어서 저장, ZIP 일괄 다운로드를 지원합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://ma1783613-lang.github.io/daily-tools/tools/pdf-jpg.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리툴즈">
+<meta property="og:title" content="PDF JPG 변환기 — 서버 전송 없이 페이지별 저장 | 데일리툴즈">
+<meta property="og:description" content="10페이지 PDF도 1페이지씩 또는 2~3페이지씩 묶어서 JPG로 저장하세요. 모든 처리는 브라우저 안에서만 이루어집니다.">
+<meta property="og:url" content="https://ma1783613-lang.github.io/daily-tools/tools/pdf-jpg.html">
+<meta property="og:image" content="https://ma1783613-lang.github.io/daily-tools/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261209c">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF JPG 변환기",
+  "url": "https://ma1783613-lang.github.io/daily-tools/tools/pdf-jpg.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "PDF를 서버 전송 없이 브라우저에서 JPG 이미지로 변환하고 1페이지 또는 N페이지씩 묶어 저장하는 무료 도구"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ma1783613-lang.github.io/daily-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "일상 유틸리티", "item": "https://ma1783613-lang.github.io/daily-tools/#daily" },
+    { "@type": "ListItem", "position": 3, "name": "PDF JPG 변환기", "item": "https://ma1783613-lang.github.io/daily-tools/tools/pdf-jpg.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      데일리툴즈
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance">금융</a>
+      <a href="../index.html#pc">PC</a>
+      <a href="../index.html#daily" class="is-active">일상</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="일상 유틸리티">
+  <div class="container">
+    <a href="text-count.html">글자수 세기</a>
+    <a href="ladder.html">사다리타기</a>
+    <a href="timer.html">타이머</a>
+    <a href="pdf-jpg.html" class="is-active" aria-current="page">PDF→JPG</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="../index.html">홈</a></li>
+        <li>일상 유틸리티</li>
+        <li>PDF JPG 변환기</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>PDF → JPG 변환기</h1>
+      <p class="lead">PDF 파일을 서버로 보내지 않고 내 기기 안에서 바로 JPG 이미지로 변환합니다. 원하는 페이지만 골라 1장씩 저장하거나, 2~3페이지씩 세로로 이어 붙여 한 번에 저장하세요.</p>
+      <div class="meta">
+        <span class="pill">서버 업로드 없음</span>
+        <span class="pill">페이지 범위 선택</span>
+        <span class="pill">2~3페이지 묶음 저장</span>
+        <span class="pill">ZIP 일괄 다운로드</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="card" aria-label="PDF 변환 작업 공간">
+      <div class="card-pad">
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" class="sr-only">
+        <div class="pdf-drop" id="pdfDrop" tabindex="0" role="button" aria-label="PDF 파일 선택 또는 끌어다 놓기">
+          <span class="pdf-drop-ico" aria-hidden="true">📄</span>
+          <p class="pdf-drop-title">여기에 PDF 파일을 끌어다 놓거나 클릭해서 선택하세요</p>
+          <p class="pdf-drop-sub">계약서·이력서·증명서도 안심 — 모든 변환은 브라우저 안에서만 처리됩니다.</p>
+        </div>
+
+        <div id="pdfWorkspace" style="display:none;margin-top:16px">
+          <div class="pdf-file-bar">
+            <div class="pdf-file-meta" id="pdfFileMeta">파일명.pdf <span>0페이지</span></div>
+            <button type="button" class="btn btn-secondary btn-sm" id="pdfChangeBtn">다른 PDF 선택</button>
+          </div>
+
+          <div class="pdf-toolbar">
+            <div class="field">
+              <label for="pageRange">페이지 선택 (예: 1-3, 5)</label>
+              <input class="input" id="pageRange" type="text" placeholder="전체 또는 예: 1, 3-5">
+            </div>
+            <div class="field">
+              <label for="bundleSize">저장 방식 (묶음 단위)</label>
+              <select class="input" id="bundleSize">
+                <option value="1">1페이지씩 (낱장 JPG)</option>
+                <option value="2">2페이지씩 세로로 합치기</option>
+                <option value="3">3페이지씩 세로로 합치기</option>
+                <option value="all">선택 페이지 모두 1장으로 합치기</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="renderScale">해상도</label>
+              <select class="input" id="renderScale">
+                <option value="1.5">표준 (1.5x · 빠름)</option>
+                <option value="2" selected>고화질 (2.0x · 추천)</option>
+                <option value="3">초고화질 (3.0x · 인쇄용)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="jpgQuality">JPG 화질</label>
+              <select class="input" id="jpgQuality">
+                <option value="0.82">보통 (82% · 용량 절약)</option>
+                <option value="0.92" selected>높음 (92% · 추천)</option>
+                <option value="0.97">최고 (97%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pdf-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="selectAllBtn">전체 선택</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="clearSelectBtn">선택 해제</button>
+            <span style="flex:1"></span>
+            <button type="button" class="btn btn-secondary" id="downloadEachBtn">개별 JPG로 저장</button>
+            <button type="button" class="btn" id="downloadZipBtn">선택 항목 ZIP으로 받기</button>
+          </div>
+
+          <div class="pdf-progress" id="pdfProgress" role="status" aria-live="polite"></div>
+
+          <div class="pdf-thumb-grid" id="pdfThumbGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="prose">
+        <h2>어떻게 활용하나요?</h2>
+        <ul>
+          <li><strong>1페이지씩 낱장 저장</strong>: 썸네일 아래 <code>JPG 저장</code> 버튼을 누르거나 원하는 페이지만 체크해 각각 저장할 수 있습니다.</li>
+          <li><strong>2~3페이지씩 묶어 저장</strong>: 10페이지 PDF에서 <code>2페이지씩</code> 또는 <code>3페이지씩</code>을 선택하면 1-2p, 3-4p처럼 여러 페이지를 세로로 깔끔하게 이어 붙인 JPG 파일로 생성됩니다.</li>
+          <li><strong>범위 지정</strong>: 입력 칸에 <code>1-3, 7</code>처럼 적으면 해당 페이지만 자동으로 선택됩니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details>
+          <summary>올린 PDF 파일이 외부 서버로 전송되나요?</summary>
+          <div class="a"><p>아니요. 브라우저 내부의 캔버스 기능으로만 PDF를 이미지로 변환하므로, 파일이 서버로 올라가거나 저장되지 않습니다. 민감한 문서도 안심하고 변환하실 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>2~3페이지씩 합칠 때 화질이 떨어지지 않나요?</summary>
+          <div class="a"><p>선택한 해상도(기본 2.0x) 그대로 세로로 이어 붙이므로 글자가 또렷하게 유지됩니다. 다만 한 번에 너무 많은 페이지를 합치면 브라우저 캔버스 크기 제한에 맞춰 자동 축소될 수 있으니 2~5페이지 단위를 권장합니다.</p></div>
+        </details>
+        <details>
+          <summary>암호가 걸린 PDF도 변환할 수 있나요?</summary>
+          <div class="a"><p>보안 암호가 설정된 PDF는 열 수 없습니다. 미리 암호를 해제한 PDF 파일을 선택해 주세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="text-count.html"><strong>글자수 세기</strong><span>자기소개서 글자수·바이트</span></a>
+        <a href="timer.html"><strong>뽀모도로 타이머</strong><span>25분 집중 작업</span></a>
+        <a href="margin.html"><strong>할인·부가세·마진 계산기</strong><span>판매가·수수료 계산</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>데일리툴즈</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="text-count.html">글자수 세기</a>
+        <a href="ladder.html">사다리타기</a>
+        <a href="timer.html">타이머</a>
+        <a href="pdf-jpg.html">PDF→JPG</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> DailyTools</span>
+      <span class="disclaimer">모든 변환은 사용자의 브라우저 안에서만 이루어집니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js?v=20261209c"></script>
+<script src="../assets/js/common.js?v=20261209c"></script>
+<script src="../assets/js/pdfjpg.js"></script>
+</body>
+</html>

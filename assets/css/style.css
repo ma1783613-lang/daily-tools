@@ -343,6 +343,70 @@ button { font-family: inherit; }
   .shop-strip-chips { grid-template-columns: 1fr; }
 }
 
+/* ---------- PDF -> JPG 변환기 ---------- */
+.pdf-drop {
+  display: grid; place-items: center; gap: 8px; text-align: center;
+  padding: 34px 20px; border: 2px dashed var(--line-strong); border-radius: var(--radius);
+  background: var(--surface-2); cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.pdf-drop:hover, .pdf-drop.is-drag {
+  border-color: var(--brand); background: var(--brand-soft);
+}
+.pdf-drop-ico { font-size: 2rem; line-height: 1; }
+.pdf-drop-title { font-size: 1rem; font-weight: 800; color: var(--text); margin: 0; }
+.pdf-drop-sub { font-size: .84rem; color: var(--muted); margin: 0; }
+.pdf-file-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface-2); margin-bottom: 16px;
+}
+.pdf-file-meta { font-size: .88rem; font-weight: 700; color: var(--text); }
+.pdf-file-meta span { color: var(--muted); font-weight: 500; margin-left: 6px; font-size: .82rem; }
+.pdf-toolbar {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px;
+  margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
+}
+.pdf-toolbar .field { margin-bottom: 0; min-width: 140px; flex: 1; }
+.pdf-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px;
+}
+.pdf-progress {
+  display: none; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  background: var(--brand-soft); color: var(--text); font-size: .86rem; font-weight: 600;
+  margin-bottom: 16px;
+}
+.pdf-progress.is-show { display: flex; }
+.pdf-thumb-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.pdf-thumb {
+  position: relative; display: flex; flex-direction: column; gap: 6px;
+  padding: 8px; border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface-2); cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.pdf-thumb:hover { border-color: var(--brand); }
+.pdf-thumb.is-selected {
+  border-color: var(--brand); background: var(--brand-soft);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+.pdf-thumb-canvas {
+  width: 100%; height: auto; display: block; border-radius: 6px;
+  background: #fff; border: 1px solid var(--line);
+}
+.pdf-thumb-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: .78rem; font-weight: 700; color: var(--text-soft);
+}
+.pdf-thumb-dl {
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--text);
+  border-radius: 6px; padding: 3px 8px; font-size: .72rem; font-weight: 700; cursor: pointer;
+}
+.pdf-thumb-dl:hover { border-color: var(--brand); color: var(--brand); }
+
 /* ---------- 계산기 레이아웃 ---------- */
 .calc-grid {
   display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
