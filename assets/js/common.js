@@ -533,6 +533,43 @@
     });
   }
 
+  /* ---------- Umami 자체 분석 (Synology NAS 연동용) ---------- */
+  var UMAMI_CONFIG = {
+    enabled: false,
+    scriptUrl: '', // 예: 'https://analytics.yourname.synology.me/script.js'
+    websiteId: ''  // Umami 대시보드에서 발급받은 Website ID
+  };
+
+  DT.track = function (eventName, data) {
+    try {
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(eventName, data || {});
+      }
+    } catch (e) {}
+  };
+
+  function initUmami() {
+    if (!UMAMI_CONFIG.enabled || !UMAMI_CONFIG.scriptUrl || !UMAMI_CONFIG.websiteId) return;
+    if (document.getElementById('dt-umami-js')) return;
+    var s = document.createElement('script');
+    s.id = 'dt-umami-js';
+    s.defer = true;
+    s.src = UMAMI_CONFIG.scriptUrl;
+    s.setAttribute('data-website-id', UMAMI_CONFIG.websiteId);
+    document.head.appendChild(s);
+
+    // 제휴 배너·추천 칩 클릭 추적
+    document.addEventListener('click', function (e) {
+      var chip = e.target && e.target.closest ? e.target.closest('.shop-strip-chip') : null;
+      if (chip) {
+        DT.track('affiliate_click', {
+          label: (chip.querySelector('.shop-strip-title') || {}).textContent || 'toss',
+          page: location.pathname
+        });
+      }
+    });
+  }
+
   function init() {
     initTheme();
     DT.initMoneyInputs(document);
@@ -541,6 +578,7 @@
     initHomeFinder();
     initAds();
     initDisclosure();
+    initUmami();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

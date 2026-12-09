@@ -359,8 +359,10 @@
         var zipBlob = buildZipBlob(zipEntries);
         triggerDownload(zipBlob, state.fileName + '_jpg.zip');
         DT.toast('ZIP 파일 다운로드를 시작했어요 (' + zipEntries.length + '개 이미지)');
+        if (DT.track) DT.track('pdf_export_zip', { pages: pages.length, bundle: bundleSelect.value });
       } else {
         DT.toast(groups.length + '개 JPG 다운로드를 시작했어요');
+        if (DT.track) DT.track('pdf_export_each', { pages: pages.length, bundle: bundleSelect.value });
       }
       setProgress('');
       setBusy(false);
