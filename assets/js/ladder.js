@@ -44,12 +44,33 @@
     return Math.random();
   }
 
+  /* 시드 기반 난수 — 공유 링크에서 같은 사다리를 다시 그리기 위해 사용합니다. */
+  function randSeed() {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var a = new Uint32Array(1);
+      window.crypto.getRandomValues(a);
+      return a[0] >>> 0;
+    }
+    return Math.floor(Math.random() * 4294967296) >>> 0;
+  }
+
+  function makePrng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
   function makeRungs(n, rows) {
     var rungs = [];
+    var next = state.rng || randomUnit;
     for (var r = 0; r < rows; r++) {
       var prev = false;
       for (var c = 0; c < n - 1; c++) {
-        if (!prev && randomUnit() < 0.34) { rungs.push({ row: r, col: c }); prev = true; }
+        if (!prev && next() < 0.34) { rungs.push({ row: r, col: c }); prev = true; }
         else { prev = false; }
       }
     }
@@ -79,9 +100,9 @@
     return { end: col, segs: segs };
   }
 
-  var state = { people: [], items: [], rows: 0, rungs: [], mapping: [], paths: [], revealed: 0, timer: null };
+  var state = { people: [], items: [], rows: 0, rungs: [], mapping: [], paths: [], revealed: 0, timer: null, seed: null, rng: null };
 
-  function build() {
+  function build(seedArg) {
     var people = parseLines((DT.$('#ladderPeople') || {}).value);
     var items = parseLines((DT.$('#ladderItems') || {}).value);
     var msg = DT.$('#ladderMessage');
@@ -104,6 +125,8 @@
     state.people = people;
     state.items = items;
     state.rows = Math.max(9, people.length * 3);
+    state.seed = (seedArg == null) ? randSeed() : (Number(seedArg) >>> 0);
+    state.rng = makePrng(state.seed);
     state.rungs = makeRungs(people.length, state.rows);
     state.mapping = people.map(function (_, i) { return trace(i, state.rungs, state.rows).end; });
     state.paths = people.map(function (_, i) { return trace(i, state.rungs, state.rows).segs; });
@@ -207,9 +230,16 @@
     }).join('');
   }
 
-  function revealAll() {
+  function revealAll(instant) {
     if (!state.people.length) { DT.toast('먼저 사다리를 만들어 주세요'); return; }
     clearTimeout(state.timer);
+    if (instant) {
+      state.pathEles.forEach(function (p) { p.setAttribute('opacity', '0.95'); });
+      DT.$$('#ladderResult .ladder-result-row').forEach(function (row) { row.classList.add('is-revealed'); });
+      var b = DT.$('#ladderReveal');
+      if (b) b.textContent = '다시 보기';
+      return;
+    }
     state.pathEles.forEach(function (p) { p.setAttribute('opacity', '0.10'); });
     DT.$$('#ladderResult .ladder-result-row').forEach(function (row) { row.classList.remove('is-revealed'); });
 
@@ -313,9 +343,9 @@
   if (applyCountBtn && countInput) {
     applyCountBtn.addEventListener('click', function () { syncCountToLists(countInput.value); });
   }
-  if (buildBtn) buildBtn.addEventListener('click', build);
+  if (buildBtn) buildBtn.addEventListener('click', function () { build(); });
     var revealBtn = DT.$('#ladderReveal');
-    if (revealBtn) revealBtn.addEventListener('click', revealAll);
+    if (revealBtn) revealBtn.addEventListener('click', function () { revealAll(false); });
     var resetBtn = DT.$('#ladderReset');
     if (resetBtn) resetBtn.addEventListener('click', reset);
     DT.$$('#ladderPeople, #ladderItems').forEach(function (el) {
@@ -339,4 +369,23 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* 공유 모듈(share-card.js)이 쓰는 최소 API */
+  DT.ladder = {
+    buildWithSeed: function (seed) {
+      var ppl = DT.$('#ladderPeople');
+      var itm = DT.$('#ladderItems');
+      if (!ppl || !itm) return;
+      build(seed);
+    },
+    revealAll: function (instant) { revealAll(instant !== false); },
+    snapshot: function () {
+      return {
+        people: state.people.slice(),
+        items: state.items.slice(),
+        mapping: state.mapping.slice(),
+        seed: state.seed
+      };
+    }
+  };
 })();

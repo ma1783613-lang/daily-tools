@@ -15,6 +15,7 @@ daily-tools/
 ├─ index.html                 허브(홈)
 ├─ about.html                 사이트 소개·문의
 ├─ privacy.html               개인정보처리방침 (AdSense 심사용)
+├─ terms.html                 이용약관 (면책·광고·금지행위)
 ├─ 404.html                   오류 페이지
 ├─ favicon.svg
 ├─ site.webmanifest           홈 화면 추가용
@@ -30,7 +31,9 @@ daily-tools/
 │  └─ js/
 │     ├─ ads-config.js        ★ 광고 설정 파일
 │     ├─ common.js            공통(테마·콤마 입력·광고 로더)
+│     ├─ share-card.js        결과 링크(쿼리스트링)·결과 카드 PNG 공유
 │     ├─ salary.js
+│     ├─ wage-calc.js         시급·주휴수당·최저시급
 │     ├─ loan.js
 │     ├─ margin.js
 │     ├─ psu.js
@@ -43,7 +46,7 @@ daily-tools/
 │     ├─ ladder.js
 │     └─ timer.js
 └─ tools/
-   ├─ salary.html   loan.html   margin.html   tax-calc.html   customs-calc.html
+   ├─ salary.html   wage-calc.html   loan.html   margin.html   tax-calc.html   customs-calc.html
    ├─ psu.html      used-pc.html   pdf-jpg.html   pdf-merge.html   image-conv.html   image-blur.html
    ├─ severance-calc.html
    └─ text-count.html  ladder.html  timer.html  qr-share.html  date-calc.html  unit-conv.html  text-pw.html
@@ -134,6 +137,7 @@ grep -rl 'v=20261209c' *.html tools/*.html | xargs sed -i 's/v=20261209c/v=20261
 | 도구 | 기준 |
 |---|---|
 | 연봉 실수령액 | 국민연금 4.75%(총 9.5%, 기준소득월액 41만~659만), 건강보험 3.595%(총 7.19%), 장기요양 건보료의 13.14%, 고용보험 0.9%. 소득세는 근로소득공제·인적공제(150만/명)·연금/특별소득공제·표준세액공제(13만) 후 기본세율, 자녀·근로소득세액공제 적용 → 연간 세액 ÷ 12 (간이세액 근사) |
+| 시급·주휴수당 | 2026년 최저시급 10,320원(고용노동부고시 제2025-47호). 주휴시간 = 주 15시간 이상일 때 min(8, 주 소정근로 ÷ 5), 월 환산시간 = (주 소정근로 + 주휴) × 4.345 반올림(주 48시간 → 209시간). 공제: 4대보험(국민연금 4.75%·건강 3.595%·장기요양 13.14%·고용 0.9%) + 간이 소득세, 또는 프리랜서 3.3%. 프리랜서는 주휴 제외 |
 | 대출 이자 | 월 이율 = 연이율 ÷ 12, 원리금균등/원금균등/만기일시, 거치기간 지원 |
 | 부가세 | 10% (일반 과세 기준) |
 | 부가세·3.3% | 부가세 10% 양방향(포함가 ÷ 1.1). 프리랜서는 소득세 3% + 지방소득세 0.3%(소득세의 10%), 원 단위 절사. 실수령액 역산은 3.3% 공제 후 목표액 이상이 되는 최소 세전 금액 |
@@ -157,7 +161,7 @@ grep -rl 'v=20261209c' *.html tools/*.html | xargs sed -i 's/v=20261209c/v=20261
 - [x] 구조화 데이터: WebApplication, FAQPage, BreadcrumbList, WebSite
 - [x] 시맨틱 HTML(h1 1개, header/nav/main/footer, 표 caption)
 - [x] `sitemap.xml`, `robots.txt`, 모바일 반응형, 다크모드
-- [x] 개인정보처리방침·사이트 소개·문의 경로 (AdSense 필수)
+- [x] 개인정보처리방침·이용약관·사이트 소개·문의 경로 (AdSense 필수)
 - [ ] **배포 후** Google Search Console에 사이트 등록 + sitemap 제출
 - [ ] AdSense 승인 후 `ads-config.js` + `ads.txt` 입력
 - [ ] 쿠팡 파트너스 사용 시 대가성 문구 추가

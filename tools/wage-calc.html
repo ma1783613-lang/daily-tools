@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시급·주휴수당 계산기 2026 — 최저시급 10,320원 기준 | 블루툴즈넷</title>
+<meta name="description" content="2026년 최저시급 10,320원 기준. 시급으로 월급을, 월급으로 시급을 계산하고 주 15시간 이상 주휴수당을 자동 반영합니다. 4대보험·소득세 또는 프리랜서 3.3% 공제 후 예상 실수령액까지 한 번에 확인하세요.">
+<meta name="robots" content="index,follow">
+<meta name="google-adsense-account" content="ca-pub-1358903717742751">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://bluekiss.net/tools/wage-calc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="블루툴즈넷">
+<meta property="og:title" content="시급·주휴수당 계산기 2026 | 블루툴즈넷">
+<meta property="og:description" content="시급↔월급 역산과 주휴수당, 4대보험·3.3% 공제를 한 번에. 2026년 최저시급 10,320원 미달 여부도 바로 확인합니다.">
+<meta property="og:url" content="https://bluekiss.net/tools/wage-calc.html">
+<meta property="og:image" content="https://bluekiss.net/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261210g">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "시급·주휴수당 계산기",
+  "url": "https://bluekiss.net/tools/wage-calc.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "자바스크립트 필요",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "2026년 최저시급 10,320원 기준으로 시급과 월급을 상호 계산하고, 주휴수당과 4대보험·3.3% 공제 후 예상 실수령액을 보여주는 무료 도구"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 최저시급은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 1일부터 12월 31일까지 적용되는 최저임금은 시간급 10,320원입니다. 주 40시간 근무 기준 월 환산액은 209시간을 곱한 2,156,880원입니다. 업종 구분 없이 모든 사업장에 동일하게 적용됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "주휴수당은 언제 발생하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1주 소정근로시간이 15시간 이상이면서 그 주의 소정근로일을 개근하면 주휴수당이 발생합니다. 주휴시간은 주 소정근로시간이 40시간 이상이면 8시간, 40시간 미만이면 주 소정근로시간의 1/5입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "월 환산시간 209시간은 어떻게 나오나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주 40시간 근무에 주휴 8시간을 더한 48시간에 1년 평균 주 수인 4.345주를 곱하면 208.56시간이고, 이를 반올림한 209시간을 최저임금 월 환산 기준으로 사용합니다. 이 계산기는 (주 소정근로 + 주휴) × 4.345로 계산합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "월급에서 시급을 역산할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 월급을 월 환산시간(주 소정근로시간과 주휴시간을 더한 값 × 4.345)으로 나누면 시급이 됩니다. 계산 기준에서 '월급으로 계산'을 고르면 자동으로 역산합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "프리랜서도 주휴수당을 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주휴수당은 근로기준법상 근로자에게 발생하는 수당입니다. 프리랜서(3.3% 원천징수)는 근로자가 아니어서 주휴수당이 발생하지 않으며, 이 계산기도 프리랜서를 고르면 주휴 없이 계산합니다." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://bluekiss.net/" },
+    { "@type": "ListItem", "position": 2, "name": "생활·금융 계산기", "item": "https://bluekiss.net/#finance" },
+    { "@type": "ListItem", "position": 3, "name": "시급·주휴수당 계산기", "item": "https://bluekiss.net/tools/wage-calc.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      블루툴즈넷
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance" class="is-active">금융</a>
+      <a href="../index.html#pc">PC</a>
+      <a href="../index.html#daily">일상</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="금융 계산기 도구">
+  <div class="container">
+    <a href="salary.html">연봉 실수령액</a>
+    <a href="wage-calc.html" class="is-active" aria-current="page">시급·주휴</a>
+    <a href="loan.html">대출 이자</a>
+    <a href="margin.html">할인·부가세·마진</a>
+    <a href="tax-calc.html">부가세·3.3%</a>
+    <a href="severance-calc.html">퇴직금·실업급여</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="../index.html">홈</a></li>
+        <li>생활·금융</li>
+        <li>시급·주휴수당</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>시급·주휴수당 계산기 <span class="muted" style="font-weight:600;font-size:.55em">2026년 기준</span></h1>
+      <p class="lead">시급과 월급을 서로 바꿔 계산하고, 주 15시간 이상이면 주휴수당을 자동으로 더합니다. 4대보험·소득세 또는 프리랜서 3.3%를 빼고 통장에 들어오는 금액까지 확인하세요.</p>
+      <div class="meta">
+        <span class="pill">최저시급 10,320원</span>
+        <span class="pill">주휴수당 자동</span>
+        <span class="pill">시급 ↔ 월급</span>
+        <span class="pill">4대보험·3.3%</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="calc-grid" aria-label="시급·주휴수당 계산">
+      <form class="calc-card card" id="wageForm" autocomplete="off">
+        <h2><span class="step-dot">1</span>근무 조건 입력</h2>
+
+        <fieldset>
+          <legend>계산 기준</legend>
+          <div class="segmented">
+            <label><input type="radio" name="wageMode" value="hourly" checked><span>시급으로 계산</span></label>
+            <label><input type="radio" name="wageMode" value="monthly"><span>월급으로 계산</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="hourlyWrap">
+          <label for="hourly">시급</label>
+          <div class="input-wrap">
+            <input class="input" id="hourly" data-money="won" type="text" value="10,320" inputmode="numeric">
+            <span class="input-unit">원</span>
+          </div>
+          <p class="hint">2026년 최저시급은 10,320원입니다. 그보다 낮으면 바로 표시해 드립니다.</p>
+        </div>
+
+        <div class="field" id="monthlyWrap" hidden>
+          <label for="monthlyPay">월급 (세전)</label>
+          <div class="input-wrap">
+            <input class="input" id="monthlyPay" data-money="won" type="text" value="2,156,880" inputmode="numeric">
+            <span class="input-unit">원</span>
+          </div>
+          <p class="hint">월급을 넣으면 같은 근무시간 기준으로 시급을 역산합니다.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="workDays">주 근무일수</label>
+            <input class="input" id="workDays" type="number" min="1" max="7" step="1" value="5">
+          </div>
+          <div class="field">
+            <label for="hoursPerDay">1일 근무시간</label>
+            <input class="input" id="hoursPerDay" type="number" min="0.5" max="24" step="0.5" value="8">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="weeklyHours">주 소정근로시간</label>
+          <div class="input-wrap">
+            <input class="input" id="weeklyHours" type="number" min="0" max="100" step="0.5" value="40">
+            <span class="input-unit">시간</span>
+          </div>
+          <p class="hint">주 근무일수 × 1일 근무시간으로 자동 계산됩니다. 근로계약서에 적힌 시간이 다르면 직접 고쳐 주세요.</p>
+        </div>
+
+        <fieldset>
+          <legend>주휴수당</legend>
+          <div class="switch-row" style="padding-top:0">
+            <span>주휴수당 포함 <span class="muted small">(주 15시간 이상·개근)</span></span>
+            <label class="switch"><input type="checkbox" id="holidayToggle" checked aria-label="주휴수당 포함"><span class="track"></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset style="margin-bottom:0">
+          <legend>공제</legend>
+          <div class="segmented">
+            <label><input type="radio" name="deductMode" value="none" checked><span>세전</span></label>
+            <label><input type="radio" name="deductMode" value="insured"><span>4대보험·소득세</span></label>
+            <label><input type="radio" name="deductMode" value="freelance"><span>프리랜서 3.3%</span></label>
+          </div>
+        </fieldset>
+
+        <p class="note" style="margin-bottom:0"><strong>참고</strong> 부양가족은 본인 1명으로 보고 소득세를 간이 계산합니다. 실제 원천징수는 회사와 부양가족에 따라 달라집니다.</p>
+      </form>
+
+      <div class="card result-card" aria-live="polite">
+        <div class="result-hero">
+          <span class="label">월 예상 실수령액</span>
+          <strong class="value" id="wageNet">—</strong>
+          <span class="sub" id="wageNetSub">시급을 입력해 주세요</span>
+        </div>
+        <div class="result-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+            <h2 style="margin:0;font-size:1rem">계산 내역</h2>
+            <span class="badge badge-neutral" id="wageBadge">대기</span>
+          </div>
+          <div class="stat-grid mb-2">
+            <div class="stat"><span class="k">월 환산시간 (주휴 포함)</span><span class="v" id="wageMonthlyHours">—</span></div>
+            <div class="stat"><span class="k">월 급여 (세전)</span><span class="v" id="wageGross">—</span></div>
+            <div class="stat"><span class="k">주휴수당 (월 환산)</span><span class="v" id="wageHoliday">—</span></div>
+            <div class="stat"><span class="k">공제 합계</span><span class="v" id="wageDeduct">—</span></div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data wage-table">
+              <caption class="sr-only">시급·주휴수당·공제 계산 내역</caption>
+              <tbody id="wageDeductBody">
+                <tr><td colspan="2" class="center muted">시급(또는 월급)을 입력하면 바로 계산됩니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="note" id="wageMinWarn" hidden></p>
+          <p class="note" id="holidayNote" hidden></p>
+          <p class="hint" id="wageTip"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="card card-pad share-panel" data-share-tool="wage-calc"></div>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="prose">
+        <h2>2026년 최저임금은 시간급 10,320원</h2>
+        <p>2026년 1월 1일부터 12월 31일까지 적용되는 최저임금은 <strong>시간급 10,320원</strong>입니다. 2025년(10,030원)보다 290원(2.9%) 오른 금액으로, 2008년 이후 17년 만에 노사 합의로 확정되었습니다. 주 40시간 근무 기준 월 환산액은 <strong>2,156,880원</strong>(월 209시간)이며, 업종 구분 없이 모든 사업장에 똑같이 적용됩니다.</p>
+        <div class="table-scroll">
+          <table class="data">
+            <caption class="sr-only">연도별 최저임금</caption>
+            <thead><tr><th scope="col">적용 연도</th><th scope="col">시간급</th><th scope="col">월 환산액 (209시간)</th><th scope="col">인상률</th></tr></thead>
+            <tbody>
+              <tr><td>2024년</td><td>9,860원</td><td>2,060,740원</td><td>+2.5%</td></tr>
+              <tr><td>2025년</td><td>10,030원</td><td>2,096,270원</td><td>+1.7%</td></tr>
+              <tr><td><strong>2026년</strong></td><td><strong>10,320원</strong></td><td><strong>2,156,880원</strong></td><td>+2.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">출처: 고용노동부고시 제2025-47호(2026년 적용 최저임금), 2025. 8. 5.</p>
+
+        <h2>주휴수당 계산법</h2>
+        <p>주휴수당은 1주 소정근로시간이 <strong>15시간 이상</strong>이고 그 주의 소정근로일을 <strong>개근</strong>한 근로자에게 지급하는 유급휴일 수당입니다. 아르바이트·단시간 근로자도 조건을 채우면 받을 수 있습니다.</p>
+        <div class="wage-formula">주휴시간 = 주 소정근로시간 ÷ 5 (최대 8시간) &nbsp;·&nbsp; 주휴수당 = 주휴시간 × 시급</div>
+        <ul>
+          <li><strong>주 40시간 이상</strong>: 주휴시간 8시간 (시급 × 8)</li>
+          <li><strong>주 15~40시간 미만</strong>: 주 소정근로시간 ÷ 5 (예: 주 20시간 → 4시간)</li>
+          <li><strong>주 15시간 미만</strong>: 주휴수당 없음</li>
+        </ul>
+        <p>예를 들어 시급 10,320원으로 주 5일, 하루 4시간(주 20시간) 일하면 주휴시간은 4시간이므로 주급은 20 × 10,320원 + 4 × 10,320원 = <strong>247,680원</strong>입니다. 이 계산기는 주휴를 월 단위로 환산해 월급에 더해 보여 줍니다.</p>
+
+        <h3>209시간은 어디서 나온 숫자일까</h3>
+        <p>주 40시간 근무에 주휴 8시간을 더하면 주당 48시간의 유급시간이 됩니다. 여기에 1년 평균 주 수인 4.345주를 곱하면 208.56시간이고, 이를 반올림한 209시간이 최저임금 월 환산 기준입니다. 단시간 근로자도 같은 방식으로 (주 소정근로 + 주휴) × 4.345를 반올림해 계산하므로, 주 20시간 근무라면 월 104시간(104.28시간 반올림)이 됩니다.</p>
+
+        <h3>시급 ↔ 월급 역산 팁</h3>
+        <div class="wage-formula">월급 = 시급 × {(주 소정근로 + 주휴) × 4.345 (반올림)} &nbsp;·&nbsp; 시급 = 월급 ÷ 월 환산시간</div>
+        <p>채용 공고의 월급을 시급으로 바꿔 최저임금과 비교하려면 <strong>월급 ÷ 월 환산시간</strong>을 하면 됩니다. 위 계산기에서 <strong>월급으로 계산</strong>을 선택하면 근무일수·시간에 맞춰 자동으로 역산하고, 최저시급 미달 여부까지 표시합니다. 주휴수당을 빼고 시급만 비교하면 실제보다 낮게 보일 수 있으니 근무시간을 정확히 넣어 주세요.</p>
+
+        <h3>공제와 실수령액</h3>
+        <p>근로자라면 월 급여에서 국민연금 4.75%, 건강보험 3.595%, 장기요양보험(건강보험료의 13.14%), 고용보험 0.9%와 소득세·지방소득세가 빠집니다. 2026년에는 연금개혁 첫해로 국민연금 근로자 부담이 4.5%에서 4.75%로 올랐습니다. 프리랜서로 계약하면 4대보험 대신 사업소득세 3%와 지방소득세 0.3%를 원천징수합니다.</p>
+        <div class="table-scroll">
+          <table class="data">
+            <caption class="sr-only">근로자 부담 요율 (2026년)</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">근로자 부담</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>국민연금</td><td>4.75%</td><td>기준소득월액 41만~659만원</td></tr>
+              <tr><td>건강보험</td><td>3.595%</td><td>보수월액 기준</td></tr>
+              <tr><td>장기요양보험</td><td>건보료의 13.14%</td><td>소득 대비 약 0.4724%</td></tr>
+              <tr><td>고용보험</td><td>0.9%</td><td>실업급여분</td></tr>
+              <tr><td>프리랜서 원천징수</td><td>3.3%</td><td>소득세 3% + 지방소득세 0.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">1개월 미만 근무, 월 60시간 미만 등 일부 단기 근로는 4대보험 가입 대상이 아닐 수 있습니다. 정확한 공제액은 급여명세서와 4대보험 고지내역을 확인하세요.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details>
+          <summary>주휴수당은 아르바이트도 받을 수 있나요?</summary>
+          <div class="a"><p>네. 근로기준법상 근로자라면 정규직·아르바이트를 가리지 않고, 1주 소정근로시간이 15시간 이상이고 그 주의 근무일을 모두 채웠을 때 주휴수당이 발생합니다. 주 15시간 미만(초단시간 근로자)은 대상이 아닙니다.</p></div>
+        </details>
+        <details>
+          <summary>결근하면 주휴수당을 못 받나요?</summary>
+          <div class="a"><p>개근하지 못한 주에는 주휴수당이 발생하지 않습니다. 지각·조퇴는 개근으로 보지만, 결근이 있으면 그 주의 주휴수당은 지급되지 않습니다. 이 계산기는 개근을 전제로 계산합니다.</p></div>
+        </details>
+        <details>
+          <summary>월급을 시급으로 바꾸면 최저임금 위반인지 알 수 있나요?</summary>
+          <div class="a"><p>월급을 월 환산시간으로 나눈 값이 2026년 최저시급 10,320원보다 낮으면 최저임금 미달입니다. 이 계산기는 시급이 기준보다 낮을 때 부족액과 월 기준 부족액을 함께 표시합니다. 다만 수습기간(3개월, 10% 감액)이나 도급 등 예외가 있으니 계약 내용을 함께 확인하세요.</p></div>
+        </details>
+        <details>
+          <summary>2026년 최저임금 월 환산액은 얼마인가요?</summary>
+          <div class="a"><p>10,320원 × 209시간 = 2,156,880원입니다. 209시간은 주 40시간 근무와 주휴 8시간을 더한 48시간에 평균 주 수 4.345를 곱해 나온 월 환산 기준시간입니다.</p></div>
+        </details>
+        <details>
+          <summary>4대보험 공제는 왜 급여명세서와 조금 다른가요?</summary>
+          <div class="a"><p>이 계산기는 2026년 요율과 간이 소득세를 적용한 근사치입니다. 실제로는 부양가족 수, 비과세 수당, 회사별 정산 방식, 4대보험 가입 시점에 따라 달라집니다. 정확한 금액은 급여명세서와 공단 고지내역을 기준으로 확인해 주세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="salary.html"><strong>연봉 실수령액 계산기</strong><span>연봉에서 4대보험·소득세를 뺀 월 실수령액</span></a>
+        <a href="severance-calc.html"><strong>퇴직금·실업급여 계산기</strong><span>근속기간별 퇴직금과 구직급여 모의계산</span></a>
+        <a href="tax-calc.html"><strong>부가세·3.3% 계산기</strong><span>프리랜서 원천징수와 청구금액 역산</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>블루툴즈넷</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="salary.html">연봉 실수령액</a>
+        <a href="wage-calc.html">시급·주휴수당</a>
+        <a href="loan.html">대출 이자</a>
+        <a href="severance-calc.html">퇴직금·실업급여</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> BlueToolsNet</span>
+      <span class="disclaimer">계산 결과는 참고용이며 법적·노무·재무적 조언이 아닙니다. 실제 임금은 근로계약서와 급여명세서를 확인하세요.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js?v=20261210g"></script>
+<script src="../assets/js/common.js?v=20261210g"></script>
+<script src="../assets/js/share-card.js?v=20261210g"></script>
+<script src="../assets/js/wage-calc.js?v=20261210g"></script>
+</body>
+</html>

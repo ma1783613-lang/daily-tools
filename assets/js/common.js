@@ -294,7 +294,7 @@
 
   function getPageContext() {
     var p = (location.pathname || '').toLowerCase();
-    if (/\/(salary|loan|margin|tax-calc|customs-calc|severance-calc)\.html$/.test(p)) return 'finance';
+    if (/\/(salary|wage-calc|loan|margin|tax-calc|customs-calc|severance-calc)\.html$/.test(p)) return 'finance';
     if (/\/(psu|used-pc|image-conv|pdf-jpg|pdf-merge)\.html$/.test(p)) return 'pc';
     if (/\/(text-count|ladder|timer|qr-share|date-calc|unit-conv|text-pw|image-blur)\.html$/.test(p)) return 'daily';
     return 'index';
@@ -452,6 +452,7 @@
 
   var TOOL_CATALOG = {
     'salary.html': { title: '연봉 실수령액', icon: '💵' },
+    'wage-calc.html': { title: '시급·주휴수당', icon: '⏰' },
     'loan.html': { title: '대출 이자', icon: '🏦' },
     'margin.html': { title: '할인·마진', icon: '🏷️' },
     'psu.html': { title: 'PC 파워', icon: '🔌' },
