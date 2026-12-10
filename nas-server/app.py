@@ -211,10 +211,24 @@ def get_stats(x_admin_key: Optional[str] = Header(default=None)):
             dict(r)
             for r in conn.execute(
                 """
-                SELECT id, created_at, event_type, page, detail
+                SELECT id, created_at, event_type, page, detail, visitor_hash, ua
                 FROM event_logs
                 ORDER BY id DESC
                 LIMIT 50
+                """
+            ).fetchall()
+        ]
+        daily_trend = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT day,
+                       SUM(CASE WHEN event_type = 'pageview' THEN 1 ELSE 0 END) AS pageviews,
+                       COUNT(DISTINCT visitor_hash) AS visitors
+                FROM event_logs
+                GROUP BY day
+                ORDER BY day DESC
+                LIMIT 14
                 """
             ).fetchall()
         ]
@@ -225,6 +239,7 @@ def get_stats(x_admin_key: Optional[str] = Header(default=None)):
         "today_visitors": today_uv,
         "total_pageviews": total_pv,
         "total_visitors": total_uv,
+        "daily_trend": list(reversed(daily_trend)),
         "top_pages": top_pages,
         "top_events": top_events,
         "recent_logs": recent_logs,
@@ -326,54 +341,137 @@ def reply_inquiry(item_id: int, payload: ReplyPayload, x_admin_key: Optional[str
 def admin_dashboard():
     return """<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>데일리툴즈 NAS 관리자</title>
+<title>데일리툴즈 통합 관리자</title>
 <style>
-body{font-family:system-ui,sans-serif;max-width:960px;margin:28px auto;padding:0 16px;background:#0f172a;color:#e2e8f0}
-h1,h2{margin:0 0 12px} .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin-bottom:16px}
-.row{display:flex;gap:8px;flex-wrap:wrap} input,textarea,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#f8fafc}
-button{background:#2563eb;border-color:#2563eb;cursor:pointer;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-.stat{background:#0f172a;padding:12px;border-radius:8px} .stat b{font-size:1.4rem;display:block;margin-top:4px}
-table{width:100%;border-collapse:collapse;font-size:.86rem} th,td{border-bottom:1px solid #334155;padding:8px;text-align:left}
+:root{--bg:#0b1220;--card:#131c2e;--line:#25334d;--text:#e2e8f0;--muted:#94a3b8;--brand:#3b82f6;--ok:#10b981;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;max-width:1120px;margin:24px auto;padding:0 16px;background:var(--bg);color:var(--text)}
+h1{font-size:1.35rem;margin:0} h2{font-size:1.02rem;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,textarea,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+button{background:var(--brand);border-color:var(--brand);color:#fff;cursor:pointer;font-weight:700}
+button.sec{background:#1e293b;border-color:var(--line)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.stat{background:var(--card);border:1px solid var(--line);padding:14px 16px;border-radius:12px}
+.stat span{font-size:.8rem;color:var(--muted)} .stat b{font-size:1.65rem;display:block;margin-top:4px}
+.bar-wrap{height:8px;background:#1e293b;border-radius:999px;overflow:hidden;min-width:80px}
+.bar-fill{height:100%;background:var(--brand);border-radius:999px}
+table{width:100%;border-collapse:collapse;font-size:.84rem} th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:#1e293b;color:var(--muted)}
+.pill.ok{background:rgba(16,185,129,.16);color:var(--ok)} .pill.warn{background:rgba(245,158,11,.16);color:var(--warn)}
+.muted{color:var(--muted);font-size:.8rem}
+.scroll{overflow-x:auto}
 </style></head><body>
-<h1>🧰 데일리툴즈 NAS 통계 · 비밀문의 관리</h1>
-<div class="card row"><input id="key" type="password" placeholder="ADMIN_KEY 입력" style="flex:1"><button onclick="loadAll()">불러오기</button></div>
-<div id="out"></div>
+<div class="top">
+  <h1>🧰 데일리툴즈 통합 관리자 <span class="muted" id="lastSync"></span></h1>
+  <div class="row">
+    <input id="key" type="password" placeholder="ADMIN_KEY 입력" style="width:220px">
+    <button onclick="loadAll()">불러오기</button>
+    <button class="sec" onclick="toggleAuto()" id="autoBtn">자동새로고침: OFF</button>
+  </div>
+</div>
+<div id="out"><div class="card muted">관리자 키를 입력하고 <b>불러오기</b>를 누르세요.</div></div>
 <script>
+const PAGE_NAMES={
+  '/':'🏠 메인 홈','/index.html':'🏠 메인 홈','/about.html':'ℹ️ 사이트 소개',
+  '/contact.html':'🔒 비밀 문의 게시판','/privacy.html':'📄 개인정보처리방침',
+  '/tools/salary.html':'💵 연봉 실수령액','/tools/loan.html':'🏦 대출 이자',
+  '/tools/margin.html':'🏷️ 할인·부가세·마진','/tools/psu.html':'🔌 PC 파워 용량',
+  '/tools/used-pc.html':'🔍 중고 부품 가성비','/tools/pdf-jpg.html':'🖼️ PDF → JPG',
+  '/tools/date-calc.html':'📆 날짜·D-Day','/tools/unit-conv.html':'📐 단위 변환기',
+  '/tools/timer.html':'⏱️ 뽀모도로·타이머','/tools/qr-share.html':'📲 QR·UTM 공유',
+  '/tools/text-count.html':'🔤 글자수 세기','/tools/ladder.html':'🪜 사다리타기'
+};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function labelPage(p){return PAGE_NAMES[p]||p;}
+function parseUA(ua){
+  if(!ua) return '-';
+  const dev=/Mobile|Android|iPhone|iPad/i.test(ua)?'📱 모바일':'💻 PC';
+  const br=/Edg\//i.test(ua)?'Edge':/Chrome\//i.test(ua)?'Chrome':/Safari\//i.test(ua)?'Safari':/Firefox\//i.test(ua)?'Firefox':'기타';
+  return dev+' · '+br;
+}
+let autoTimer=null;
+function toggleAuto(){
+  const btn=document.getElementById('autoBtn');
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;btn.textContent='자동새로고침: OFF';}
+  else{loadAll();autoTimer=setInterval(loadAll,30000);btn.textContent='자동새로고침: ON (30s)';}
+}
+const savedKey=sessionStorage.getItem('dt_admin_key');
+if(savedKey){document.getElementById('key').value=savedKey;loadAll();}
+
 async function loadAll(){
-  const k=document.getElementById('key').value;
+  const k=document.getElementById('key').value.trim();
+  if(!k) return;
+  sessionStorage.setItem('dt_admin_key',k);
   const [stRes,iqRes]=await Promise.all([
     fetch('/api/stats',{headers:{'X-Admin-Key':k}}),
     fetch('/api/inquiries')
   ]);
   if(!stRes.ok){alert('관리자 키가 올바르지 않습니다.');return;}
   const st=await stRes.json(), iq=await iqRes.json();
-  let html=`<div class="card grid">
-    <div class="stat">오늘 페이지뷰<b>${st.today_pageviews}</b></div>
-    <div class="stat">오늘 방문자<b>${st.today_visitors}</b></div>
-    <div class="stat">누적 페이지뷰<b>${st.total_pageviews}</b></div>
-    <div class="stat">누적 방문자<b>${st.total_visitors}</b></div>
+  document.getElementById('lastSync').textContent='· 갱신 '+new Date().toLocaleTimeString('ko-KR');
+
+  const maxPage=Math.max(1,...(st.top_pages||[]).map(p=>p.hits));
+  const maxDay=Math.max(1,...(st.daily_trend||[]).map(d=>d.pageviews));
+
+  let html=`<div class="grid4">
+    <div class="stat"><span>오늘 페이지뷰</span><b>${st.today_pageviews.toLocaleString()}</b></div>
+    <div class="stat"><span>오늘 방문자(UV)</span><b>${st.today_visitors.toLocaleString()}</b></div>
+    <div class="stat"><span>누적 페이지뷰</span><b>${st.total_pageviews.toLocaleString()}</b></div>
+    <div class="stat"><span>누적 방문자(UV)</span><b>${st.total_visitors.toLocaleString()}</b></div>
   </div>`;
-  html+=`<div class="card"><h2>인기 페이지</h2><table><tr><th>경로</th><th>조회수</th></tr>`+
-    st.top_pages.map(p=>`<tr><td>${p.page}</td><td>${p.hits}</td></tr>`).join('')+`</table></div>`;
-  html+=`<div class="card"><h2>기능 사용 이벤트</h2><table><tr><th>이벤트</th><th>횟수</th></tr>`+
-    st.top_events.map(e=>`<tr><td>${e.event_type}</td><td>${e.hits}</td></tr>`).join('')+`</table></div>`;
-  html+=`<div class="card"><h2>비밀 문의 목록</h2>`+
-    iq.items.map(it=>`<div style="padding:8px 0;border-bottom:1px solid #334155">#${it.id} [${it.category}] ${it.created_at} (${it.answered?'답변완료':'대기'})
-      <button onclick="openItem(${it.id})">열기/답변</button><div id="d-${it.id}"></div></div>`).join('')+`</div>`;
+
+  html+=`<div class="grid2">
+    <div class="card"><h2>📊 메뉴 · 도구별 이용 순위</h2><table><tr><th>메뉴</th><th>비율</th><th>조회</th></tr>`+
+    ((st.top_pages||[]).length?st.top_pages.map(p=>`<tr><td>${esc(labelPage(p.page))}<div class="muted">${esc(p.page)}</div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:${Math.round(p.hits/maxPage*100)}%"></div></div></td><td><b>${p.hits}</b></td></tr>`).join(''):'<tr><td colspan="3" class="muted">아직 기록이 없습니다.</td></tr>')+
+    `</table></div>
+    <div class="card"><h2>📅 최근 일별 방문 추이</h2><table><tr><th>날짜</th><th>그래프</th><th>PV / UV</th></tr>`+
+    ((st.daily_trend||[]).length?st.daily_trend.map(d=>`<tr><td>${esc(d.day)}</td><td><div class="bar-wrap"><div class="bar-fill" style="width:${Math.round(d.pageviews/maxDay*100)}%;background:var(--ok)"></div></div></td><td><b>${d.pageviews}</b> / ${d.visitors}</td></tr>`).join(''):'<tr><td colspan="3" class="muted">아직 기록이 없습니다.</td></tr>')+
+    `</table>
+    <h2 style="margin-top:16px">⚡ 기능 사용 이벤트</h2><table><tr><th>이벤트</th><th>횟수</th></tr>`+
+    ((st.top_events||[]).length?st.top_events.map(e=>`<tr><td>${esc(e.event_type)}</td><td><b>${e.hits}</b></td></tr>`).join(''):'<tr><td colspan="2" class="muted">아직 이벤트가 없습니다.</td></tr>')+
+    `</table></div></div>`;
+
+  html+=`<div class="card"><h2>🔒 비밀 문의 관리</h2>`+
+    ((iq.items||[]).length?iq.items.map(it=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+      <div class="row" style="justify-content:space-between">
+        <div>#${it.id} <span class="pill ${it.answered?'ok':'warn'}">${it.answered?'답변완료':'대기중'}</span> <b>[${esc(it.category)}]</b> ${esc(it.author)} <span class="muted">· ${esc(it.created_at)}</span></div>
+        <button class="sec" onclick="openItem(${it.id})">열람 / 답변</button>
+      </div>
+      <div id="d-${it.id}"></div>
+    </div>`).join(''):'<p class="muted">접수된 문의가 없습니다.</p>')+`</div>`;
+
+  html+=`<div class="card"><h2>🕒 실시간 최근 접속 · 활동 로그 (최근 50건)</h2><div class="scroll"><table>
+    <tr><th>시간</th><th>방문자</th><th>기기·브라우저</th><th>메뉴</th><th>유형</th><th>상세</th></tr>`+
+    ((st.recent_logs||[]).length?st.recent_logs.map(l=>`<tr>
+      <td class="muted">${esc((l.created_at||'').replace('T',' ').slice(0,19))}</td>
+      <td><code>${esc(l.visitor_hash||'-')}</code></td>
+      <td>${esc(parseUA(l.ua))}</td>
+      <td>${esc(labelPage(l.page))}</td>
+      <td><span class="pill">${esc(l.event_type)}</span></td>
+      <td class="muted">${esc(l.detail||'')}</td>
+    </tr>`).join(''):'<tr><td colspan="6" class="muted">로그가 없습니다.</td></tr>')+
+    `</table></div></div>`;
+
   document.getElementById('out').innerHTML=html;
 }
 async function openItem(id){
-  const k=document.getElementById('key').value;
+  const k=document.getElementById('key').value.trim();
   const r=await fetch('/api/inquiries/'+id+'/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:k})});
   const d=await r.json();
-  document.getElementById('d-'+id).innerHTML=`<p><b>${d.title}</b> (${d.author})</p><pre style="white-space:pre-wrap">${d.content}</pre>
-    <textarea id="rep-${id}" rows="2" style="width:100%">${d.reply||''}</textarea>
-    <button onclick="sendReply(${id})">답변 저장</button>`;
+  document.getElementById('d-'+id).innerHTML=`<div style="margin-top:8px;padding:10px;background:var(--bg);border-radius:8px;border:1px solid var(--line)">
+    <p style="margin:0 0 6px"><b>${esc(d.title)}</b> (${esc(d.author)})</p>
+    <pre style="white-space:pre-wrap;margin:0 0 8px;font-family:inherit">${esc(d.content)}</pre>
+    <textarea id="rep-${id}" rows="2" style="width:100%;margin-bottom:6px" placeholder="답변 입력">${esc(d.reply||'')}</textarea>
+    <button onclick="sendReply(${id})">답변 저장</button></div>`;
 }
 async function sendReply(id){
-  const k=document.getElementById('key').value, reply=document.getElementById('rep-'+id).value;
+  const k=document.getElementById('key').value.trim(), reply=document.getElementById('rep-'+id).value;
   const r=await fetch('/api/inquiries/'+id+'/reply',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k},body:JSON.stringify({reply})});
-  if(r.ok) alert('답변이 저장되었습니다.');
+  if(r.ok){alert('답변이 저장되었습니다.');loadAll();}
 }
 </script></body></html>"""
