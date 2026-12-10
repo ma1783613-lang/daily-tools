@@ -296,7 +296,7 @@
       rows += row('공제', '없음 (세전 금액)');
     }
 
-    rows += row('공제 합계', '-' + DT.won(r.deduct));
+    rows += row('공제 합계', r.deduct > 0 ? '-' + DT.won(r.deduct) : '0원');
     rows += row('<strong>예상 실수령액</strong>', '<strong>' + DT.won(r.net) + '</strong>', 'is-total');
     body.innerHTML = rows;
 

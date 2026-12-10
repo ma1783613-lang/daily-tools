@@ -266,15 +266,20 @@
 
     if (data.headlineSub) {
       ctx.fillStyle = C.soft;
-      var subSize = fitFont(ctx, data.headlineSub, W - 272, 28, 500);
+      var subSize = fitFont(ctx, data.headlineSub, W - 272, 27, 500);
       setFont(ctx, subSize, 500);
-      ctx.fillText(data.headlineSub, 136, 572);
+      ctx.fillText(data.headlineSub, 136, 586);
     }
 
-    // 항목 (최대 5줄)
+    // 항목 (최대 5줄) — 안내 문구와 푸터 자리를 먼저 확보하고 줄 높이를 맞춥니다.
     var rows = (data.rows || []).slice(0, 5);
+    ctx.textAlign = 'left';
+    setFont(ctx, 25, 500);
+    var noteLines = data.note ? wrapText(ctx, data.note, W - 168).slice(0, 2) : [];
+    var noteHeight = noteLines.length * 36;
     var rowY = 702;
-    var rowH = rows.length >= 5 ? 100 : 108;
+    var rowsBottomLimit = H - 150 - noteHeight - 34;
+    var rowH = Math.min(108, Math.floor((rowsBottomLimit - rowY) / Math.max(1, rows.length)));
     rows.forEach(function (row, i) {
       var y = rowY + i * rowH;
       ctx.textAlign = 'left';
@@ -301,13 +306,12 @@
     });
 
     // 안내 문구
-    if (data.note) {
+    if (noteLines.length) {
       ctx.textAlign = 'left';
       ctx.fillStyle = C.muted;
       setFont(ctx, 25, 500);
-      var lines = wrapText(ctx, data.note, W - 168).slice(0, 2);
-      var noteY = rowY + rows.length * rowH + 30;
-      lines.forEach(function (line, i) {
+      var noteY = rowY + rows.length * rowH + 22;
+      noteLines.forEach(function (line, i) {
         ctx.fillText(line, 84, noteY + i * 36);
       });
     }

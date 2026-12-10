@@ -172,7 +172,8 @@
     DT.$$('[data-salary-out]').forEach(function (el) {
       var key = el.getAttribute('data-salary-out');
       var v = r[key];
-      if (typeof v === 'number') {
+      if (key === 'taxWithLocal') el.textContent = won(r.monthlyIncomeTax + r.monthlyLocalTax);
+      else if (typeof v === 'number') {
         if (key === 'effectiveRate') el.textContent = DT.fmt(v, 1) + '%';
         else if (key === 'netAnnual' || key === 'annualGross') el.textContent = DT.fmt(Math.round(v / 10000)) + '만원';
         else el.textContent = won(v);
