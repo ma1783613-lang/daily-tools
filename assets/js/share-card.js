@@ -456,7 +456,7 @@
         ['주 소정근로시간', DT.fmt(r.weeklyHours, r.weeklyHours % 1 ? 1 : 0) + '시간'],
         ['주휴수당 (월 환산)', r.holidayMonthly > 0 ? DT.won(r.holidayMonthly) : '없음'],
         ['월 급여 (세전)', DT.won(r.monthlyGross)],
-        [r.deductLabel, r.deduct > 0 ? '-' + DT.won(r.deduct) : '공제 없음']
+        ['공제 (' + r.deductLabel + ')', r.deduct > 0 ? '-' + DT.won(r.deduct) : '없음']
       ];
       return {
         title: '시급·주휴수당 계산기',
