@@ -33,7 +33,7 @@ window.DAILYTOOLS_ADS = {
 
   // ① Google AdSense
   adsense: {
-    client: "",
+    client: "ca-pub-1358903717742751",
     slots: {
       top: "",
       mid: "",
