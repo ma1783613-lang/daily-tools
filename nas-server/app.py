@@ -339,7 +339,7 @@ def reply_inquiry(item_id: int, payload: ReplyPayload, x_admin_key: Optional[str
 
 @app.get("/admin", response_class=HTMLResponse)
 def admin_dashboard():
-    return """<!doctype html>
+    return r"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>데일리툴즈 통합 관리자</title>
 <style>
