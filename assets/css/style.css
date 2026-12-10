@@ -150,9 +150,19 @@ button { font-family: inherit; }
 }
 .theme-toggle:hover { transform: translateY(-1px); background: var(--surface-2); }
 @media (max-width: 720px) {
-  .header-nav a { padding: 8px 8px; font-size: .84rem; }
+  .header-inner { gap: 8px; }
+  .header-nav { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .header-nav::-webkit-scrollbar { display: none; }
+  .header-nav a { padding: 7px 8px; font-size: .82rem; flex: none; }
   .header-nav a.hide-sm { display: none; }
   .brand-sub { display: none; }
+}
+@media (max-width: 440px) {
+  .container { padding: 0 14px; }
+  .brand { font-size: .98rem; gap: 7px; }
+  .brand-mark { width: 28px; height: 28px; font-size: 15px; border-radius: 8px; }
+  .header-nav a { padding: 6px 6px; font-size: .78rem; }
+  .theme-toggle { width: 34px; height: 34px; font-size: 16px; margin-left: 2px; }
 }
 
 /* ---------- 툴 탭 ---------- */

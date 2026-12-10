@@ -446,7 +446,7 @@
     var parts = [];
     if (hasCoupang) parts.push('쿠팡 파트너스');
     if (hasToss) parts.push('토스쇼핑 쉐어링크');
-    note.textContent = '이 사이트는 ' + parts.join(' 및 ') + ' 활동의 일환으로, 일정액의 수수료를 제공받을 수 있습니다.';
+    note.textContent = '일부 영역에는 ' + parts.join('·') + ' 제휴 링크가 포함되어 있으며, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.';
     footer.appendChild(note);
   }
 
