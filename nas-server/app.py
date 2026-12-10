@@ -29,7 +29,13 @@ ALLOWED_ORIGINS = [
     if o.strip()
 ]
 
-app = FastAPI(title="BlueToolsNet NAS Backend", version="1.0.0")
+app = FastAPI(
+    title="BlueToolsNet NAS Backend",
+    version="1.0.0",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -105,16 +111,29 @@ def verify_password(password: str, salt: str, expected_hex: str) -> bool:
 
 
 def is_admin(x_admin_key: Optional[str]) -> bool:
-    return bool(ADMIN_KEY and x_admin_key and hmac.compare_digest(x_admin_key, ADMIN_KEY))
+    if not ADMIN_KEY or ADMIN_KEY == "change-this-admin-key":
+        return False
+    return bool(x_admin_key and hmac.compare_digest(x_admin_key, ADMIN_KEY))
+
+
+def _client_ip(request: Request) -> str:
+    return (
+        request.headers.get("cf-connecting-ip")
+        or request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        or (request.client.host if request.client else "unknown")
+    )
 
 
 _RATE_BUCKETS: dict[str, list[float]] = defaultdict(list)
 
 
 def check_rate_limit(request: Request, bucket: str, limit: int, window_sec: int = 60) -> None:
-    ip = request.headers.get("cf-connecting-ip") or request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "unknown")
-    key = f"{bucket}:{ip}"
     now = time.monotonic()
+    if len(_RATE_BUCKETS) > 2000:
+        stale = [k for k, v in _RATE_BUCKETS.items() if not v or now - v[-1] >= window_sec]
+        for k in stale:
+            del _RATE_BUCKETS[k]
+    key = f"{bucket}:{_client_ip(request)}"
     hits = [t for t in _RATE_BUCKETS[key] if now - t < window_sec]
     if len(hits) >= limit:
         raise HTTPException(status_code=429, detail="요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.")
@@ -154,7 +173,11 @@ async def track_event(request: Request):
     check_rate_limit(request, "track", limit=120)
     try:
         raw = await request.body()
+        if len(raw) > 4096:
+            raise HTTPException(status_code=413, detail="요청 본문이 너무 큽니다.")
         data = json.loads(raw.decode("utf-8")) if raw else {}
+    except HTTPException:
+        raise
     except Exception:
         data = {}
 
@@ -163,7 +186,7 @@ async def track_event(request: Request):
     detail_obj = data.get("detail")
     detail_str = json.dumps(detail_obj, ensure_ascii=False)[:500] if detail_obj else None
 
-    client_ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "").split(",")[0].strip()
+    client_ip = _client_ip(request)
     ua = (request.headers.get("user-agent") or "")[:200]
     day = today_str()
     visitor_hash = hashlib.sha256(f"{day}:{client_ip}:{ua}".encode("utf-8")).hexdigest()[:16]
@@ -180,7 +203,8 @@ async def track_event(request: Request):
 
 
 @app.get("/api/stats")
-def get_stats(x_admin_key: Optional[str] = Header(default=None)):
+def get_stats(request: Request, x_admin_key: Optional[str] = Header(default=None)):
+    check_rate_limit(request, "admin", limit=30)
     if not is_admin(x_admin_key):
         raise HTTPException(status_code=403, detail="관리자 인증이 필요합니다.")
 
@@ -317,7 +341,8 @@ def create_inquiry(payload: InquiryCreate, request: Request):
 
 
 @app.post("/api/inquiries/{item_id}/unlock")
-def unlock_inquiry(item_id: int, payload: UnlockPayload):
+def unlock_inquiry(item_id: int, payload: UnlockPayload, request: Request):
+    check_rate_limit(request, "unlock", limit=15)
     with get_conn() as conn:
         row = conn.execute("SELECT * FROM inquiries WHERE id = ?", (item_id,)).fetchone()
     if not row:
@@ -342,7 +367,8 @@ def unlock_inquiry(item_id: int, payload: UnlockPayload):
 
 
 @app.post("/api/inquiries/{item_id}/reply")
-def reply_inquiry(item_id: int, payload: ReplyPayload, x_admin_key: Optional[str] = Header(default=None)):
+def reply_inquiry(item_id: int, payload: ReplyPayload, request: Request, x_admin_key: Optional[str] = Header(default=None)):
+    check_rate_limit(request, "admin", limit=30)
     if not is_admin(x_admin_key):
         raise HTTPException(status_code=403, detail="관리자 인증이 필요합니다.")
     with get_conn() as conn:
