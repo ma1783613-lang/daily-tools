@@ -73,7 +73,7 @@
 
   function buildFinalUrl() {
     var raw = (targetUrlEl.value || '').trim();
-    if (!raw) return 'https://ma1783613-lang.github.io/daily-tools/';
+    if (!raw) return 'https://bluekiss.net/';
     if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
     if (!utmToggleEl.checked) return raw;
     try {

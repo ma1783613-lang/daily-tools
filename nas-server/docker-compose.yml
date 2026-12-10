@@ -6,7 +6,7 @@ services:
       - "13265:8000"
     environment:
       ADMIN_KEY: "${ADMIN_KEY:-change-this-admin-key}"
-      ALLOWED_ORIGINS: "https://ma1783613-lang.github.io,http://localhost:8000,http://127.0.0.1:8000"
+      ALLOWED_ORIGINS: "https://bluekiss.net,https://www.bluekiss.net,https://ma1783613-lang.github.io,http://localhost:8000,http://127.0.0.1:8000"
       TZ: "Asia/Seoul"
     volumes:
       - ./data:/app/data
