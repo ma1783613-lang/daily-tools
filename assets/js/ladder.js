@@ -298,7 +298,7 @@
     var items = parseLines(iEl.value);
     while (people.length < n) people.push('참여자 ' + (people.length + 1));
     if (people.length > n) people = people.slice(0, n);
-    while (items.length < n) items.push((items.length + 1) + '번');
+    while (items.length < n) items.push('통과');
     if (items.length > n) items = items.slice(0, n);
     pEl.value = people.join('\n');
     iEl.value = items.join('\n');
@@ -306,8 +306,12 @@
   }
 
   var countInput = DT.$('#ladderCount');
+  var applyCountBtn = DT.$('#ladderApplyCount');
   if (countInput) {
     countInput.addEventListener('change', function () { syncCountToLists(countInput.value); });
+  }
+  if (applyCountBtn && countInput) {
+    applyCountBtn.addEventListener('click', function () { syncCountToLists(countInput.value); });
   }
   if (buildBtn) buildBtn.addEventListener('click', build);
     var revealBtn = DT.$('#ladderReveal');
