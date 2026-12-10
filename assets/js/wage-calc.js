@@ -137,7 +137,7 @@
 
     var deductLabel = deductMode === 'insured' ? '4대보험 + 소득세'
       : deductMode === 'freelance' ? '프리랜서 3.3%'
-        : '공제 없음(세전)';
+        : '세전';
 
     return {
       mode: mode,
