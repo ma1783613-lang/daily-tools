@@ -91,11 +91,13 @@
     var ic = DT.$('#itemCount'); if (ic) ic.textContent = items.length + '개';
 
     if (people.length < 2) { if (msg) { msg.textContent = '참여자를 2명 이상 입력해 주세요.'; msg.hidden = false; } return; }
-    if (people.length > 8) { if (msg) { msg.textContent = '참여자는 최대 8명까지 가능합니다.'; msg.hidden = false; } return; }
+    if (people.length > 20) { if (msg) { msg.textContent = '참여자는 최대 20명까지 가능합니다.'; msg.hidden = false; } return; }
     if (items.length !== people.length) {
       if (msg) { msg.textContent = '항목 수(' + items.length + ')를 참여자 수(' + people.length + ')와 같게 맞춰 주세요.'; msg.hidden = false; }
       return;
     }
+    var countEl = DT.$('#ladderCount');
+    if (countEl && Number(countEl.value) !== people.length) countEl.value = String(people.length);
     if (msg) msg.hidden = true;
 
     clearTimeout(state.timer);
@@ -120,7 +122,8 @@
     if (!stage) return;
     var n = state.people.length;
     var rows = state.rows;
-    var width = PAD * 2 + (n - 1) * COL_GAP;
+    var colGap = n <= 8 ? COL_GAP : Math.max(58, Math.floor(640 / n));
+    var width = PAD * 2 + (n - 1) * colGap;
     var bottom = TOP + rows * ROW_GAP;
     var height = bottom + 52;
 
@@ -131,7 +134,7 @@
     svg.setAttribute('aria-label', '사다리타기 결과 그림');
     svg.style.maxWidth = Math.max(320, width) + 'px';
 
-    function x(col) { return PAD + col * COL_GAP; }
+    function x(col) { return PAD + col * colGap; }
     function el(tag, attrs) {
       var e = document.createElementNS(NS, tag);
       for (var k in attrs) e.setAttribute(k, attrs[k]);
@@ -286,7 +289,27 @@
   function init() {
     if (!DT.$('#ladderPeople')) return;
     var buildBtn = DT.$('#ladderBuild');
-    if (buildBtn) buildBtn.addEventListener('click', build);
+    function syncCountToLists(targetN) {
+    var n = DT.clamp(Math.round(DT.num(targetN) || 2), 2, 20);
+    var pEl = DT.$('#ladderPeople');
+    var iEl = DT.$('#ladderItems');
+    if (!pEl || !iEl) return;
+    var people = parseLines(pEl.value);
+    var items = parseLines(iEl.value);
+    while (people.length < n) people.push('참여자 ' + (people.length + 1));
+    if (people.length > n) people = people.slice(0, n);
+    while (items.length < n) items.push((items.length + 1) + '번');
+    if (items.length > n) items = items.slice(0, n);
+    pEl.value = people.join('\n');
+    iEl.value = items.join('\n');
+    build();
+  }
+
+  var countInput = DT.$('#ladderCount');
+  if (countInput) {
+    countInput.addEventListener('change', function () { syncCountToLists(countInput.value); });
+  }
+  if (buildBtn) buildBtn.addEventListener('click', build);
     var revealBtn = DT.$('#ladderReveal');
     if (revealBtn) revealBtn.addEventListener('click', revealAll);
     var resetBtn = DT.$('#ladderReset');
