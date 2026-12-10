@@ -4,6 +4,8 @@ import json
 import os
 import secrets
 import sqlite3
+import time
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -27,7 +29,7 @@ ALLOWED_ORIGINS = [
     if o.strip()
 ]
 
-app = FastAPI(title="DailyTools NAS Backend", version="1.0.0")
+app = FastAPI(title="BlueToolsNet NAS Backend", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -106,6 +108,20 @@ def is_admin(x_admin_key: Optional[str]) -> bool:
     return bool(ADMIN_KEY and x_admin_key and hmac.compare_digest(x_admin_key, ADMIN_KEY))
 
 
+_RATE_BUCKETS: dict[str, list[float]] = defaultdict(list)
+
+
+def check_rate_limit(request: Request, bucket: str, limit: int, window_sec: int = 60) -> None:
+    ip = request.headers.get("cf-connecting-ip") or request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "unknown")
+    key = f"{bucket}:{ip}"
+    now = time.monotonic()
+    hits = [t for t in _RATE_BUCKETS[key] if now - t < window_sec]
+    if len(hits) >= limit:
+        raise HTTPException(status_code=429, detail="요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.")
+    hits.append(now)
+    _RATE_BUCKETS[key] = hits
+
+
 class TrackPayload(BaseModel):
     event_type: str = Field(default="pageview", max_length=40)
     page: str = Field(default="/", max_length=120)
@@ -135,6 +151,7 @@ def health():
 
 @app.post("/api/track")
 async def track_event(request: Request):
+    check_rate_limit(request, "track", limit=120)
     try:
         raw = await request.body()
         data = json.loads(raw.decode("utf-8")) if raw else {}
@@ -276,7 +293,8 @@ def list_inquiries():
 
 
 @app.post("/api/inquiries")
-def create_inquiry(payload: InquiryCreate):
+def create_inquiry(payload: InquiryCreate, request: Request):
+    check_rate_limit(request, "inquiry", limit=10)
     salt, pw_hash = hash_password(payload.password)
     with get_conn() as conn:
         cur = conn.execute(
@@ -341,7 +359,7 @@ def reply_inquiry(item_id: int, payload: ReplyPayload, x_admin_key: Optional[str
 def admin_dashboard():
     return r"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>데일리툴즈 통합 관리자</title>
+<title>블루툴즈넷 통합 관리자</title>
 <style>
 :root{--bg:#0b1220;--card:#131c2e;--line:#25334d;--text:#e2e8f0;--muted:#94a3b8;--brand:#3b82f6;--ok:#10b981;--warn:#f59e0b}
 *{box-sizing:border-box}
@@ -367,7 +385,7 @@ th{color:var(--muted);font-weight:600;font-size:.78rem}
 .scroll{overflow-x:auto}
 </style></head><body>
 <div class="top">
-  <h1>🧰 데일리툴즈 통합 관리자 <span class="muted" id="lastSync"></span></h1>
+  <h1>🧰 블루툴즈넷 통합 관리자 <span class="muted" id="lastSync"></span></h1>
   <div class="row">
     <input id="key" type="password" placeholder="ADMIN_KEY 입력" style="width:220px">
     <button onclick="loadAll()">불러오기</button>

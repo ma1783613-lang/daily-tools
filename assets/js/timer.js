@@ -70,7 +70,7 @@
     }
     updateRing();
     document.title = state.running
-      ? fmtTime(state.remaining) + ' · ' + phaseLabel(state.mode) + ' — 데일리툴즈'
+      ? fmtTime(state.remaining) + ' · ' + phaseLabel(state.mode) + ' — 블루툴즈넷'
       : originalTitle;
   }
 

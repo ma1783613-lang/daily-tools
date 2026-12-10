@@ -97,7 +97,7 @@
       return 'WIFI:T:' + auth + ';S:' + ssid + ';P:' + pass + ';;';
     }
     if (currentMode === 'text') {
-      return (plainTextEl.value || '').trim() || '데일리툴즈 QR 코드';
+      return (plainTextEl.value || '').trim() || '블루툴즈넷 QR 코드';
     }
     return buildFinalUrl();
   }
