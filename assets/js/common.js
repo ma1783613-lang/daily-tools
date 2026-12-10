@@ -545,8 +545,8 @@
 
   /* ---------- Synology NAS 통합 백엔드 (방문·기능 로그 + 비밀 문의) ---------- */
   var NAS_CONFIG = {
-    enabled: false,
-    apiBase: '' // 예: 'https://dt-api.yourname.synology.me' (끝에 / 없이 입력)
+    enabled: true,
+    apiBase: 'https://api.bluekiss.net'
   };
 
   DT.getApiBase = function () {
