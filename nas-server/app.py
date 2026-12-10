@@ -291,7 +291,8 @@ def unlock_inquiry(item_id: int, payload: UnlockPayload):
         raise HTTPException(status_code=404, detail="게시글을 찾을 수 없습니다.")
 
     pw = payload.password
-    if not (is_admin(pw) or verify_password(pw, row["pw_salt"], row["pw_hash"])):
+    admin_ok = is_admin(pw)
+    if not (admin_ok or verify_password(pw, row["pw_salt"], row["pw_hash"])):
         raise HTTPException(status_code=403, detail="비밀번호가 일치하지 않습니다.")
 
     return {
@@ -303,6 +304,7 @@ def unlock_inquiry(item_id: int, payload: UnlockPayload):
         "content": row["content"],
         "reply": row["reply"] or "",
         "replied_at": row["replied_at"] or "",
+        "is_admin": admin_ok,
     }
 
 

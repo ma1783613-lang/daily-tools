@@ -19,7 +19,12 @@
   var detailContent = DT.$('#detailContent');
   var detailReplyWrap = DT.$('#detailReplyWrap');
   var detailReply = DT.$('#detailReply');
+  var adminReplyBox = DT.$('#adminReplyBox');
+  var adminReplyInput = DT.$('#adminReplyInput');
+  var adminReplySaveBtn = DT.$('#adminReplySaveBtn');
   var closeDetailBtn = DT.$('#closeDetailBtn');
+  var activeAdminKey = '';
+  var activeItemId = null;
 
   if (!apiBase) {
     noticeEl.style.display = '';
@@ -92,6 +97,15 @@
         } else {
           detailReplyWrap.style.display = 'none';
         }
+        activeItemId = d.id;
+        if (d.is_admin && adminReplyBox) {
+          activeAdminKey = pw;
+          adminReplyInput.value = d.reply || '';
+          adminReplyBox.style.display = '';
+        } else if (adminReplyBox) {
+          activeAdminKey = '';
+          adminReplyBox.style.display = 'none';
+        }
         detailBox.style.display = '';
       })
       .catch(function (err) {
@@ -130,6 +144,36 @@
         submitBtn.disabled = false;
       });
   });
+
+  if (adminReplySaveBtn) {
+    adminReplySaveBtn.addEventListener('click', function () {
+      if (!activeItemId || !activeAdminKey) return;
+      var text = (adminReplyInput.value || '').trim();
+      if (!text) { DT.toast('답변 내용을 입력하세요.'); return; }
+      adminReplySaveBtn.disabled = true;
+      fetch(apiBase + '/api/inquiries/' + encodeURIComponent(activeItemId) + '/reply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': activeAdminKey },
+        body: JSON.stringify({ reply: text })
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error('답변 저장 실패');
+          return r.json();
+        })
+        .then(function () {
+          detailReply.textContent = text;
+          detailReplyWrap.style.display = '';
+          DT.toast('운영자 답변이 저장되었습니다.');
+          loadList();
+        })
+        .catch(function (err) {
+          DT.toast(err.message || '오류가 발생했습니다.');
+        })
+        .finally(function () {
+          adminReplySaveBtn.disabled = false;
+        });
+    });
+  }
 
   closeDetailBtn.addEventListener('click', function () {
     detailBox.style.display = 'none';
