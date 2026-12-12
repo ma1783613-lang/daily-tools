@@ -318,9 +318,11 @@
     var el = document.getElementById('menuWheelNote');
     if (!el) return;
     var pool = poolLen == null ? activeMenus().length : poolLen;
-    var wheel = wheelLen == null ? (state.wheel ? state.wheel.length : pool) : wheelLen;
+    var drawn = wheelLen != null || Boolean(state.wheel);
+    var wheel = wheelLen != null ? wheelLen : (state.wheel ? state.wheel.length : Math.min(pool, MAX_WHEEL));
     if (pool > MAX_WHEEL) {
-      el.textContent = '후보 ' + pool + '개 중 ' + wheel + '개를 무작위로 룰렛에 올렸습니다. 메뉴마다 당첨 확률은 같습니다.';
+      el.textContent = (drawn ? '후보 ' + pool + '개 중 ' + wheel + '개를 무작위로 룰렛에 올렸습니다.' : '돌리면 후보 ' + pool + '개 중 ' + wheel + '개를 무작위로 룰렛에 올립니다.') +
+        ' 메뉴마다 당첨 확률은 같습니다.';
     } else {
       el.textContent = '룰렛에 올라간 ' + wheel + '개 메뉴가 같은 확률로 뽑힙니다.';
     }
