@@ -968,7 +968,7 @@ table.data tfoot td { font-weight: 800; border-top: 2px solid var(--line-strong)
 .pet-food-head strong { font-size: .98rem; }
 .pet-food-reason { font-size: .84rem; color: var(--text-soft); margin: 7px 0 0; }
 .pet-food-tip { font-size: .8rem; color: var(--muted); margin: 5px 0 0; }
-.pet-food-tip::before { content: "TIP "; font-weight: 800; color: var(--brand); font-size: .72rem; }
+.pet-food-tip strong { font-weight: 800; color: var(--brand); font-size: .72rem; letter-spacing: .02em; margin-right: 3px; }
 .pet-food-pet { font-size: .72rem; color: var(--muted); margin: 6px 0 0; font-weight: 700; }
 
 /* ---------- 로또: 번호 볼 ---------- */

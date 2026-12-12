@@ -481,7 +481,7 @@
           '<span class="badge ' + g.cls + '">' + g.icon + ' ' + g.label + '</span>' +
         '</div>' +
         '<p class="pet-food-reason">' + DT.escapeHtml(f.r) + '</p>' +
-        '<p class="pet-food-tip">' + DT.escapeHtml(f.t) + '</p>' +
+        '<p class="pet-food-tip"><strong>TIP</strong>' + DT.escapeHtml(f.t) + '</p>' +
         '<p class="pet-food-pet">' + DT.escapeHtml(f.p) + '</p>' +
       '</article>';
     }).join('');
