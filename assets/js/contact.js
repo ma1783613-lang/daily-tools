@@ -23,10 +23,10 @@
 
   if (!apiBase) {
     noticeEl.style.display = '';
-    listEl.innerHTML = '<p class="muted" style="font-size:.88rem">NAS 백엔드 연결 후 비밀 문의 목록이 표시됩니다.</p>';
+    listEl.innerHTML = '<p class="muted" style="font-size:.88rem">문의 서버 연결 후 비밀 문의 목록이 표시됩니다.</p>';
     formEl.addEventListener('submit', function (e) {
       e.preventDefault();
-      DT.toast('NAS 백엔드 주소를 먼저 연결해 주세요.');
+      DT.toast('문의 서버가 아직 연결되지 않았습니다.');
     });
     return;
   }
