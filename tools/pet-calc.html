@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반려동물 사료량·나이·금지음식 계산기 — 강아지·고양이 | 블루툴즈넷</title>
+<meta name="description" content="강아지·고양이 체중과 상태를 넣으면 RER·DER와 하루 사료 급여량(g), 1회 급여량, 물 권장량을 계산합니다. 사람 나이 환산(체급별), 생애주기·건강검진 주기, 포도·양파·초콜릿 등 금지 음식 72종을 초성 검색으로 바로 확인하세요.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://bluekiss.net/tools/pet-calc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="블루툴즈넷">
+<meta property="og:title" content="반려동물 사료량·나이·금지음식 계산기 | 블루툴즈넷">
+<meta property="og:description" content="RER·DER로 하루 사료량 계산, 체급별 사람 나이 환산, 금지 음식 72종 초성 검색까지 한 페이지에.">
+<meta property="og:url" content="https://bluekiss.net/tools/pet-calc.html">
+<meta property="og:image" content="https://bluekiss.net/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261213a">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "반려동물 사료량·나이·금지음식 계산기",
+  "url": "https://bluekiss.net/tools/pet-calc.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "강아지·고양이의 RER·DER와 하루 사료 급여량, 사람 나이 환산, 생애주기, 금지·주의 음식을 한 번에 확인하는 무료 도구"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "하루 사료 급여량은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "먼저 안정 시 에너지 요구량 RER을 70 × 체중(kg)^0.75로 구합니다. 여기에 상태별 계수(자견 2~3, 성견 중성화 1.6, 다이어트 0.8~1.0 등)를 곱해 DER을 내고, DER을 사료 100g당 열량으로 나눠 100을 곱하면 하루 사료량(g)이 됩니다. 예를 들어 5kg 중성화 성견, 360kcal/100g 사료라면 RER 약 234kcal, DER 약 374kcal, 하루 약 104g입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "강아지 1살은 사람 나이로 몇 살인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "일반적으로 1살은 사람 나이 15세, 2살은 24세로 봅니다. 이후에는 체급에 따라 1년에 소형견 4세, 중형견 4~5세, 대형견 6세, 초대형견 7세 정도씩 늘어납니다. 이 계산기는 미국켄넬클럽(AKC)이 공개한 체급별 환산표를 사용하며, 참고용입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "고양이가 먹으면 안 되는 음식은 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "포도·건포도, 양파·마늘·파, 초콜릿, 자일리톨, 아보카도, 카페인, 알코올, 생 반죽, 백합 같은 식물이 대표적입니다. 고양이는 적혈구가 파류 독소에 특히 민감하고, 우유는 유당불내증으로 설사를 일으키는 경우가 많습니다. 조금이라도 먹었다면 섭취량과 시간을 확인해 동물병원에 문의하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "사료 급여량 계산 결과를 그대로 믿어도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "계산값은 출발점입니다. 같은 체중이라도 견종·활동량·중성화 여부·질환에 따라 필요 열량이 크게 달라집니다. 2~4주 급여하며 체중과 체형(갈비뼈가 살짝 만져지는 정도)을 확인해 10% 안에서 조정하고, 질환이 있다면 수의사의 처방에 따르세요." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://bluekiss.net/" },
+    { "@type": "ListItem", "position": 2, "name": "날짜·단위·일상", "item": "https://bluekiss.net/#daily" },
+    { "@type": "ListItem", "position": 3, "name": "반려동물 계산기", "item": "https://bluekiss.net/tools/pet-calc.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      블루툴즈넷
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance">금융</a>
+      <a href="../index.html#pc">PC</a>
+      <a href="../index.html#daily" class="is-active">일상</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="생활 도구">
+  <div class="container">
+    <a href="pet-calc.html" class="is-active" aria-current="page">🐶 반려동물</a>
+    <a href="lotto.html">🎯 로또·연금복권</a>
+    <a href="menu-roulette.html">🍱 메뉴 룰렛</a>
+    <a href="mbti-test.html">💬 MBTI 테스트</a>
+    <a href="age-calc.html">만 나이</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="../index.html">홈</a></li>
+        <li>날짜·단위·일상</li>
+        <li>반려동물 계산기</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>🐶 반려동물 사료량·나이·금지음식 계산기</h1>
+      <p class="lead">체중과 상태만 넣으면 하루 사료량을, 생년월일만 넣으면 사람 나이를 계산합니다. 포도·양파·초콜릿처럼 먹이면 안 되는 음식 72종은 초성(ㅍㄷ)만 쳐도 바로 찾아집니다.</p>
+      <div class="meta">
+        <span class="pill">RER·DER 계산</span>
+        <span class="pill">체급별 나이 환산</span>
+        <span class="pill">금지 음식 72종</span>
+        <span class="pill">초성 검색</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="card card-pad" aria-label="반려동물 계산기">
+      <div class="seg-tabs" role="tablist" aria-label="계산 종류">
+        <button type="button" class="seg-tab is-active" data-pet-tab="food" role="tab" aria-selected="true">🍚 사료량·칼로리</button>
+        <button type="button" class="seg-tab" data-pet-tab="age" role="tab" aria-selected="false">🎂 사람 나이</button>
+        <button type="button" class="seg-tab" data-pet-tab="safe" role="tab" aria-selected="false">🚫 금지 음식</button>
+      </div>
+
+      <!-- 1) 사료량 -->
+      <div data-pet-panel="food">
+        <div class="calc-grid">
+          <form autocomplete="off" onsubmit="return false">
+            <div class="field">
+              <span class="field-label">반려동물</span>
+              <div class="seg-tabs" style="margin-bottom:0">
+                <button type="button" class="seg-tab is-active" data-food-species="dog" aria-pressed="true">🐶 강아지</button>
+                <button type="button" class="seg-tab" data-food-species="cat" aria-pressed="false">🐱 고양이</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="petWeight">체중 (kg)</label>
+              <input class="input" id="petWeight" type="number" inputmode="decimal" step="0.1" min="0.1" max="100" placeholder="예: 5.2">
+              <p class="hint">현재 체중을 넣으세요. 다이어트 중이라면 목표 체중이 아니라 현재 체중으로 계산합니다.</p>
+            </div>
+            <div class="field">
+              <label for="petStatus">상태</label>
+              <select class="input" id="petStatus"></select>
+              <p class="hint" id="petStatusHint">계수 ×1.6 — 성견 · 중성화 완료</p>
+            </div>
+            <div class="field">
+              <label for="petKcal">사료 열량 (kcal/100g)</label>
+              <input class="input" id="petKcal" type="number" inputmode="decimal" step="1" min="30" max="700" value="360">
+              <p class="hint">사료 봉투의 열량 표시를 확인하세요. 건식은 보통 300~450, 습식은 80~120 kcal/100g입니다.</p>
+            </div>
+            <p class="note" id="petFoodNote" hidden></p>
+          </form>
+          <div>
+            <div class="result-hero" style="border:1px solid var(--line);border-radius:16px">
+              <span class="label">하루 사료 급여량</span>
+              <strong class="value" id="petFoodHero">—</strong>
+              <span class="sub" id="petFoodSub">체중을 입력하면 계산됩니다</span>
+              <div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-target="#petFoodHero">📋 결과 복사</button></div>
+            </div>
+            <div class="stat-grid mt-2">
+              <div class="stat"><span class="k">RER (기초대사량)</span><span class="v" id="petRerOut">—</span></div>
+              <div class="stat"><span class="k">DER (하루 권장)</span><span class="v" id="petDerOut">—</span></div>
+              <div class="stat"><span class="k">1회 급여 (2회)</span><span class="v" id="petMeal2Out">—</span></div>
+              <div class="stat"><span class="k">1회 급여 (3회)</span><span class="v" id="petMeal3Out">—</span></div>
+              <div class="stat"><span class="k">하루 물 권장량</span><span class="v" id="petWaterOut">—</span></div>
+              <div class="stat"><span class="k">적용 계수</span><span class="v" id="petFactorOut">—</span></div>
+            </div>
+            <p class="small muted" id="petWaterHint" style="margin:10px 0 0">강아지는 체중 1kg당 약 60ml를 기준으로 계산합니다. 사료 속 수분도 포함한 어림값입니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2) 사람 나이 -->
+      <div data-pet-panel="age" hidden>
+        <div class="calc-grid">
+          <form autocomplete="off" onsubmit="return false">
+            <div class="field">
+              <span class="field-label">반려동물</span>
+              <div class="seg-tabs" style="margin-bottom:0">
+                <button type="button" class="seg-tab is-active" data-age-species="dog" aria-pressed="true">🐶 강아지</button>
+                <button type="button" class="seg-tab" data-age-species="cat" aria-pressed="false">🐱 고양이</button>
+              </div>
+            </div>
+            <div class="field" id="petSizeField">
+              <label for="petSize">체급 (성견 기준 몸무게)</label>
+              <select class="input" id="petSize">
+                <option value="small">소형견 · 10kg 이하 (말티즈·포메·시츄)</option>
+                <option value="medium">중형견 · 10~25kg (비글·코기·진돗개)</option>
+                <option value="large">대형견 · 25~45kg (리트리버·허스키)</option>
+                <option value="giant">초대형견 · 45kg 초과 (그레이트데인)</option>
+              </select>
+              <p class="hint">다 자랐을 때의 몸무게로 고르세요. 체급이 클수록 더 빨리 나이 듭니다.</p>
+            </div>
+            <div class="field">
+              <span class="field-label">나이 입력 방식</span>
+              <div class="seg-tabs" style="margin-bottom:0">
+                <button type="button" class="seg-tab is-active" data-age-mode="birth" aria-pressed="true">생년월일</button>
+                <button type="button" class="seg-tab" data-age-mode="age" aria-pressed="false">나이 직접</button>
+              </div>
+            </div>
+            <div class="field" id="petBirthField">
+              <label for="petBirth">생년월일</label>
+              <input class="input" id="petBirth" type="date" min="1990-01-01" max="2100-12-31">
+              <p class="hint">보호소에서 데려온 경우 대략적인 추정일로도 계산할 수 있습니다.</p>
+            </div>
+            <div class="field" id="petAgeFields" hidden>
+              <span class="field-label">나이</span>
+              <div class="field-row">
+                <input class="input" id="petYears" type="number" inputmode="numeric" min="0" max="40" step="1" placeholder="살">
+                <input class="input" id="petMonths" type="number" inputmode="numeric" min="0" max="11" step="1" placeholder="개월">
+              </div>
+              <p class="hint">예: 3년 6개월이면 3과 6을 넣으세요.</p>
+            </div>
+          </form>
+          <div>
+            <div class="result-hero" style="border:1px solid var(--line);border-radius:16px">
+              <span class="label">사람 나이 환산</span>
+              <strong class="value" id="petAgeHero">—</strong>
+              <span class="sub" id="petAgeSub">생년월일을 입력하면 계산됩니다</span>
+              <div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-target="#petAgeHero">📋 결과 복사</button></div>
+            </div>
+            <div class="stat-grid mt-2">
+              <div class="stat"><span class="k">실제 나이</span><span class="v" id="petRealAge">—</span></div>
+              <div class="stat"><span class="k">생애주기</span><span class="v" id="petStage">—</span></div>
+              <div class="stat"><span class="k">다음 생일</span><span class="v" id="petDday">—</span></div>
+              <div class="stat"><span class="k">건강검진 주기</span><span class="v" id="petCheck" style="font-size:.9rem">—</span></div>
+              <div class="stat"><span class="k">체급</span><span class="v" id="petSizeOut" style="font-size:.9rem">—</span></div>
+            </div>
+            <p class="small muted" style="margin:10px 0 0">강아지는 AKC 체급별 환산표(1세 15세·2세 24세·이후 체급별)를, 고양이는 1세 15세·2세 24세·이후 연 4세를 기준으로 계산합니다. 참고용입니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3) 금지 음식 -->
+      <div data-pet-panel="safe" hidden>
+        <div class="field">
+          <label for="petFoodQuery">음식 이름 검색</label>
+          <input class="input" id="petFoodQuery" type="search" placeholder="예: 포도, 초콜릿, ㅍㄷ (초성 가능)">
+        </div>
+        <div class="presets" id="petGradeFilter">
+          <button type="button" class="preset is-active" data-grade="all">전체</button>
+          <button type="button" class="preset" data-grade="danger">🚫 위험·금지</button>
+          <button type="button" class="preset" data-grade="caution">⚠️ 주의</button>
+          <button type="button" class="preset" data-grade="safe">✅ 안전</button>
+        </div>
+        <p class="small muted" id="petFoodCount">전체 72종</p>
+        <div class="pet-food-grid" id="petFoodList"></div>
+      </div>
+    </section>
+
+    <div class="card card-pad share-panel" data-share-tool="pet-calc"></div>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="prose">
+        <h2>사료량은 RER과 DER로 계산합니다</h2>
+        <p>반려동물의 하루 필요 열량은 두 단계로 구합니다. 먼저 아무것도 하지 않아도 쓰는 <strong>안정 시 에너지 요구량(RER)</strong>을 <strong>70 × 체중(kg)<sup>0.75</sup></strong>로 계산합니다. 여기에 활동량·성장 단계·중성화 여부를 반영한 계수를 곱하면 <strong>일일 에너지 요구량(DER)</strong>이 됩니다. 마지막으로 DER을 사료 100g당 열량으로 나눠 100을 곱하면 하루에 줘야 하는 사료 그램수가 나옵니다.</p>
+        <ul>
+          <li><strong>RER</strong> = 70 × 체중<sup>0.75</sup> (예: 5kg → 약 234kcal)</li>
+          <li><strong>DER</strong> = RER × 계수 (자견 2~3, 성견 중성화 1.6, 다이어트 0.8~1.0)</li>
+          <li><strong>하루 사료량(g)</strong> = DER ÷ 사료 열량(kcal/100g) × 100</li>
+        </ul>
+        <p>5kg 중성화 성견에게 360kcal/100g 사료를 준다면 RER 약 234kcal, DER 약 374kcal, 하루 약 104g이 됩니다. 이를 두 번에 나누면 한 번에 약 52g입니다.</p>
+
+        <h2>강아지·고양이 나이, 7을 곱하면 틀립니다</h2>
+        <p>"강아지 나이 × 7"은 널리 알려졌지만 실제 노화 속도와 맞지 않습니다. 강아지는 첫 1년에 사람의 15년만큼 성장하고, 2년째에 24세 수준이 된 뒤부터는 완만하게 늙습니다. 몸집이 클수록 노화가 빨라서, 같은 10살이라도 소형견은 사람 56세, 초대형견은 79세에 해당합니다. 고양이는 1세 15세, 2세 24세, 이후 1년에 4세씩 더하는 방식이 널리 쓰입니다.</p>
+        <div class="table-scroll">
+          <table class="data">
+            <caption class="sr-only">강아지 체급별 사람 나이 환산표</caption>
+            <thead><tr><th scope="col">강아지 나이</th><th scope="col">소형견</th><th scope="col">중형견</th><th scope="col">대형견</th><th scope="col">초대형견</th></tr></thead>
+            <tbody>
+              <tr><td>1살</td><td>15세</td><td>15세</td><td>15세</td><td>12세</td></tr>
+              <tr><td>2살</td><td>24세</td><td>24세</td><td>24세</td><td>22세</td></tr>
+              <tr><td>3살</td><td>28세</td><td>28세</td><td>28세</td><td>31세</td></tr>
+              <tr><td>5살</td><td>36세</td><td>36세</td><td>36세</td><td>45세</td></tr>
+              <tr><td>7살</td><td>44세</td><td>47세</td><td>50세</td><td>56세</td></tr>
+              <tr><td>10살</td><td>56세</td><td>60세</td><td>66세</td><td>79세</td></tr>
+              <tr><td>13살</td><td>68세</td><td>74세</td><td>82세</td><td>100세</td></tr>
+              <tr><td>16살</td><td>80세</td><td>87세</td><td>99세</td><td>121세</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>생애주기는 미국동물병원협회(AAHA)처럼 기대 수명의 마지막 25%를 노령기로 보는 방식으로 어림했습니다. 노령기에는 건강검진을 6개월에 한 번 받는 것이 권장됩니다.</p>
+
+        <h2>먹이면 안 되는 음식, 왜 위험한가</h2>
+        <p>포도·건포도는 급성 신장 손상을 일으키며 안전한 양이 없습니다. 양파·마늘·대파 같은 파류는 적혈구를 파괴해 용혈성 빈혈을 만들고, 익히거나 말려도 독성이 사라지지 않습니다. 초콜릿의 테오브로민, 무설탕 껌의 자일리톨, 마카다미아, 아보카도, 카페인, 알코올, 조리한 뼈도 대표적인 응급 원인입니다.</p>
+        <div class="callout warn">
+          <p><strong>먹은 것을 발견했다면</strong> 섭취한 음식과 양, 시간을 확인하고 바로 동물병원에 전화하세요. 억지로 토하게 하면 오히려 위험한 경우(날카로운 뼈, 세제 등)가 있으니 수의사 지시 없이 토하게 하지 마세요.</p>
+        </div>
+        <p>백합·알로에·포인세티아 같은 식물, 사람용 약(특히 아세트아미노펜·이부프로펜), 사람용 치약과 구강청결제도 위험합니다. 이 도구는 대표 음식만 다루므로 목록에 없다고 안전한 것은 아닙니다.</p>
+
+        <h2>급여량을 조정하는 방법</h2>
+        <p>계산값은 출발점일 뿐입니다. 2~4주 동안 같은 양을 주면서 체중을 재고, 갈비뼈가 살짝 만져지고 허리선이 보이는지 확인하세요. 살이 찌면 10% 줄이고, 마르면 10% 늘립니다. 급성 췌장염·신장질환·당뇨가 있다면 처방식과 수의사 지시가 우선입니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details>
+          <summary>하루 사료량은 어떻게 계산하나요?</summary>
+          <div class="a"><p>RER = 70 × 체중(kg)<sup>0.75</sup>, DER = RER × 상태별 계수입니다. DER을 사료 100g당 열량으로 나눠 100을 곱하면 하루 사료량(g)이 됩니다. 위 계산기가 이 과정을 그대로 보여줍니다.</p></div>
+        </details>
+        <details>
+          <summary>중성화하면 사료량이 줄어드나요?</summary>
+          <div class="a"><p>네. 중성화 후에는 에너지 요구량이 약 20~30% 줄어 같은 양을 주면 살이 찌기 쉽습니다. 이 계산기에서도 중성화 완료(×1.6)가 미중성화(×1.8)보다 낮은 계수를 씁니다.</p></div>
+        </details>
+        <details>
+          <summary>고양이가 우유를 마셔도 되나요?</summary>
+          <div class="a"><p>대부분의 성묘는 유당을 분해하는 효소가 부족해 설사를 합니다. 반려동물용 락토프리 우유나 물을 권합니다. 사람용 우유는 소량도 배탈의 원인이 될 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>금지 음식 목록에 없으면 안전한가요?</summary>
+          <div class="a"><p>아니요. 이 목록은 반려인이 자주 검색하는 대표 음식 72종만 담았습니다. 양념·소스·가공식품처럼 성분이 복잡한 음식은 재료를 확인해야 하고, 처음 먹이는 음식은 소량으로 반응을 살피세요.</p></div>
+        </details>
+        <details>
+          <summary>노령견·노령묘는 계산이 다른가요?</summary>
+          <div class="a"><p>노령기에는 근육량과 활동량이 줄어 필요 열량이 낮아지는 경우가 많아 계수를 1.1~1.4로 낮췄습니다. 다만 질환에 따라 오히려 열량이 더 필요한 경우도 있으니 정기 검진 결과에 맞춰 조정하세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="menu-roulette.html"><strong>오늘 뭐 먹지? 메뉴 룰렛</strong><span>카테고리별 메뉴를 돌려서 고르기</span></a>
+        <a href="age-calc.html"><strong>만 나이 계산기</strong><span>가족·지인 나이와 생일 D-day</span></a>
+        <a href="unit-conv.html"><strong>생활 단위 변환기</strong><span>체중·용량·온도 단위 바꾸기</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>블루툴즈넷</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="pet-calc.html">반려동물</a>
+        <a href="lotto.html">로또·연금복권</a>
+        <a href="menu-roulette.html">메뉴 룰렛</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> BlueToolsNet</span>
+      <span class="disclaimer">계산 결과는 참고용입니다. 반려동물의 건강 상태는 수의사 진료로 확인하세요.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js?v=20261213a"></script>
+<script src="../assets/js/common.js?v=20261213a"></script>
+<script src="../assets/js/share-card.js?v=20261213a"></script>
+<script src="../assets/js/pet-calc.js?v=20261213a"></script>
+</body>
+</html>

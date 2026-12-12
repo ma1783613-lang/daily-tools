@@ -296,7 +296,7 @@
     var p = (location.pathname || '').toLowerCase();
     if (/\/(salary|wage-calc|loan|margin|tax-calc|customs-calc|severance-calc|percent)\.html$/.test(p)) return 'finance';
     if (/\/(psu|used-pc|image-conv|pdf-jpg|pdf-merge)\.html$/.test(p)) return 'pc';
-    if (/\/(text-count|ladder|timer|qr-share|date-calc|unit-conv|text-pw|image-blur|age-calc)\.html$/.test(p)) return 'daily';
+    if (/\/(text-count|ladder|timer|qr-share|date-calc|unit-conv|text-pw|image-blur|age-calc|pet-calc|lotto|menu-roulette|mbti-test)\.html$/.test(p)) return 'daily';
     return 'index';
   }
 
@@ -472,7 +472,11 @@
     'severance-calc.html': { title: '퇴직금·실업급여', icon: '🧮' },
     'image-blur.html': { title: '사진 모자이크', icon: '🫥' },
     'percent.html': { title: '퍼센트·증감률', icon: '🔢' },
-    'age-calc.html': { title: '만 나이', icon: '🎂' }
+    'age-calc.html': { title: '만 나이', icon: '🎂' },
+    'pet-calc.html': { title: '반려동물 계산', icon: '🐶' },
+    'lotto.html': { title: '로또·연금복권', icon: '🎯' },
+    'menu-roulette.html': { title: '메뉴 룰렛', icon: '🍱' },
+    'mbti-test.html': { title: 'MBTI 테스트', icon: '💬' }
   };
 
   function trackRecentTool() {

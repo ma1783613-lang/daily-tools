@@ -969,6 +969,279 @@
     }
   };
 
+  /* ---- 반려동물 (사료량·나이·금지 음식) ---- */
+  TOOLS['pet-calc'] = {
+    title: '반려동물 계산기',
+    params: function () {
+      var st = (DT.petCalc && DT.petCalc.getState) ? DT.petCalc.getState() : { tab: 'food' };
+      var p = {};
+      if (st.tab === 'safe') return p;
+      p.t = st.tab;
+      if (st.tab === 'food') {
+        p.sp = st.foodSpecies;
+        var w = byId('petWeight'), k = byId('petKcal'), sel = byId('petStatus');
+        if (w && w.value) p.w = w.value;
+        if (k && k.value) p.k = k.value;
+        if (sel && sel.value) p.st = sel.value;
+      } else {
+        p.asp = st.ageSpecies;
+        var size = byId('petSize');
+        if (size && size.value) p.sz = size.value;
+        if (st.ageMode === 'birth') {
+          var b = byId('petBirth');
+          if (b && b.value) p.b = b.value;
+        } else {
+          var y = byId('petYears'), m = byId('petMonths');
+          if (y && y.value) p.y = y.value;
+          if (m && m.value) p.m = m.value;
+        }
+      }
+      return p;
+    },
+    collect: function () {
+      var st = (DT.petCalc && DT.petCalc.getState) ? DT.petCalc.getState() : { tab: 'food' };
+      if (st.tab === 'food') {
+        var hero = textOf('petFoodHero');
+        if (!hero || hero === '—') return null;
+        return {
+          title: '반려동물 사료량 계산',
+          headlineLabel: '하루 사료 급여량',
+          headlineValue: hero,
+          headlineSub: textOf('petFoodSub'),
+          rows: [
+            ['RER', textOf('petRerOut')],
+            ['DER', textOf('petDerOut')],
+            ['1회 급여(2회)', textOf('petMeal2Out')],
+            ['1회 급여(3회)', textOf('petMeal3Out')],
+            ['하루 물 권장량', textOf('petWaterOut')]
+          ],
+          note: 'RER = 70 × 체중^0.75, DER = RER × 상태 계수 · 참고용',
+          file: 'petfood'
+        };
+      }
+      if (st.tab === 'age') {
+        var age = textOf('petAgeHero');
+        if (!age || age === '—') return null;
+        return {
+          title: '반려동물 나이 환산',
+          headlineLabel: '사람 나이',
+          headlineValue: age.replace(/^사람 나이\s*/, ''),
+          headlineSub: textOf('petAgeSub'),
+          rows: [
+            ['실제 나이', textOf('petRealAge')],
+            ['생애주기', textOf('petStage')],
+            ['건강검진 주기', textOf('petCheck')],
+            ['다음 생일', textOf('petDday')]
+          ],
+          note: 'AKC 체급별 환산표 기준 · 참고용',
+          file: 'petage'
+        };
+      }
+      return null;
+    },
+    restore: function (q) {
+      if (!q.has('t') || !DT.petCalc) return false;
+      var t = q.get('t');
+      if (t === 'food') {
+        if (q.has('sp')) DT.petCalc.setSpecies('food', q.get('sp'));
+        setValue('petWeight', q.get('w') || '');
+        setValue('petKcal', q.get('k') || '360');
+        if (q.has('st')) selectValue('petStatus', q.get('st'));
+        fire(byId('petWeight'), 'input');
+        fire(byId('petKcal'), 'input');
+        DT.petCalc.activateTab('food');
+      } else if (t === 'age') {
+        if (q.has('asp')) DT.petCalc.setSpecies('age', q.get('asp'));
+        if (q.has('sz')) selectValue('petSize', q.get('sz'));
+        if (q.has('b')) {
+          DT.petCalc.setAgeMode('birth');
+          setValue('petBirth', q.get('b'));
+          fire(byId('petBirth'), 'change');
+        } else if (q.has('y') || q.has('m')) {
+          DT.petCalc.setAgeMode('age');
+          setValue('petYears', q.get('y') || '0');
+          setValue('petMonths', q.get('m') || '0');
+          fire(byId('petYears'), 'input');
+        }
+        DT.petCalc.activateTab('age');
+      }
+      DT.petCalc.refresh();
+      return true;
+    }
+  };
+
+  /* ---- 로또·연금복권 ---- */
+  TOOLS.lotto = {
+    title: '로또·연금복권',
+    params: function () {
+      var st = (DT.lotto && DT.lotto.getState) ? DT.lotto.getState() : { tab: 'lotto' };
+      var p = { t: st.tab };
+      if (st.tab === 'lotto' && st.lastLotto && st.lastLotto.length) {
+        p.g = st.lastLotto.map(function (g) { return g.join(','); }).join('|');
+      } else if (st.tab === 'pension' && st.lastPension && st.lastPension.length) {
+        p.pg = st.lastPension.map(function (g) { return g.group + ':' + g.digits; }).join('|');
+      } else if (st.tab === 'prize') {
+        p.pt = st.prizeType;
+        p.amt = st.prizeAmount;
+      }
+      return p;
+    },
+    collect: function () {
+      var st = (DT.lotto && DT.lotto.getState) ? DT.lotto.getState() : { tab: 'lotto' };
+      if (st.tab === 'lotto') {
+        if (!st.lastLotto || !st.lastLotto.length) return null;
+        return {
+          title: '로또 6/45 번호',
+          headlineLabel: 'A게임',
+          headlineValue: st.lastLotto[0].join(' '),
+          headlineSub: st.lastLotto.length + '게임 · 암호학적 난수',
+          rows: st.lastLotto.slice(0, 5).map(function (g, i) {
+            return [String.fromCharCode(65 + i), g.join(' ')];
+          }),
+          note: '무작위 생성 · 당첨을 보장하지 않습니다',
+          file: 'lotto'
+        };
+      }
+      if (st.tab === 'pension') {
+        if (!st.lastPension || !st.lastPension.length) return null;
+        return {
+          title: '연금복권 720+ 번호',
+          headlineLabel: 'A게임',
+          headlineValue: st.lastPension[0].group + '조 ' + st.lastPension[0].digits,
+          headlineSub: st.lastPension.length + '게임 · 암호학적 난수',
+          rows: st.lastPension.slice(0, 5).map(function (g, i) {
+            return [String.fromCharCode(65 + i), g.group + '조 ' + g.digits];
+          }),
+          note: '무작위 생성 · 당첨을 보장하지 않습니다',
+          file: 'pension'
+        };
+      }
+      var net = textOf('prizeHeroValue');
+      if (!net || net === '—') return null;
+      return {
+        title: '당첨금 세후 실수령액',
+        headlineLabel: textOf('prizeHeroLabel') || '실수령액',
+        headlineValue: net,
+        headlineSub: textOf('prizeHeroSub'),
+        rows: st.prizeType === 'lotto' ? [
+          ['당첨금', textOf('prizeAmountOut')],
+          ['총 세금', textOf('prizeTaxOut')],
+          ['실효세율', textOf('prizeRateOut')],
+          ['실수령액', textOf('prizeNetOut')]
+        ] : [
+          ['세후 월 수령액', textOf('prizeMonthNetOut')],
+          ['세전 총액', textOf('prizeTotalGrossOut')],
+          ['세후 총액', textOf('prizeTotalNetOut')],
+          ['총 세금', textOf('prizeTotalTaxOut')]
+        ],
+        note: '200만원 이하 비과세 · 3억까지 22% · 초과분 33%',
+        file: 'prize'
+      };
+    },
+    restore: function (q) {
+      if (!q.has('t') || !DT.lotto) return false;
+      var t = q.get('t');
+      if (t === 'lotto' && q.has('g')) {
+        var games = String(q.get('g')).split('|').map(function (s) {
+          return s.split(',').map(function (n) { return Math.round(num(n)); }).filter(function (n) { return n >= 1 && n <= 45; });
+        }).filter(function (g) { return g.length === 6; });
+        if (!games.length) return false;
+        DT.lotto.setState({ tab: 'lotto', games: games });
+        return true;
+      }
+      if (t === 'pension' && q.has('pg')) {
+        var pg = String(q.get('pg')).split('|').map(function (s) {
+          var parts = s.split(':');
+          var group = Math.round(num(parts[0]));
+          var digits = String(parts[1] || '').replace(/[^0-9]/g, '').slice(0, 6);
+          return { group: group >= 1 && group <= 5 ? group : 1, digits: digits };
+        }).filter(function (g) { return g.digits.length === 6; });
+        if (!pg.length) return false;
+        DT.lotto.setState({ tab: 'pension', pension: pg });
+        return true;
+      }
+      if (t === 'prize') {
+        var type = q.get('pt');
+        if (['lotto', 'pension1', 'pension2'].indexOf(type) === -1) type = 'lotto';
+        DT.lotto.setState({ tab: 'prize', prizeType: type, prizeAmount: qnum(q, 'amt', 2000000000) });
+        return true;
+      }
+      return false;
+    }
+  };
+
+  /* ---- 메뉴 룰렛 ---- */
+  TOOLS['menu-roulette'] = {
+    title: '메뉴 룰렛',
+    params: function () {
+      var st = (DT.menuRoulette && DT.menuRoulette.getState) ? DT.menuRoulette.getState() : null;
+      if (!st || !st.lastMenu) return {};
+      return { cat: st.cat, win: st.lastMenu.n };
+    },
+    collect: function () {
+      var st = (DT.menuRoulette && DT.menuRoulette.getState) ? DT.menuRoulette.getState() : null;
+      if (!st || !st.lastMenu) return null;
+      var m = st.lastMenu;
+      return {
+        title: '오늘의 메뉴',
+        headlineLabel: DT.menuRoulette.catLabel(m.c),
+        headlineValue: m.n,
+        headlineSub: '1인분 약 ' + DT.fmt(m.kcal) + 'kcal · ' + m.price,
+        rows: [
+          ['칼로리', '약 ' + DT.fmt(m.kcal) + 'kcal'],
+          ['가격대', m.price],
+          ['카테고리', DT.menuRoulette.catLabel(m.c)]
+        ],
+        note: '칼로리·가격은 참고용 어림값입니다',
+        file: 'menu'
+      };
+    },
+    restore: function (q) {
+      if (!DT.menuRoulette || !q.has('win')) return false;
+      DT.menuRoulette.setState({ cat: q.get('cat') || 'all', win: q.get('win') });
+      return true;
+    }
+  };
+
+  /* ---- MBTI 미니 테스트 ---- */
+  TOOLS['mbti-test'] = {
+    title: 'MBTI 일상 성향',
+    params: function () {
+      if (!DT.mbti) return {};
+      var answers = DT.mbti.getAnswers();
+      var s = DT.mbti.scoreAnswers(answers);
+      if (!s.complete) return {};
+      return { a: DT.mbti.answerString(answers) };
+    },
+    collect: function () {
+      if (!DT.mbti) return null;
+      var answers = DT.mbti.getAnswers();
+      var s = DT.mbti.scoreAnswers(answers);
+      if (!s.complete) return null;
+      var r = DT.mbti.resultFor(s.type);
+      return {
+        title: 'MBTI 일상 성향',
+        headlineLabel: '나의 유형',
+        headlineValue: s.type,
+        headlineSub: r.name,
+        rows: [
+          ['찰떡 유형', r.fit],
+          ['주의 유형', r.caution],
+          ['문항', '12문항 완료']
+        ],
+        note: r.summary,
+        file: 'mbti'
+      };
+    },
+    restore: function (q) {
+      if (!DT.mbti || !q.has('a')) return false;
+      var parsed = DT.mbti.parseAnswers(q.get('a'));
+      if (!parsed.every(function (v) { return v === 'a' || v === 'b'; })) return false;
+      DT.mbti.setAnswers(q.get('a'));
+      return true;
+    }
+  };
+
   function updateCountsOnly() {
     var pc = byId('peopleCount');
     var ic = byId('itemCount');

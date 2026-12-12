@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로또·연금복권 번호 생성기 & 당첨금 세후 실수령액 계산 | 블루툴즈넷</title>
+<meta name="description" content="로또 6/45 번호를 완전 랜덤·고정수·제외수로 5게임까지 생성하고, 연금복권 720+ 번호(조+6자리)도 만들 수 있습니다. 당첨금 세후 실수령액을 200만원 비과세·22%·3억 초과 33% 구간으로 계산합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://bluekiss.net/tools/lotto.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="블루툴즈넷">
+<meta property="og:title" content="로또·연금복권 번호 생성 & 세후 실수령액 | 블루툴즈넷">
+<meta property="og:description" content="고정수·제외수로 로또 5게임 생성, 연금복권 조+6자리 생성, 당첨금 22%/33% 세금 계산까지.">
+<meta property="og:url" content="https://bluekiss.net/tools/lotto.html">
+<meta property="og:image" content="https://bluekiss.net/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261213a">
+<script>
+  try {
+    var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "로또·연금복권 번호 생성기 및 당첨금 계산기",
+  "url": "https://bluekiss.net/tools/lotto.html",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "로또 6/45 번호 생성(고정수·제외수), 연금복권 720+ 번호 생성, 당첨금 세후 실수령액 계산을 제공하는 무료 도구"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "로또 1등 당첨금 세금은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "당첨금 200만원 이하는 비과세이고, 200만원 초과 3억원 이하 구간은 기타소득세 20%와 지방소득세 2%를 합해 22%, 3억원을 넘는 금액에는 30%와 3%를 합해 33%가 적용됩니다. 예를 들어 20억원이면 3억원까지 6,600만원, 나머지 17억원에 5억6,100만원으로 총 6억2,700만원을 떼고 13억7,300만원을 받습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "연금복권 1등은 세후 얼마를 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연금복권 720+ 1등은 월 700만원을 20년간 받고, 매 회차 수령액에 22%를 원천징수해 월 546만원, 240회를 합하면 세전 16억8,000만원 중 13억1,040만원을 받습니다. 매월 나눠 받기 때문에 3억원 초과 33% 구간은 적용되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "번호 생성기가 당첨 확률을 높여 주나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 로또 6/45에서 1등 확률은 조합 8,145,060분의 1로, 어떤 번호를 고르든 같습니다. 이 도구는 암호학적 난수로 번호를 뽑는 참고용이며 당첨을 보장하지 않습니다. 구입은 만 19세 이상만 가능하고 과도한 구매는 삼가야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "당첨금은 언제까지 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "복권 당첨금 청구권은 지급 개시일부터 1년입니다. 기간이 지나면 소멸하므로 당첨 사실을 확인했다면 서둘러야 합니다. 3억원 초과 당첨금은 NH농협은행 본점에서, 그 이하는 일반 지점에서 수령합니다." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://bluekiss.net/" },
+    { "@type": "ListItem", "position": 2, "name": "공유·텍스트·뽑기", "item": "https://bluekiss.net/#share" },
+    { "@type": "ListItem", "position": 3, "name": "로또·연금복권", "item": "https://bluekiss.net/tools/lotto.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      블루툴즈넷
+      <span class="brand-sub">무료 계산·도구</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html#finance">금융</a>
+      <a href="../index.html#pc">PC</a>
+      <a href="../index.html#daily">일상</a>
+      <a href="../about.html" class="hide-sm">소개</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 바꾸기">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tool-tabs" aria-label="생활 도구">
+  <div class="container">
+    <a href="pet-calc.html">🐶 반려동물</a>
+    <a href="lotto.html" class="is-active" aria-current="page">🎯 로또·연금복권</a>
+    <a href="menu-roulette.html">🍱 메뉴 룰렛</a>
+    <a href="mbti-test.html">💬 MBTI 테스트</a>
+    <a href="ladder.html">사다리타기</a>
+    <a href="../index.html" class="tab-all">전체 도구 →</a>
+  </div>
+</nav>
+
+<main id="main" class="main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="../index.html">홈</a></li>
+        <li>공유·텍스트·뽑기</li>
+        <li>로또·연금복권</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <h1>🎯 로또·연금복권 번호 생성기 <span class="muted" style="font-weight:600;font-size:.55em">당첨금 세후 계산</span></h1>
+      <p class="lead">로또 6/45 번호를 고정수·제외수를 넣어 5게임까지 뽑고, 연금복권 720+ 번호도 만들 수 있습니다. 당첨금을 넣으면 22%·33% 구간을 적용한 세후 실수령액을 바로 보여줍니다.</p>
+      <div class="meta">
+        <span class="pill">암호학적 난수</span>
+        <span class="pill">고정수·제외수</span>
+        <span class="pill">5게임 일괄</span>
+        <span class="pill">세후 실수령액</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-ad-slot="top"></div>
+
+    <section class="card card-pad" aria-label="로또·연금복권 도구">
+      <div class="seg-tabs" role="tablist" aria-label="도구 종류">
+        <button type="button" class="seg-tab is-active" data-lotto-tab="lotto" role="tab" aria-selected="true">🎱 로또 6/45</button>
+        <button type="button" class="seg-tab" data-lotto-tab="pension" role="tab" aria-selected="false">💰 연금복권 720+</button>
+        <button type="button" class="seg-tab" data-lotto-tab="prize" role="tab" aria-selected="false">🧾 당첨금 실수령액</button>
+      </div>
+
+      <!-- 로또 -->
+      <div data-lotto-panel="lotto">
+        <div class="calc-grid">
+          <form autocomplete="off" onsubmit="return false">
+            <div class="field">
+              <label for="lottoGames">게임 수</label>
+              <select class="input" id="lottoGames">
+                <option value="1">1게임</option>
+                <option value="2">2게임</option>
+                <option value="3" selected>3게임</option>
+                <option value="4">4게임</option>
+                <option value="5">5게임</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label">번호 선택 <span class="muted" style="font-weight:600">(누를 때마다 고정수 → 제외수 → 해제)</span></span>
+              <div class="num-grid" id="lottoNumGrid"></div>
+              <p class="hint">🟦 굵게 표시 = 고정수, 🟥 빨갛게 = 제외수. 고정수는 반드시 포함되고 제외수는 나오지 않습니다.</p>
+              <p class="small muted" style="margin:6px 0 0">고정수: <strong id="lottoFixCount">없음</strong> · 제외수: <strong id="lottoExCount">없음</strong></p>
+            </div>
+            <div class="field-row">
+              <button type="button" class="btn" id="lottoGenerateBtn">🎲 번호 생성</button>
+              <button type="button" class="btn btn-secondary" id="lottoClearBtn">선택 초기화</button>
+            </div>
+          </form>
+          <div>
+            <div class="result-hero" style="border:1px solid var(--line);border-radius:16px">
+              <span class="label" id="lottoHeroLabel">로또 6/45</span>
+              <strong class="value" id="lottoHeroValue">—</strong>
+              <span class="sub" id="lottoHeroSub">번호 생성을 눌러 주세요</span>
+              <div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-target="#lottoHeroValue">📋 결과 복사</button></div>
+            </div>
+            <div class="mt-3" id="lottoResults"></div>
+            <p class="note">번호는 브라우저의 암호학적 난수(crypto.getRandomValues)로 뽑습니다. 같은 조합이 나올 확률은 어떤 번호든 같으며, 당첨을 보장하지 않습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 연금복권 -->
+      <div data-lotto-panel="pension" hidden>
+        <div class="calc-grid">
+          <form autocomplete="off" onsubmit="return false">
+            <div class="field">
+              <label for="pensionGroup">조 선택</label>
+              <select class="input" id="pensionGroup">
+                <option value="0" selected>자동 (1~5조 무작위)</option>
+                <option value="1">1조</option>
+                <option value="2">2조</option>
+                <option value="3">3조</option>
+                <option value="4">4조</option>
+                <option value="5">5조</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pensionGames">게임 수</label>
+              <select class="input" id="pensionGames">
+                <option value="1">1게임</option>
+                <option value="2">2게임</option>
+                <option value="3" selected>3게임</option>
+                <option value="4">4게임</option>
+                <option value="5">5게임</option>
+              </select>
+              <p class="hint">연금복권 720+는 1조~5조 각각 0~9까지 6자리 번호로 구성됩니다.</p>
+            </div>
+            <div class="field-row">
+              <button type="button" class="btn" id="pensionGenerateBtn">🎟️ 번호 생성</button>
+            </div>
+          </form>
+          <div>
+            <div class="result-hero" style="border:1px solid var(--line);border-radius:16px">
+              <span class="label">연금복권 720+</span>
+              <strong class="value" id="pensionHeroValue" style="font-size:clamp(1.5rem,1.1rem+2vw,2.2rem)">—</strong>
+              <span class="sub" id="pensionHeroSub">번호 생성을 눌러 주세요</span>
+              <div class="mt-2">
+                <button type="button" class="btn btn-secondary btn-sm" data-copy-target="#pensionHeroValue">📋 결과 복사</button>
+              </div>
+            </div>
+            <div class="mt-3" id="pensionResults"></div>
+            <p class="note">1등은 월 700만원 × 20년, 2등은 월 100만원 × 10년입니다. 3등 이하는 일시금으로 지급되며 회차별 안내를 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 당첨금 -->
+      <div data-lotto-panel="prize" hidden>
+        <div class="calc-grid">
+          <form autocomplete="off" onsubmit="return false">
+            <div class="field">
+              <label for="prizeType">당첨 종류</label>
+              <select class="input" id="prizeType">
+                <option value="lotto" selected>로또 6/45 (당첨금 직접 입력)</option>
+                <option value="pension1">연금복권 1등 · 월 700만원 × 20년</option>
+                <option value="pension2">연금복권 2등 · 월 100만원 × 10년</option>
+              </select>
+            </div>
+            <div class="field" id="prizeAmountField">
+              <label for="prizeAmount">당첨금 (원)</label>
+              <input class="input" id="prizeAmount" type="text" inputmode="numeric" data-money value="2,000,000,000">
+              <p class="hint">회차별 실제 1등 당첨금은 다릅니다. 당첨금액을 직접 넣어 계산하세요.</p>
+              <div class="presets" style="margin-top:10px">
+                <button type="button" class="preset" data-prize-amount="2000000000">20억</button>
+                <button type="button" class="preset" data-prize-amount="1000000000">10억</button>
+                <button type="button" class="preset" data-prize-amount="300000000">3억</button>
+                <button type="button" class="preset" data-prize-amount="100000000">1억</button>
+                <button type="button" class="preset" data-prize-amount="50000000">5천만</button>
+                <button type="button" class="preset" data-prize-amount="5000000">500만</button>
+                <button type="button" class="preset" data-prize-amount="1500000">150만</button>
+              </div>
+            </div>
+          </form>
+          <div>
+            <div class="result-hero" style="border:1px solid var(--line);border-radius:16px">
+              <span class="label" id="prizeHeroLabel">세후 실수령액</span>
+              <strong class="value" id="prizeHeroValue">—</strong>
+              <span class="sub" id="prizeHeroSub">당첨금을 입력하세요</span>
+              <div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-target="#prizeHeroValue">📋 결과 복사</button></div>
+            </div>
+
+            <div class="mt-2" id="prizeLottoBox">
+              <div class="stat-grid">
+                <div class="stat"><span class="k">당첨금</span><span class="v" id="prizeAmountOut">—</span></div>
+                <div class="stat"><span class="k">소득세 (20%/30%)</span><span class="v" id="prizeIncomeOut">—</span></div>
+                <div class="stat"><span class="k">지방소득세 (2%/3%)</span><span class="v" id="prizeLocalOut">—</span></div>
+                <div class="stat"><span class="k">총 세금</span><span class="v" id="prizeTaxOut">—</span></div>
+                <div class="stat"><span class="k">실효세율</span><span class="v" id="prizeRateOut">—</span></div>
+                <div class="stat is-good"><span class="k">실수령액</span><span class="v" id="prizeNetOut">—</span></div>
+              </div>
+            </div>
+
+            <div class="mt-2" id="prizePensionBox" hidden>
+              <div class="stat-grid">
+                <div class="stat"><span class="k">세전 월 수령액</span><span class="v" id="prizeMonthGrossOut">—</span></div>
+                <div class="stat"><span class="k">세후 월 수령액</span><span class="v" id="prizeMonthNetOut">—</span></div>
+                <div class="stat"><span class="k">월 원천징수 (22%)</span><span class="v" id="prizeMonthTaxOut">—</span></div>
+                <div class="stat"><span class="k">세전 총액</span><span class="v" id="prizeTotalGrossOut">—</span></div>
+                <div class="stat is-good"><span class="k">세후 총액</span><span class="v" id="prizeTotalNetOut">—</span></div>
+                <div class="stat"><span class="k">총 세금</span><span class="v" id="prizeTotalTaxOut">—</span></div>
+              </div>
+            </div>
+
+            <p class="note">200만원 이하는 비과세, 200만원 초과~3억원 이하 22%, 3억원 초과분 33%를 적용합니다. 연금복권은 회차별 수령액에 22%를 원천징수합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="card card-pad share-panel" data-share-tool="lotto"></div>
+
+    <div class="ad-slot" data-ad-slot="mid"></div>
+
+    <section class="section">
+      <div class="prose">
+        <h2>로또 6/45 확률과 번호 선택</h2>
+        <p>로또 6/45의 1등 확률은 <strong>45개 중 6개를 고르는 조합 8,145,060분의 1</strong>입니다. 5개를 맞히고 보너스 번호를 맞히는 2등은 1,357,510분의 1, 5개만 맞히는 3등은 35,724분의 1입니다. 어떤 번호를 고르든 확률은 같기 때문에, 고정수·제외수 기능은 <strong>내가 좋아하는 번호를 넣어 보는 용도</strong>이지 당첨 확률을 높이는 장치가 아닙니다.</p>
+        <ul>
+          <li>1등: 6개 일치 — 8,145,060분의 1</li>
+          <li>2등: 5개 + 보너스 — 1,357,510분의 1</li>
+          <li>3등: 5개 — 35,724분의 1</li>
+          <li>4등: 4개 — 733분의 1 (고정 5만원)</li>
+          <li>5등: 3개 — 45분의 1 (고정 5천원)</li>
+        </ul>
+        <p>이 도구는 <strong>crypto.getRandomValues</strong>로 번호를 뽑습니다. 일반 난수보다 예측이 어렵지만, 결과는 어디까지나 무작위입니다.</p>
+
+        <h2>당첨금 세금, 구간별로 다릅니다</h2>
+        <p>복권 당첨금은 기타소득으로 분류되어 원천징수됩니다. <strong>200만원 이하</strong>는 비과세, <strong>200만원 초과~3억원 이하</strong>는 소득세 20%와 지방소득세 2%를 합해 <strong>22%</strong>, <strong>3억원을 넘는 금액</strong>에는 소득세 30%와 지방소득세 3%를 합해 <strong>33%</strong>가 적용됩니다. 3억원까지는 22%, 초과분만 33%로 계산하는 누진 구조입니다.</p>
+        <div class="table-scroll">
+          <table class="data">
+            <caption class="sr-only">로또 당첨금 구간별 세후 실수령액 예시</caption>
+            <thead><tr><th scope="col">당첨금</th><th scope="col">세금</th><th scope="col">실수령액</th></tr></thead>
+            <tbody>
+              <tr><td>150만원</td><td>0원 (비과세)</td><td>150만원</td></tr>
+              <tr><td>1억원</td><td>2,200만원</td><td>7,800만원</td></tr>
+              <tr><td>3억원</td><td>6,600만원</td><td>2억3,400만원</td></tr>
+              <tr><td>10억원</td><td>2억9,700만원</td><td>7억300만원</td></tr>
+              <tr><td>20억원</td><td>6억2,700만원</td><td>13억7,300만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>3억원 초과분에 33%가 붙기 때문에 당첨금이 커질수록 실효세율이 33%에 가까워집니다. 10억원이면 29.7%, 20억원이면 31.35%입니다.</p>
+
+        <h2>연금복권 720+는 매달 나눠 받습니다</h2>
+        <p>연금복권 720+ 1등은 <strong>월 700만원을 20년(240회)</strong>, 2등은 월 100만원을 10년(120회) 받습니다. 매 회차 수령액에 22%를 원천징수하므로 1등은 <strong>월 546만원</strong>, 20년 합계 <strong>13억1,040만원</strong>을 받습니다. 한 번에 큰 금액을 받지 않아 3억원 초과 33% 구간이 적용되지 않는 것이 로또와 다른 점입니다.</p>
+
+        <h2>구입은 만 19세 이상, 과도한 구매는 금물</h2>
+        <p>복권은 만 19세 미만 청소년에게 판매할 수 없습니다. 1회 10만원, 1일 20만원을 넘겨 살 수 없고, 당첨금 청구권은 지급 개시일부터 1년입니다. 이 페이지는 번호를 뽑아 보는 참고 도구이며, 도박이나 구매를 권유하지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details>
+          <summary>로또 1등 당첨금 세금은 얼마인가요?</summary>
+          <div class="a"><p>200만원 이하는 비과세, 3억원까지 22%, 초과분은 33%입니다. 20억원이면 6억2,700만원을 떼고 13억7,300만원을 받습니다.</p></div>
+        </details>
+        <details>
+          <summary>같은 번호를 여러 게임 넣으면 유리한가요?</summary>
+          <div class="a"><p>아니요. 같은 번호를 여러 장 사면 당첨 시 수령액이 게임 수만큼 늘어나지만, 당첨 확률 자체는 1게임과 같습니다. 확률을 높이려면 서로 다른 조합을 사야 하고, 그만큼 비용도 늘어납니다.</p></div>
+        </details>
+        <details>
+          <summary>3억원 초과분에만 33%가 붙나요?</summary>
+          <div class="a"><p>네. 3억원까지는 22%로, 3억원을 넘는 금액에만 33%가 적용되는 누진 구조입니다. 그래서 실효세율은 22%에서 33% 사이에 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>연금복권 번호에 규칙이 있나요?</summary>
+          <div class="a"><p>1조~5조와 6자리 숫자로만 구성되며, 조와 번호를 따로 뽑습니다. 이 도구의 번호도 각 자리를 독립적인 난수로 만들어 특정 패턴을 의도하지 않습니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related">
+        <a href="ladder.html"><strong>사다리타기·랜덤 뽑기</strong><span>참여자와 항목으로 공정하게</span></a>
+        <a href="menu-roulette.html"><strong>오늘 뭐 먹지? 메뉴 룰렛</strong><span>점심·저녁을 돌려서 정하기</span></a>
+        <a href="percent.html"><strong>퍼센트·증감률 계산기</strong><span>세율·비율을 직접 계산</span></a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span>블루툴즈넷</a>
+        <p>설치 없이 브라우저에서 바로 쓰는 무료 계산·도구 모음. 입력한 값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="lotto.html">로또·연금복권</a>
+        <a href="pet-calc.html">반려동물</a>
+        <a href="menu-roulette.html">메뉴 룰렛</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> BlueToolsNet</span>
+      <span class="disclaimer">번호 생성은 참고용이며 당첨을 보장하지 않습니다. 복권은 만 19세 이상 구입 가능합니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/ads-config.js?v=20261213a"></script>
+<script src="../assets/js/common.js?v=20261213a"></script>
+<script src="../assets/js/share-card.js?v=20261213a"></script>
+<script src="../assets/js/lotto.js?v=20261213a"></script>
+</body>
+</html>

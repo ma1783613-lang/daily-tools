@@ -461,7 +461,9 @@ const PAGE_NAMES={
   '/tools/customs-calc.html':'✈️ 관부가세','/tools/severance-calc.html':'🧮 퇴직금·실업급여',
   '/tools/text-pw.html':'🔐 비밀번호·텍스트','/tools/pdf-merge.html':'📚 PDF 합치기·나누기',
   '/tools/image-conv.html':'🗜️ 이미지 압축·변환','/tools/image-blur.html':'🫥 사진 모자이크',
-  '/tools/percent.html':'🔢 퍼센트·증감률','/tools/age-calc.html':'🎂 만 나이'
+  '/tools/percent.html':'🔢 퍼센트·증감률','/tools/age-calc.html':'🎂 만 나이',
+  '/tools/pet-calc.html':'🐶 반려동물 계산','/tools/lotto.html':'🎯 로또·연금복권',
+  '/tools/menu-roulette.html':'🍱 메뉴 룰렛','/tools/mbti-test.html':'💬 MBTI 테스트'
 };
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function labelPage(p){return PAGE_NAMES[p]||p;}
