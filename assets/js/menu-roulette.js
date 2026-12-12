@@ -195,14 +195,22 @@
 
       if (seg >= 0.14) {
         ctx.save();
-        ctx.rotate(a0 + seg / 2);
-        ctx.textAlign = 'right';
+        var mid = a0 + seg / 2;
+        ctx.rotate(mid);
         ctx.fillStyle = '#fff';
         var fs = Math.max(9, Math.min(15, seg * 95)) * dpr;
         ctx.font = '700 ' + fs + 'px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
         var label = list[i].n;
         if (label.length > 9) label = label.slice(0, 8) + '…';
-        ctx.fillText(label, r - 10 * dpr, fs * 0.35);
+        // 원의 왼쪽 절반에서는 글자가 거꾸로 보이므로 180° 돌려 읽기 방향을 맞춥니다.
+        if (Math.cos(rotation + mid) < 0) {
+          ctx.rotate(Math.PI);
+          ctx.textAlign = 'left';
+          ctx.fillText(label, -(r - 10 * dpr), fs * 0.35);
+        } else {
+          ctx.textAlign = 'right';
+          ctx.fillText(label, r - 10 * dpr, fs * 0.35);
+        }
         ctx.restore();
       }
     }
