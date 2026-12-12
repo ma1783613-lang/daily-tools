@@ -177,8 +177,8 @@
     setText('ageInsuranceOut', DT.fmt(r.insuranceAge) + '세');
 
     var birthLabel = r.birth.getFullYear() + '.' + (r.birth.getMonth() + 1) + '.' + r.birth.getDate();
-    setText('ageLineOut', '만 나이 = ' + (r.base.getFullYear() - r.birth.getFullYear()) +
-      (r.passed ? '' : ' − 1') + ' = ' + DT.fmt(r.age) + '세 · 연 나이 = ' +
+    var calcExpr = r.base.getFullYear() + ' − ' + r.birth.getFullYear() + (r.passed ? '' : ' − 1');
+    setText('ageLineOut', '만 나이 = ' + calcExpr + ' = ' + DT.fmt(r.age) + '세 · 연 나이 = ' +
       r.base.getFullYear() + ' − ' + r.birth.getFullYear() + ' = ' + DT.fmt(r.yearAge) + '세');
 
     if (leapNote) {

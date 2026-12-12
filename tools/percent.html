@@ -19,7 +19,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261212a">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261212b">
 <script>
   try {
     var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
@@ -282,8 +282,8 @@
             <div class="field">
               <label>계산 방식</label>
               <div class="segmented">
-                <label><input type="radio" name="discMode" value="rate" checked><span>할인율로 판매가</span></label>
-                <label><input type="radio" name="discMode" value="price"><span>판매가로 할인율</span></label>
+                <label><input type="radio" name="discMode" data-pc-input value="rate" checked><span>할인율로 판매가</span></label>
+                <label><input type="radio" name="discMode" data-pc-input value="price"><span>판매가로 할인율</span></label>
               </div>
             </div>
             <div class="field">
@@ -348,7 +348,7 @@
         <p>a : b = c : x 에서 가운데 두 항(b, c)의 곱과 바깥 두 항(a, x)의 곱이 같습니다. 그래서 x = b × c ÷ a 입니다. 2 : 3 = 4 : x 라면 x = 3 × 4 ÷ 2 = 6입니다. 요리 레시피, 농약 희석, 인쇄 배율, 지도 축척처럼 "같은 비율로 늘리기"가 필요한 곳에 그대로 씁니다.</p>
 
         <h2>계산 한계</h2>
-        <p>이 계산기는 소수점 이하 셋째 자리에서 반올림해 보여줍니다. 0으로 나누는 계산(기준 값 0)은 결과 대신 안내 문구를 표시하고, 1,000,000,000,000,000(1e15)을 넘는 입력은 받지 않습니다. 표시된 결과는 참고용이며, 세금·정산처럼 정확한 원 단위가 필요한 계산은 원 단위 절사 규칙을 따로 확인하세요.</p>
+        <p>이 계산기는 소수점 아래 셋째 자리까지 반올림해 보여줍니다. 0으로 나누는 계산(기준 값 0)은 결과 대신 안내 문구를 표시하고, 1,000,000,000,000,000(1e15)을 넘는 입력은 받지 않습니다. 표시된 결과는 참고용이며, 세금·정산처럼 정확한 원 단위가 필요한 계산은 원 단위 절사 규칙을 따로 확인하세요.</p>
       </div>
     </section>
 
@@ -411,9 +411,9 @@
   </div>
 </footer>
 
-<script src="../assets/js/ads-config.js?v=20261212a"></script>
-<script src="../assets/js/common.js?v=20261212a"></script>
-<script src="../assets/js/share-card.js?v=20261212a"></script>
-<script src="../assets/js/percent.js?v=20261212a"></script>
+<script src="../assets/js/ads-config.js?v=20261212b"></script>
+<script src="../assets/js/common.js?v=20261212b"></script>
+<script src="../assets/js/share-card.js?v=20261212b"></script>
+<script src="../assets/js/percent.js?v=20261212b"></script>
 </body>
 </html>

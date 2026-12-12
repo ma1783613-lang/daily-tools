@@ -43,8 +43,24 @@
 
   function fmtPct(n, digits) {
     if (!isFinite(n)) return '—';
-    var d = digits == null ? PCT_DIGITS : digits;
+    var d = digits == null ? PCT_DIGITS : d;
     return fmtNum(n, d) + '%';
+  }
+
+  // 숫자 뒤에 붙는 조사(은/는 등)를 골라 문장이 자연스럽게 읽히도록 합니다.
+  function hasBatchim(n) {
+    var s = String(Math.abs(n)).replace(/[^0-9]/g, '');
+    if (!s) return false;
+    var d = s.charAt(s.length - 1);
+    return '013678'.indexOf(d) !== -1; // 0·1·3·6·7·8은 받침이 있고, 2·4·5·9는 없습니다(끝자리 기준).
+  }
+  function josa(n, pair) {
+    var withB = hasBatchim(n);
+    if (pair === '은는') return withB ? '은' : '는';
+    if (pair === '이가') return withB ? '이' : '가';
+    if (pair === '을를') return withB ? '을' : '를';
+    if (pair === '으로로') return withB ? '으로' : '로';
+    return '';
   }
 
   /* ---------------------------- 계산 ---------------------------- */
@@ -98,6 +114,7 @@
     parse: parse,
     fmtNum: fmtNum,
     fmtPct: fmtPct,
+    josa: josa,
     of: of,
     ratioOf: ratioOf,
     changeOf: changeOf,
@@ -175,7 +192,7 @@
 
     setText('prHeroLabel', '비교값 ÷ 기준값 × 100');
     setText('prHeroValue', fmtPct(r.pct));
-    setText('prHeroSub', fmtNum(part) + '은 ' + fmtNum(whole) + '의 ' + fmtPct(r.pct) + '입니다');
+    setText('prHeroSub', fmtNum(part) + josa(part, '은는') + ' ' + fmtNum(whole) + '의 ' + fmtPct(r.pct) + '입니다');
     setText('prPartOut', fmtNum(part));
     setText('prWholeOut', fmtNum(whole));
     setText('prDiffOut', (r.diff > 0 ? '+' : '') + fmtNum(r.diff));
@@ -208,9 +225,9 @@
     var word = r.pct > 0 ? '증가' : (r.pct < 0 ? '감소' : '변화 없음');
     setText('chHeroLabel', fmtNum(from) + ' → ' + fmtNum(to));
     setText('chHeroValue', (r.pct > 0 ? '+' : '') + fmtPct(r.pct));
-    setText('chHeroSub', (r.pct === 0
-      ? fmtNum(from) + '에서 ' + fmtNum(to) + '로 변화가 없습니다'
-      : fmtNum(from) + '에서 ' + fmtNum(to) + '로 ' + fmtPct(Math.abs(r.pct)) + ' ' + word + '했습니다'));
+    setText('chHeroSub', r.pct === 0
+      ? fmtNum(from) + ' → ' + fmtNum(to) + ' · 변화가 없습니다'
+      : fmtNum(from) + ' → ' + fmtNum(to) + ' · ' + fmtPct(Math.abs(r.pct)) + ' ' + word);
     setText('chDiffOut', (r.diff > 0 ? '+' : '') + fmtNum(r.diff));
     setText('chMultOut', fmtNum(r.multiple, 4) + '배');
     setText('chLineOut', '(' + fmtNum(to) + ' − ' + fmtNum(from) + ') ÷ |' + fmtNum(from) + '| × 100 = ' +
