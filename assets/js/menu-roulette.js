@@ -92,12 +92,22 @@
     return Math.floor(Math.random() * n);
   }
 
+  function shuffle(list) {
+    var a = (list || []).slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = randInt(i + 1);
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
   /* ---------------------------- 상태 ---------------------------- */
   var state = {
     cat: 'all',
     excluded: {},
     extras: [],
     winner: null,
+    wheel: null,
     spinning: false,
     rotation: 0,
     lastMenu: null
@@ -113,6 +123,15 @@
       if (state.cat !== 'all' && m.c !== state.cat) return false;
       return true;
     });
+  }
+
+  // 후보가 많으면 룰렛에 14개만 올립니다. 후보를 균등하게 뽑고 그 안에서 다시
+  // 균등하게 뽑으므로 메뉴마다 최종 당첨 확률은 같습니다.
+  var MAX_WHEEL = 14;
+
+  function candidateList() {
+    if (state.wheel && state.wheel.length) return state.wheel;
+    return activeMenus();
   }
 
   function pickMenu(list, rng) {
@@ -144,14 +163,14 @@
       cv.width = Math.round(size * dpr);
       cv.height = Math.round(size * dpr);
     }
-    var w = cv.width, h = cv.height, cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2 - 4 * dpr;
+    var w = cv.width, h = cv.height, cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2 - 12 * dpr;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, w, h);
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(rotation);
 
-    var list = activeMenus();
+    var list = candidateList();
     if (!list.length) {
       ctx.restore();
       ctx.fillStyle = '#94a3b8';
@@ -198,14 +217,17 @@
     ctx.stroke();
     ctx.restore();
 
-    // 상단 포인터
-    var px = cx, py = 6 * dpr, pw = 12 * dpr, ph = 22 * dpr;
+    // 상단 포인터 (림을 살짝 덮는 삼각형)
+    var px = cx, py = 2 * dpr, pw = 15 * dpr, ph = 30 * dpr;
     ctx.beginPath();
     ctx.moveTo(px, py + ph);
     ctx.lineTo(px - pw, py);
     ctx.lineTo(px + pw, py);
     ctx.closePath();
     ctx.fillStyle = '#111827';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 3 * dpr;
+    ctx.stroke();
     ctx.fill();
   }
 
@@ -214,11 +236,14 @@
 
   function spin() {
     if (state.spinning) return;
-    var list = activeMenus();
-    if (list.length < 2) {
+    var pool = activeMenus();
+    if (pool.length < 2) {
       DT.toast('메뉴를 2개 이상 켜 주세요');
       return;
     }
+    var list = pool.length > MAX_WHEEL ? shuffle(pool).slice(0, MAX_WHEEL) : pool;
+    state.wheel = list;
+    updateWheelNote(pool.length, list.length);
     var idx = randInt(list.length);
     var winner = list[idx];
     state.winner = winner;
@@ -282,14 +307,32 @@
       '</div>';
     }).join('');
     var cnt = document.getElementById('menuCount');
-    if (cnt) cnt.textContent = activeMenus().length + '개 / 전체 ' + list.length + '개';
+    if (cnt) {
+      var act = activeMenus().length;
+      cnt.textContent = state.cat === 'all' ? act + '개' : act + '개 / 전체 ' + list.length + '개';
+    }
+    updateWheelNote();
+  }
+
+  function updateWheelNote(poolLen, wheelLen) {
+    var el = document.getElementById('menuWheelNote');
+    if (!el) return;
+    var pool = poolLen == null ? activeMenus().length : poolLen;
+    var wheel = wheelLen == null ? (state.wheel ? state.wheel.length : pool) : wheelLen;
+    if (pool > MAX_WHEEL) {
+      el.textContent = '후보 ' + pool + '개 중 ' + wheel + '개를 무작위로 룰렛에 올렸습니다. 메뉴마다 당첨 확률은 같습니다.';
+    } else {
+      el.textContent = '룰렛에 올라간 ' + wheel + '개 메뉴가 같은 확률로 뽑힙니다.';
+    }
   }
 
   function toggleMenu(name) {
     if (state.excluded[name]) delete state.excluded[name];
     else state.excluded[name] = true;
+    state.wheel = null;
     saveExtras();
     renderMenuList();
+    updateWheelNote();
     drawWheel(state.rotation);
   }
 
@@ -302,8 +345,10 @@
     if (exists) { DT.toast('이미 목록에 있어요'); return; }
     state.extras.unshift({ n: name, c: state.cat === 'all' ? 'korean' : state.cat, kcal: 0, price: '가격 미정', custom: true });
     input.value = '';
+    state.wheel = null;
     saveExtras();
     renderMenuList();
+    updateWheelNote();
     drawWheel(state.rotation);
     DT.toast('메뉴를 추가했어요');
   }
@@ -333,7 +378,9 @@
     DT.$$('[data-menu-cat]').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.getAttribute('data-menu-cat') === state.cat);
     });
+    state.wheel = null;
     renderMenuList();
+    updateWheelNote();
     drawWheel(state.rotation);
   }
 
@@ -360,8 +407,10 @@
     if (resetBtn) resetBtn.addEventListener('click', function () {
       state.excluded = {};
       state.extras = state.extras.filter(function (m) { return m.custom; });
+      state.wheel = null;
       saveExtras();
       renderMenuList();
+      updateWheelNote();
       drawWheel(state.rotation);
       DT.toast('제외를 모두 해제했어요');
     });
@@ -385,6 +434,7 @@
     }
 
     setCat(state.cat);
+    updateWheelNote();
     resetResult();
     requestAnimationFrame(function () { drawWheel(state.rotation); });
   }
@@ -402,6 +452,7 @@
     setState: function (patch) {
       if (!patch) return;
       if (patch.cat) setCat(patch.cat);
+      state.wheel = null;
       if (patch.win) {
         var found = null;
         allMenus().forEach(function (m) { if (m.n === patch.win) found = m; });

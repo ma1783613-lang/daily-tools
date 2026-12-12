@@ -462,7 +462,10 @@
     var found = searchFoods(q, state.grade);
     var countEl = byId('petFoodCount');
     if (countEl) {
-      countEl.textContent = (q ? '"' + q + '" ' : '') + found.length + '종 / 전체 ' + FOODS.length + '종';
+      var filtering = Boolean(q) || state.grade !== 'all';
+      countEl.textContent = filtering
+        ? (q ? '"' + q + '" ' : '') + found.length + '종 / 전체 ' + FOODS.length + '종'
+        : '전체 ' + FOODS.length + '종';
     }
     if (!found.length) {
       list.innerHTML = '<p class="note">검색 결과가 없습니다. 다른 이름이나 초성(예: ㅍㄷ)으로 찾아보세요.</p>';
