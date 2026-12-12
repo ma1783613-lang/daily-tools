@@ -230,7 +230,7 @@
 
     var note = document.createElement('p');
     note.className = 'ad-note';
-    note.textContent = '이 사이트는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 받을 수 있습니다.';
+    note.textContent = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
 
     card.appendChild(head);
     card.appendChild(box);
@@ -294,9 +294,9 @@
 
   function getPageContext() {
     var p = (location.pathname || '').toLowerCase();
-    if (/\/(salary|wage-calc|loan|margin|tax-calc|customs-calc|severance-calc)\.html$/.test(p)) return 'finance';
+    if (/\/(salary|wage-calc|loan|margin|tax-calc|customs-calc|severance-calc|percent)\.html$/.test(p)) return 'finance';
     if (/\/(psu|used-pc|image-conv|pdf-jpg|pdf-merge)\.html$/.test(p)) return 'pc';
-    if (/\/(text-count|ladder|timer|qr-share|date-calc|unit-conv|text-pw|image-blur)\.html$/.test(p)) return 'daily';
+    if (/\/(text-count|ladder|timer|qr-share|date-calc|unit-conv|text-pw|image-blur|age-calc)\.html$/.test(p)) return 'daily';
     return 'index';
   }
 
@@ -446,7 +446,7 @@
     var parts = [];
     if (hasCoupang) parts.push('쿠팡 파트너스');
     if (hasToss) parts.push('토스쇼핑 쉐어링크');
-    note.textContent = '일부 영역에는 ' + parts.join('·') + ' 제휴 링크가 포함되어 있으며, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.';
+    note.textContent = '일부 영역은 ' + parts.join('·') + ' 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
     footer.appendChild(note);
   }
 
@@ -470,7 +470,9 @@
     'text-pw.html': { title: '비밀번호·텍스트', icon: '🔐' },
     'pdf-merge.html': { title: 'PDF 합치기', icon: '📚' },
     'severance-calc.html': { title: '퇴직금·실업급여', icon: '🧮' },
-    'image-blur.html': { title: '사진 모자이크', icon: '🫥' }
+    'image-blur.html': { title: '사진 모자이크', icon: '🫥' },
+    'percent.html': { title: '퍼센트·증감률', icon: '🔢' },
+    'age-calc.html': { title: '만 나이', icon: '🎂' }
   };
 
   function trackRecentTool() {

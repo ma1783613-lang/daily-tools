@@ -64,11 +64,11 @@
   function monthlyIncomeTax(annualGross, pensionMonthly, otherInsuranceMonthly) {
     if (annualGross <= 0) return 0;
     var wd = workDeduction(annualGross);
+    // 표준세액공제(13만원)는 보험료 특별소득공제를 받으면 중복 적용되지 않아 과세표준에서 빼지 않습니다.
     var taxBase = Math.max(0, annualGross - wd
       - RATES.personalDeduction
       - pensionMonthly * 12
-      - otherInsuranceMonthly * 12
-      - RATES.standardTaxCredit);
+      - otherInsuranceMonthly * 12);
     var tax = progressiveTax(taxBase);
     var credit = Math.min(tax * 0.55, annualGross <= 33000000 ? 740000 : 660000);
     var annualTax = Math.max(0, Math.floor(tax - credit));
@@ -115,9 +115,8 @@
     var weeklyPay = Math.round(hourly * paidWeekly);
 
     // 4대보험 (근로자 부담)
-    // 기준소득월액 하한(41만원)은 있지만, 월 소득이 그보다 적으면 실제 소득까지만 부과합니다.
-    var pensionFloor = Math.min(RATES.pensionMin, gross);
-    var pensionBase = DT.clamp(DT.floorTo(gross, 1000), pensionFloor, RATES.pensionMax);
+    // 국민연금은 신고 소득이 하한(41만원)보다 적어도 하한액 기준으로 부과합니다. 연봉 계산기와 같은 규칙입니다.
+    var pensionBase = gross > 0 ? DT.clamp(DT.floorTo(gross, 1000), RATES.pensionMin, RATES.pensionMax) : 0;
     var pension = gross > 0 ? DT.floorTo(pensionBase * RATES.pension, 10) : 0;
     var health = Math.floor(gross * RATES.health);
     var ltc = Math.floor(health * RATES.ltcOfHealth);
@@ -155,6 +154,8 @@
       holidayMonthly: holidayMonthly,
       weeklyPay: weeklyPay,
       pension: pension,
+      pensionBase: pensionBase,
+      pensionFloorApplied: gross > 0 && DT.floorTo(gross, 1000) < RATES.pensionMin,
       health: health,
       ltc: ltc,
       employment: employment,
@@ -264,6 +265,18 @@
           DT.won(r.shortfallMonthly) + '을 더 받아야 최저임금을 충족합니다. (최저임금은 수습·도급 등 예외가 있을 수 있습니다)';
       } else {
         warn.hidden = true;
+      }
+    }
+
+    /* 국민연금 하한 안내 */
+    var penNote = byId('wagePensionNote');
+    if (penNote) {
+      if (!empty && r.deductMode === 'insured' && r.pensionFloorApplied) {
+        penNote.hidden = false;
+        penNote.innerHTML = '<strong>국민연금 하한</strong> 월 소득이 ' + DT.fmt(RATES.pensionMin) +
+          '원보다 낮아 하한액을 기준으로 보험료를 계산했습니다. (2026.1~6월 40만원 / 2026.7~2027.6월 41만원)';
+      } else {
+        penNote.hidden = true;
       }
     }
 

@@ -101,6 +101,12 @@
 
   formEl.addEventListener('submit', function (e) {
     e.preventDefault();
+    var consent = DT.$('#inqConsent');
+    if (consent && !consent.checked) {
+      DT.toast('개인정보 수집·이용에 동의해야 문의를 등록할 수 있습니다.');
+      consent.focus();
+      return;
+    }
     submitBtn.disabled = true;
     var payload = {
       author: DT.$('#inqAuthor').value.trim(),
@@ -120,6 +126,7 @@
       })
       .then(function () {
         formEl.reset();
+        if (consent) consent.checked = false;
         DT.toast('비밀 문의가 안전하게 등록되었습니다.');
         loadList();
       })

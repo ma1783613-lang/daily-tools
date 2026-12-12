@@ -24,6 +24,12 @@
   ];
 
   var pdfInput = DT.$('#pdfInput');
+  // 모바일 메모리 보호용 상한
+  var MAX_BYTES = 50 * 1024 * 1024;   // 50MB
+  var MAX_PAGES = 300;                // 300페이지
+  function limitMessage() {
+    return '이 기기에서 안전하게 변환할 수 있는 한도를 넘었습니다(파일 50MB·300페이지). PDF를 나누거나 용량을 줄인 뒤 다시 시도해 주세요.';
+  }
   var pdfDrop = DT.$('#pdfDrop');
   var pdfWorkspace = DT.$('#pdfWorkspace');
   var pdfFileMeta = DT.$('#pdfFileMeta');
@@ -471,6 +477,10 @@
       DT.toast('PDF 파일만 선택할 수 있습니다.');
       return;
     }
+    if (file.size > MAX_BYTES) {
+      DT.toast('파일이 ' + formatBytes(file.size) + '입니다. ' + limitMessage());
+      return;
+    }
 
     state.fileName = file.name.replace(/\.pdf$/i, '') || 'document';
     pdfDrop.style.display = 'none';
@@ -484,6 +494,9 @@
         return pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
       })
       .then(function (doc) {
+        if (doc.numPages > MAX_PAGES) {
+          throw new Error('이 PDF는 ' + doc.numPages + '페이지입니다. ' + limitMessage());
+        }
         state.doc = doc;
         state.totalPages = doc.numPages;
         state.selected = new Set();

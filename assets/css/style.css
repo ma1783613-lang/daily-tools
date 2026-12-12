@@ -944,3 +944,6 @@ table.data tfoot td { font-weight: 800; border-top: 2px solid var(--line-strong)
   border: 1px dashed var(--line-strong); border-radius: 10px; padding: 10px 12px;
   color: var(--text-soft); overflow-x: auto; white-space: nowrap;
 }
+
+/* ---------- 표: 현재 값 강조 (만 나이 출생연도 표) ---------- */
+.data tr.is-current td { background: var(--brand-soft); font-weight: 800; }

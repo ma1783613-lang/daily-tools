@@ -12,14 +12,14 @@
 
   var RATES = {
     pensionEmployee: 0.0475,      // 국민연금 근로자 4.75% (2026)
-    pensionMinBase: 410000,       // 기준소득월액 하한 (2026.7~2027.6)
-    pensionMaxBase: 6590000,      // 기준소득월액 상한
+    pensionMinBase: 410000,       // 기준소득월액 하한 (2026.7~2027.6) / 2026.1~6월은 400,000원
+    pensionMaxBase: 6590000,      // 기준소득월액 상한 (2026.7~2027.6) / 2026.1~6월은 6,370,000원
     healthEmployee: 0.03595,      // 건강보험 근로자 3.595% (총 7.19%)
     healthMaxBase: 127725731,     // 보수월액 상한
     ltcOfHealth: 0.1314,          // 장기요양 = 건강보험료 × 13.14%
     employmentEmployee: 0.009,    // 고용보험(실업급여) 근로자 0.9%
     personalDeduction: 1500000,   // 인적공제 1인당 150만원
-    standardTaxCredit: 130000,    // 표준세액공제 13만원
+    standardTaxCredit: 130000,    // 표준세액공제 13만원 — 보험료 특별소득공제를 반영하므로 적용하지 않습니다
     childCredit1: 250000,
     childCredit2: 550000,
     childCreditExtra: 300000
@@ -86,14 +86,19 @@
     var monthlyGross = Math.round(annualGross / 12);
     var monthlyTaxable = Math.max(0, monthlyGross - monthlyNontaxable);
 
-    // 4대보험 (근로자 부담)
-    var pensionBase = DT.clamp(DT.floorTo(monthlyTaxable, 1000), RATES.pensionMinBase, RATES.pensionMaxBase);
-    var pension = DT.floorTo(pensionBase * RATES.pensionEmployee, 10);
+    // 4대보험 (근로자 부담) — 월 과세소득이 0이면 부과할 보험료가 없습니다.
+    var hasIncome = monthlyTaxable > 0;
+    // 국민연금은 신고 소득이 하한보다 적어도 하한액(41만원)을 기준으로 부과합니다(국민연금법 시행령상 기준소득월액).
+    var pensionBase = hasIncome
+      ? DT.clamp(DT.floorTo(monthlyTaxable, 1000), RATES.pensionMinBase, RATES.pensionMaxBase)
+      : 0;
+    var pension = hasIncome ? DT.floorTo(pensionBase * RATES.pensionEmployee, 10) : 0;
     var healthBase = Math.min(monthlyTaxable, RATES.healthMaxBase);
-    var health = Math.floor(healthBase * RATES.healthEmployee);
-    var ltc = Math.floor(health * RATES.ltcOfHealth);
-    var employment = Math.floor(monthlyTaxable * RATES.employmentEmployee);
+    var health = hasIncome ? Math.floor(healthBase * RATES.healthEmployee) : 0;
+    var ltc = hasIncome ? Math.floor(health * RATES.ltcOfHealth) : 0;
+    var employment = hasIncome ? Math.floor(monthlyTaxable * RATES.employmentEmployee) : 0;
     var insuranceTotal = pension + health + ltc + employment;
+    var pensionFloorApplied = hasIncome && DT.floorTo(monthlyTaxable, 1000) < RATES.pensionMinBase;
 
     // 연간 소득세
     var annualTaxablePay = Math.max(0, annualGross - monthlyNontaxable * 12);
@@ -101,7 +106,8 @@
     var personal = RATES.personalDeduction * dependents;
     var pensionDeduction = pension * 12;
     var specialDeduction = (health + ltc + employment) * 12; // 건강·장기요양·고용보험료 특별소득공제
-    var taxBase = Math.max(0, annualTaxablePay - wd - personal - pensionDeduction - specialDeduction - RATES.standardTaxCredit);
+    // 표준세액공제 13만원은 보험료 특별소득공제와 함께 받을 수 없어 과세표준에서 빼지 않습니다.
+    var taxBase = Math.max(0, annualTaxablePay - wd - personal - pensionDeduction - specialDeduction);
 
     var taxBeforeCredit = Math.floor(progressiveTax(taxBase));
     var childCr = childCredit(children);
@@ -132,7 +138,9 @@
       personalDeduction: personal,
       pensionDeduction: pensionDeduction,
       specialDeduction: specialDeduction,
-      standardTaxCredit: RATES.standardTaxCredit,
+      standardTaxCredit: 0,
+      standardCreditApplied: false,
+      pensionFloorApplied: pensionFloorApplied,
       taxableBase: Math.floor(taxBase),
       taxBeforeCredit: taxBeforeCredit,
       childCredit: childCr,
@@ -171,6 +179,7 @@
     var empty = annualMan <= 0;
     DT.$$('[data-salary-out]').forEach(function (el) {
       var key = el.getAttribute('data-salary-out');
+      if (empty) { el.textContent = '—'; return; }
       var v = r[key];
       if (key === 'taxWithLocal') el.textContent = won(r.monthlyIncomeTax + r.monthlyLocalTax);
       else if (typeof v === 'number') {
@@ -184,6 +193,21 @@
     var netAnnualEl = DT.$('#netAnnualLabel');
     if (netEl) netEl.textContent = empty ? '—' : won(r.netMonthly);
     if (netAnnualEl) netAnnualEl.textContent = empty ? '연봉을 입력해 주세요' : '연 ' + won(r.netAnnual) + ' · 월 공제 ' + won(r.totalDeduction);
+
+    var floorNote = DT.$('#salaryFloorNote');
+    if (floorNote) {
+      if (!empty && r.pensionFloorApplied) {
+        floorNote.hidden = false;
+        floorNote.innerHTML = '<strong>국민연금 하한</strong> 월 과세소득이 ' + DT.fmt(RATES.pensionMinBase) +
+          '원보다 낮아 하한액을 기준으로 보험료를 계산했습니다. (2026.1~6월 40만원 / 2026.7~2027.6월 41만원) ' +
+          '월 소득이 없으면 보험료도 0원입니다.';
+      } else if (empty) {
+        floorNote.hidden = false;
+        floorNote.innerHTML = '<strong>참고</strong> 연봉이 0원이면 공제 내역도 0원입니다. 국민연금 하한은 월 소득이 있을 때만 적용됩니다.';
+      } else {
+        floorNote.hidden = true;
+      }
+    }
 
     var badge = DT.$('#salaryBadge');
     if (badge) {

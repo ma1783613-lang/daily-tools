@@ -6,7 +6,7 @@ import secrets
 import sqlite3
 import time
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -90,6 +90,28 @@ def init_db() -> None:
 
 init_db()
 
+# 개인정보처리방침 3절의 보유 기간 — 지난 기록은 주기적으로 자동 파기합니다.
+RETENTION_DAYS_LOGS = int(os.getenv("RETENTION_DAYS_LOGS", "90"))
+RETENTION_DAYS_INQUIRIES = int(os.getenv("RETENTION_DAYS_INQUIRIES", "365"))
+_last_purge_day = ""
+
+
+def purge_old_data() -> None:
+    """보관 기간이 지난 자체 통계·비밀 문의를 삭제합니다. 실패해도 서비스는 계속 동작합니다."""
+    now = datetime.now(timezone.utc).astimezone()
+    log_cutoff = (now - timedelta(days=RETENTION_DAYS_LOGS)).strftime("%Y-%m-%d")
+    inquiry_cutoff = (now - timedelta(days=RETENTION_DAYS_INQUIRIES)).isoformat(timespec="seconds")
+    try:
+        with get_conn() as conn:
+            conn.execute("DELETE FROM event_logs WHERE day < ?", (log_cutoff,))
+            conn.execute("DELETE FROM inquiries WHERE created_at < ?", (inquiry_cutoff,))
+    except Exception:
+        # 파기 실패가 요청 처리나 서비스 기동을 막지 않도록 삼킵니다.
+        pass
+
+
+purge_old_data()
+
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
@@ -170,7 +192,12 @@ def health():
 
 @app.post("/api/track")
 async def track_event(request: Request):
+    global _last_purge_day
     check_rate_limit(request, "track", limit=120)
+    _today = today_str()
+    if _today != _last_purge_day:
+        _last_purge_day = _today
+        purge_old_data()
     try:
         raw = await request.body()
         if len(raw) > 4096:
@@ -423,12 +450,18 @@ th{color:var(--muted);font-weight:600;font-size:.78rem}
 const PAGE_NAMES={
   '/':'🏠 메인 홈','/index.html':'🏠 메인 홈','/about.html':'ℹ️ 사이트 소개',
   '/contact.html':'🔒 비밀 문의 게시판','/privacy.html':'📄 개인정보처리방침',
+  '/terms.html':'📜 이용약관','/404.html':'🚧 찾을 수 없음',
   '/tools/salary.html':'💵 연봉 실수령액','/tools/loan.html':'🏦 대출 이자',
   '/tools/margin.html':'🏷️ 할인·부가세·마진','/tools/psu.html':'🔌 PC 파워 용량',
   '/tools/used-pc.html':'🔍 중고 부품 가성비','/tools/pdf-jpg.html':'🖼️ PDF → JPG',
   '/tools/date-calc.html':'📆 날짜·D-Day','/tools/unit-conv.html':'📐 단위 변환기',
   '/tools/timer.html':'⏱️ 뽀모도로·타이머','/tools/qr-share.html':'📲 QR·UTM 공유',
-  '/tools/text-count.html':'🔤 글자수 세기','/tools/ladder.html':'🪜 사다리타기'
+  '/tools/text-count.html':'🔤 글자수 세기','/tools/ladder.html':'🪜 사다리타기',
+  '/tools/wage-calc.html':'⏰ 시급·주휴수당','/tools/tax-calc.html':'🧾 부가세·3.3%',
+  '/tools/customs-calc.html':'✈️ 관부가세','/tools/severance-calc.html':'🧮 퇴직금·실업급여',
+  '/tools/text-pw.html':'🔐 비밀번호·텍스트','/tools/pdf-merge.html':'📚 PDF 합치기·나누기',
+  '/tools/image-conv.html':'🗜️ 이미지 압축·변환','/tools/image-blur.html':'🫥 사진 모자이크',
+  '/tools/percent.html':'🔢 퍼센트·증감률','/tools/age-calc.html':'🎂 만 나이'
 };
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function labelPage(p){return PAGE_NAMES[p]||p;}

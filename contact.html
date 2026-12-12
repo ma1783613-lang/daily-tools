@@ -17,7 +17,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210j">
+<link rel="stylesheet" href="assets/css/style.css?v=20261212a">
 <script>
   try {
     var t = (localStorage.getItem('dt:theme') || '').replace(/"/g, '');
@@ -90,6 +90,13 @@
             <label for="inqPassword">열람 비밀번호 (4자 이상)</label>
             <input class="input" id="inqPassword" type="password" minlength="4" maxlength="50" required placeholder="본인 글 확인 시 필요합니다">
           </div>
+          <div class="field">
+            <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:.86rem;line-height:1.5">
+              <input type="checkbox" id="inqConsent" required style="margin-top:3px;flex:none">
+              <span>개인정보 수집·이용에 동의합니다 <strong>(필수)</strong></span>
+            </label>
+            <p class="hint">수집 항목: 작성자 닉네임, 분류, 제목, 문의 내용, 열람 비밀번호(단방향 해시로만 저장) · 수집 목적: 문의 접수·확인·답변 · 보유 기간: 등록일로부터 1년 후 파기. 동의를 거부할 수 있지만 그 경우 문의를 등록할 수 없습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</p>
+          </div>
           <button type="submit" class="btn" id="inqSubmitBtn" style="width:100%">🔒 비밀글 등록하기</button>
         </form>
       </div>
@@ -137,7 +144,7 @@
   </div>
 </footer>
 
-<script src="assets/js/common.js?v=20261210j"></script>
-<script src="assets/js/contact.js?v=20261210j"></script>
+<script src="assets/js/common.js?v=20261212a"></script>
+<script src="assets/js/contact.js?v=20261212a"></script>
 </body>
 </html>

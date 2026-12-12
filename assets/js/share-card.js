@@ -787,6 +787,143 @@
     }
   };
 
+  /* ---- 퍼센트 · 증감률 ---- */
+  TOOLS.percent = {
+    title: '퍼센트·증감률 계산기',
+    tabs: ['of', 'ratio', 'change', 'prop', 'disc'],
+    tab: function () {
+      var btn = DT.$('[data-pc-tab].is-active');
+      var name = btn ? btn.getAttribute('data-pc-tab') : 'of';
+      return this.tabs.indexOf(name) === -1 ? 'of' : name;
+    },
+    params: function () {
+      var t = this.tab();
+      var p = { t: t };
+      function add(key, id) {
+        var el = byId(id);
+        if (!el) return;
+        var v = String(el.value == null ? '' : el.value).replace(/,/g, '').trim();
+        if (v !== '') p[key] = v;
+      }
+      if (t === 'of') { add('base', 'pcBase'); add('rate', 'pcRate'); }
+      else if (t === 'ratio') { add('part', 'prPart'); add('whole', 'prWhole'); }
+      else if (t === 'change') { add('from', 'chFrom'); add('to', 'chTo'); }
+      else if (t === 'prop') { add('a', 'bpA'); add('b', 'bpB'); add('c', 'bpC'); }
+      else {
+        p.mode = (DT.$('input[name="discMode"]:checked') || {}).value || 'rate';
+        add('price', 'dcPrice');
+        if (p.mode === 'rate') add('drate', 'dcRate');
+        else add('sale', 'dcSale');
+      }
+      return p;
+    },
+    collect: function () {
+      var t = this.tab();
+      var map = {
+        of: {
+          title: '퍼센트 계산', label: 'pcHeroLabel', value: 'pcHeroValue', sub: 'pcHeroSub',
+          rows: [['기준 값', 'pcBaseOut'], ['더한 값', 'pcUpOut'], ['뺀 값', 'pcDownOut'], ['계산식', 'pcLineOut']]
+        },
+        ratio: {
+          title: '몇 %인지 계산', label: 'prHeroLabel', value: 'prHeroValue', sub: 'prHeroSub',
+          rows: [['비교 값', 'prPartOut'], ['기준 값', 'prWholeOut'], ['차이', 'prDiffOut'], ['계산식', 'prLineOut']]
+        },
+        change: {
+          title: '증감률 계산', label: 'chHeroLabel', value: 'chHeroValue', sub: 'chHeroSub',
+          rows: [['변화량', 'chDiffOut'], ['배율', 'chMultOut'], ['계산식', 'chLineOut']]
+        },
+        prop: {
+          title: '비율식 계산', label: 'bpHeroLabel', value: 'bpHeroValue', sub: 'bpHeroSub',
+          rows: [['내항의 곱', 'bpInnerOut'], ['외항의 곱', 'bpOuterOut'], ['계산식', 'bpLineOut']]
+        },
+        disc: {
+          title: '할인 계산', label: 'dcHeroLabel', value: 'dcHeroValue', sub: 'dcHeroSub',
+          rows: [['할인액', 'dcSavedOut'], ['할인율', 'dcRateOut'], ['판매가', 'dcSaleOut'], ['계산식', 'dcLineOut']]
+        }
+      }[t];
+      if (!map) return null;
+      var value = textOf(map.value);
+      if (!value || value === '—') return null;
+      var rows = [];
+      map.rows.forEach(function (pair) {
+        var v = textOf(pair[1]);
+        if (v && v !== '—') rows.push([pair[0], v]);
+      });
+      return {
+        title: map.title,
+        headlineLabel: textOf(map.label) || '결과',
+        headlineValue: value,
+        headlineSub: textOf(map.sub),
+        rows: rows,
+        note: '입력값은 링크에만 담깁니다 · 서버에는 저장되지 않습니다',
+        file: 'percent'
+      };
+    },
+    restore: function (q) {
+      if (!q.has('t')) return false;
+      var t = q.get('t');
+      if (this.tabs.indexOf(t) === -1) t = 'of';
+      function put(id, key) {
+        if (!q.has(key)) return;
+        var el = byId(id);
+        if (el) el.value = String(q.get(key));
+      }
+      put('pcBase', 'base'); put('pcRate', 'rate');
+      put('prPart', 'part'); put('prWhole', 'whole');
+      put('chFrom', 'from'); put('chTo', 'to');
+      put('bpA', 'a'); put('bpB', 'b'); put('bpC', 'c');
+      put('dcPrice', 'price'); put('dcRate', 'drate'); put('dcSale', 'sale');
+      var mode = q.get('mode');
+      if (mode === 'rate' || mode === 'price') {
+        var radio = DT.$('input[name="discMode"][value="' + mode + '"]');
+        if (radio) { radio.checked = true; fire(radio, 'change'); }
+      }
+      if (DT.percentUI) DT.percentUI.activate(t, true);
+      return true;
+    }
+  };
+
+  /* ---- 만 나이 ---- */
+  TOOLS['age-calc'] = {
+    title: '만 나이 계산기',
+    params: function () {
+      var p = {};
+      var birth = (byId('ageBirth') || {}).value;
+      var base = (byId('ageBase') || {}).value;
+      if (birth) p.b = birth;
+      if (base) p.bd = base;
+      return p;
+    },
+    collect: function () {
+      var hero = textOf('ageHeroValue');
+      if (!hero || hero === '—') return null;
+      var rows = [
+        ['연 나이', textOf('ageCalendarOut')],
+        ['세는 나이', textOf('ageCountingOut')],
+        ['다음 생일', textOf('ageDdayOut')],
+        ['생일 날짜', textOf('ageNextOut')],
+        ['1세 미만 개월수', textOf('ageMonthsOut')]
+      ].filter(function (r) { return r[1] && r[1] !== '—'; });
+      return {
+        title: '만 나이 계산기',
+        headlineLabel: textOf('ageHeroLabel') || '만 나이',
+        headlineValue: hero,
+        headlineSub: textOf('ageHeroSub'),
+        rows: rows,
+        note: '민법 제158조·행정기본법 제7조의2 기준 · 참고용',
+        file: 'age'
+      };
+    },
+    restore: function (q) {
+      if (!q.has('b')) return false;
+      setValue('ageBirth', q.get('b'));
+      if (q.has('bd')) setValue('ageBase', q.get('bd'));
+      fire(byId('ageBirth'), 'change');
+      fire(byId('ageBase'), 'change');
+      return true;
+    }
+  };
+
   /* ---- 사다리타기 ---- */
   TOOLS.ladder = {
     title: '사다리타기·랜덤 뽑기',

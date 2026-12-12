@@ -49,6 +49,14 @@
   var state = { merge: [], busy: false };
   var splitState = { bytes: null, name: '', total: 0, selected: new Set(), busy: false, size: 0 };
 
+  // 모바일 브라우저 메모리 보호용 상한 — 넘으면 pdf-lib 로딩 전에 걸러 냅니다.
+  var MAX_BYTES = 50 * 1024 * 1024;   // 파일 1개 50MB
+  var MAX_PAGES = 300;                // 합치기 결과 기준 300페이지
+
+  function limitMessage() {
+    return '이 기기에서 안전하게 처리할 수 있는 한도를 넘었습니다(파일 50MB·300페이지). 페이지를 나누거나 용량을 줄인 뒤 다시 시도해 주세요.';
+  }
+
   /* ---------- 도우미 ---------- */
   function loadScript(src, integrity) {
     return new Promise(function (resolve, reject) {
@@ -180,6 +188,10 @@
         reject(new Error('PDF 파일만 사용할 수 있습니다.'));
         return;
       }
+      if (file.size > MAX_BYTES) {
+        reject(new Error('파일이 ' + formatBytes(file.size) + '입니다. ' + limitMessage()));
+        return;
+      }
       var reader = new FileReader();
       reader.onload = function () {
         var bytes = new Uint8Array(reader.result);
@@ -204,6 +216,10 @@
             timeout
           ]);
         }).then(function (doc) {
+          if (doc.getPageCount() > MAX_PAGES) {
+            reject(new Error('이 PDF는 ' + doc.getPageCount() + '페이지입니다. ' + limitMessage()));
+            return;
+          }
           resolve({
             id: 'f' + Date.now() + Math.random().toString(36).slice(2, 7),
             name: file.name,
@@ -325,6 +341,12 @@
         }
         try {
           var item = await readPdf(file);
+          var nextTotal = state.merge.reduce(function (sum, x) { return sum + x.pageCount; }, 0) + item.pageCount;
+          if (nextTotal > MAX_PAGES) {
+            skipped++;
+            DT.toast(file.name + ' — 합치면 ' + nextTotal + '페이지가 되어 한도(300페이지)를 넘습니다.');
+            continue;
+          }
           state.merge.push(item);
           added++;
           renderMergeList();
