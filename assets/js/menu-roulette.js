@@ -464,9 +464,15 @@
       if (patch.cat) setCat(patch.cat);
       state.wheel = null;
       if (patch.win) {
-        var found = null;
-        allMenus().forEach(function (m) { if (m.n === patch.win) found = m; });
-        if (found) showWinner(found);
+        var list = activeMenus();
+        var found = null, idx = -1;
+        list.forEach(function (m, i) { if (m.n === patch.win) { found = m; idx = i; } });
+        if (found) {
+          showWinner(found);
+          // 공유 링크를 열었을 때도 당첨 조각이 포인터 아래에 오도록 회전값을 맞춥니다.
+          var seg = Math.PI * 2 / list.length;
+          if (idx >= 0) state.rotation = -Math.PI / 2 - (idx * seg + seg / 2);
+        }
       }
       drawWheel(state.rotation);
     }
